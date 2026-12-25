@@ -2,7 +2,7 @@
 import re
 
 from . import sources as S
-from .common import (INSTITUTION, container_relation, is_series, language, name_tokens, other_script, norm, number_match, number_norm, pages_norm, same_person, same_words, similarity, title_parts, title_relation, clean_doi)
+from .common import (FUNCTION_WORDS, INSTITUTION, container_relation, is_series, language, name_tokens, other_script, norm, number_match, number_norm, pages_norm, same_person, same_words, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "doaj": S.doaj_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -126,8 +126,11 @@ def compare(ref, rec):
         fits = [f for f in ("pages", "volume", "year") if _r(out, f) == "ok" or f == "year" and _r(out, f) == "minor"]
         if fits if known else "pages" in fits and len(fits) > 1:
             out[0]["result"] = "minor"
-    if rel in ("different", "similar") and _same_doi(ref, rec) and _r(out, "authors") == "ok" and _r(out, "year") in ("ok", "minor") and _most_words(ref, rec):
-        out[0].update(result="minor", note="the recorded title has other or more words; the DOI, authors and year agree")
+    # One group often prints twin papers in a year ("Effect of temperature on ...", "Effect of pressure on ..."), so the place has to agree too.
+    place = {_r(out, "volume"), _r(out, "pages")}
+    if rel == "different" and _same_doi(ref, rec) and _r(out, "authors") in ("ok", "minor") and _r(out, "year") in ("ok", "minor") \
+            and "ok" in place and "major" not in place and _most_words(ref, rec):
+        out[0].update(result="minor", note="the recorded title has other or more words; the DOI, authors, year and volume or pages agree")
     if ref.get("doi") and rec.get("doi"):
         add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
     k, t = ref.get("kind"), (rec.get("type") or "")
@@ -140,9 +143,9 @@ def compare(ref, rec):
 
 
 def _most_words(ref, rec):
-    """At least four fifths of the cited title's words are in the recorded title, and there are enough of them to mean something."""
-    a, b = set(norm(ref.get("title")).split()), set(norm(rec.get("title")).split())
-    return len(a) >= 6 and len(a & b) >= 0.8 * len(a)
+    """At least four fifths of the cited title's words are in the recorded title. Words such as "of" do not count."""
+    a, b = (set(norm(x.get("title")).split()) - FUNCTION_WORDS for x in (ref, rec))
+    return len(a) >= 5 and len(a & b) >= 0.8 * len(a)
 
 
 def _same_doi(ref, rec):
@@ -364,7 +367,9 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         # The chosen record counts even when its title differs a little: its notices must not vanish. Other people's work does not.
         # With the same DOI and title it is the cited work, however damaged its author list is.
         sure = rec and _same_doi(ref, rec) and best_title(ref, rec) in ("exact", "subtitle", "truncated") and _r(cmp_, "title") != "major"
-        same = ([rec] if rec and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
+        # A nearly equal title at another volume and other pages may be a twin paper of the same authors.
+        twin = rec and _r(cmp_, "title") == "minor" and _r(cmp_, "volume") == _r(cmp_, "pages") == "major"
+        same = ([rec] if rec and not (twin and not sure) and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
         # A notice of a record that may be the cited work is named, though it does not count as the integrity of this entry.

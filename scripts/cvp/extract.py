@@ -301,6 +301,8 @@ def parse_reference(raw):
     m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12}\)", rest)
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
+    if not m and not number and f["kind"] in ("article", "proceedings"):  # "Journal, 25."
+        m = re.search(r"[^\W\d_].*, ?((?!(?:1[6-9]|20)\d{2}\b)\d{1,4})[.\s]*$", rest)
     f["volume"] = m[1] if m else number["vol"] if number else None
     m = re.search(r"\b(?:no|issue|nomor)(?![a-z])\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None

@@ -34,6 +34,7 @@ _WORDS = {
     "de": "der die das und von für mit eine einer zur zum im bei auf den des", "fr": "le la les des et une du pour dans sur avec par au aux",
     "es": "el los las de del en para con por una y la", "pt": "o os as da do das dos em para com por uma e na no"}
 _WORDS = {k: set(v.split()) for k, v in _WORDS.items()}
+FUNCTION_WORDS = set().union(*_WORDS.values()) - {"analisis", "studi", "analysis", "study", "effect", "pengaruh", "sistem", "uji", "comparison", "evaluation", "perbandingan"}
 _AFFIX_ID = re.compile(r"(?:pe[nmrl]\w{3,}an|ke\w{4,}an|me\w{4,}kan|di\w{3,}kan|\w{4,}asi|\w{4,}nya)")
 _AFFIX_EN = re.compile(r"\w{3,}(?:tion|tions|ment|ing|ness|ity|ical)")
 

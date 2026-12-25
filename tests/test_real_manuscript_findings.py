@@ -252,3 +252,26 @@ def test_journal_in_another_script_beside_a_latin_name(run):
     rec["container-title"] = ["Foundry and Metallurgy", "Ливарне виробництво"]
     assert [(m["field"], m["result"]) for m in run(raw, Web([rec]))["mismatches"]] == [("container", "minor")]
     assert [m["result"] for m in run(raw.replace("Литьё и металлургия", "Journal of Steam"), Web([rec]))["mismatches"]] == ["major"]
+
+
+@pytest.mark.parametrize("cited,recorded", [
+    ("Effect of temperature on corrosion of steel", "Effect of pressure on corrosion of steel"),
+    ("Effect of temperature on the slow corrosion of coated carbon steel pipes under steam and load", "Effect of pressure on the slow corrosion of coated carbon steel plates under steam and load")])
+def test_twin_papers_are_two_works(run, cited, recorded):
+    twin = cr(title=recorded)
+    twin["updated-by"] = [{"type": "retraction", "DOI": "10.1000/r", "source": "publisher"}]
+    r = run(f"Smith, A., & Jones, A. (2020). {cited}. Journal of Heat Transfer, 13(1), 44–59." + DOI, Web([twin]))
+    # A title this close was a small difference before too, but the retraction is then only a possibility.
+    assert codes(r) == ["CANDIDATE_HAS_NOTICE" if len(cited) > 50 else "IDENTIFIER_POINTS_TO_OTHER_WORK"] and r["integrity"]["status"] == "UNKNOWN"
+
+
+def test_lone_number_after_the_journal_is_the_volume():
+    p = lambda tail: parse_reference(f"Smith, A. (2020). {LONG}. {tail}")
+    assert (p("J. Heat, 1136.")["volume"], p("J. Heat, 1136.")["container"]) == ("1136", "J. Heat")
+    assert p("J. Heat, 2020.")["volume"] is None and p("J. Heat.")["volume"] is None
+
+
+def test_reworded_title_with_fewer_authors_and_the_year_of_the_event(run):
+    raw = "Smith, A., & Jones, A. (2019). Heat transfer in packed beds with copper spheres and steam. Contoh Steam Conference, 1136." + DOI
+    r = run(raw, Web([cr(title=LONG + " – a proof of concept", authors=("Smith", "Jones", "Tanaka"), volume="1136", page="012018")]))
+    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" not in codes(r) and ("title", "minor") in [(m["field"], m["result"]) for m in r["mismatches"]]
