@@ -133,8 +133,9 @@ def integrity(records, checked):
     return {"status": status, "notices": notices, "checked": checked, "note": note}
 
 
-def verify(ref, client, use=DEFAULT_SOURCES, manual=()):
-    """manual: records the assistant read elsewhere (publisher page, GARUDA, a library catalogue, Scite)."""
+def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
+    """manual: records the assistant read elsewhere (publisher page, GARUDA, a library catalogue, Scite).
+    leads: records from a search the assistant ran (SciSpace). They are candidates like any other search result."""
     log, resolved, findings = [], [], []
 
     def ask(name, fn, *a):
@@ -197,6 +198,15 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=()):
                 cands.append((r, compare(ref, r)))
             if any(is_match(c) and all(x["result"] != "major" for x in c if x["field"] != "doi") for _, c in cands):
                 break
+    if leads:
+        log.append({"source": "scispace (search by the assistant)", "outcome": "found"})
+    if leads and not good and not any(is_match(c) for _, c in cands):
+        for r in leads:
+            cands.append((r, compare(ref, r)))
+            # The index has no volume, pages or notices. Its DOI leads to the registry record, which does.
+            full = ask("crossref (DOI from scispace)", S.crossref_doi, r["doi"]) if r["doi"] and is_match(cands[-1][1]) else None
+            if full:
+                cands.append((full, compare(ref, full)))
     strong = [x for x in cands if is_match(x[1])]
 
     def rank(x):

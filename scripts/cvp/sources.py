@@ -10,7 +10,7 @@ from .net import AccessError
 # Aggregators re-use Crossref data, so agreement between them is not independent confirmation.
 FAMILY = {"crossref": "crossref", "openalex": "crossref-derived", "semanticscholar": "crossref-derived",
           "datacite": "datacite", "pubmed": "nlm", "europepmc": "nlm", "arxiv": "arxiv",
-          "openlibrary": "library-catalogue"}
+          "openlibrary": "library-catalogue", "scispace": "crossref-derived"}
 
 
 def rec(source, entry, **kw):
@@ -30,6 +30,20 @@ def _json(e):
     if not isinstance(e["body"], (dict, list)):
         raise AccessError(f"unexpected non-JSON reply from {e['url'].split('/')[2]}")
     return e["body"]
+
+
+# -- SciSpace: read by the assistant through the official connector, never called from here ---------
+def scispace_record(item):
+    """One reply of the connector's `fetch` tool, stored unchanged as {"ref_id", "accessed", "paper"}."""
+    p = item["paper"]
+    m = p.get("metadata") or {}
+    names = [n for n in m.get("authors") or [] if n]
+    # The index repeats an author for each affiliation.
+    names = [n for i, n in enumerate(names) if n not in names[:i]]
+    kind = str(m.get("publication_type") or "").lower().replace(" ", "-")
+    return rec("scispace", {"url": p["url"].split("?")[0], "accessed": item["accessed"]}, title=p["title"], doi=clean_doi(m.get("doi")),
+               authors=[_person(n) for n in names], years=[int(m["year"])] if m.get("year") else [], container=[m["venue"]] if m.get("venue") else [],
+               publisher=m.get("publisher"), type=kind if kind == "journal-article" else None)
 
 
 # -- Crossref ---------------------------------------------------------------

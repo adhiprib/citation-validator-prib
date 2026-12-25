@@ -98,6 +98,8 @@ Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar ya
 | `S2_API_KEY`, `NCBI_API_KEY` | batas permintaan lebih tinggi |
 
 Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
+Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) terhubung, asisten juga mencari di sana untuk entri yang
+belum terselesaikan oleh layanan lain. Konektor ini opsional.
 Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
 
 Naskah tetap berada di komputer. Yang dikirim hanya judul, penulis pertama, tahun, dan pengenal seperti DOI.
@@ -113,11 +115,11 @@ Naskah tetap berada di komputer. Yang dikirim hanya judul, penulis pertama, tahu
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 136 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 142 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 136 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 142 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci, dan Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
@@ -139,7 +141,7 @@ Lima proyek lain dibaca sebagai pembanding: [CiteCheck](https://github.com/color
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references), dan
 [refchecker](https://github.com/markrussinovich/refchecker). Terima kasih kepada para pembuatnya, juga kepada layanan terbuka
-yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, dan Open Library.
+yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, dan SciSpace.
 
 ## Lisensi
 

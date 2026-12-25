@@ -1,6 +1,6 @@
 # Verification policy
 
-Contents: status rules, field comparison, sources, no network, integrity, claims, privacy and safety.
+Contents: status rules, field comparison, sources, SciSpace, no network, integrity, claims, privacy and safety.
 
 ## Bibliographic status
 
@@ -46,12 +46,30 @@ five fields were compared and agree.
 | Semantic Scholar | search | `S2_API_KEY`, optional |
 | arXiv | arXiv ID | none |
 | Open Library | ISBN, book search | none |
+| SciSpace | extra title search, through its connector only | none; see below |
 
 Google Scholar has no public API and is not queried. GARUDA has no adapter; see `indonesian-sources.md`. Scite is used
 only through an official connector.
 
 Replies are cached for 30 days in the output folder. Each request has a timeout, at most two retries and a minimum gap
 per host. A host that keeps failing is left alone for the rest of the run.
+
+## SciSpace
+
+Only the assistant can reach the connector; the script never calls SciSpace. The audit works without it.
+
+1. For each unresolved entry call `search` with the exact cited title and `limit:5`. Send the title only, no manuscript text.
+2. If a result has the same title, call `fetch` with its `id`. The search result alone lists at most three authors.
+   A result on the same topic with another title is not a match: leave it out.
+3. Save `[{"ref_id": "R2", "accessed": "UTC time", "paper": FETCH_REPLY}]`. Keep `title`, `url` and `metadata` unchanged;
+   you may drop `text`.
+4. Run `audit --scispace FILE`. A record is a search candidate and passes the same comparison as any other. If it has a DOI,
+   the tool reads that DOI at Crossref too, for the volume, pages and notices.
+
+SciSpace shows no volume, issue or pages, sometimes no journal, and no retraction notice: on 2026-12-25 it listed the retracted
+arsenic paper (10.1126/science.1197258) without one. A match that rests on SciSpace alone therefore has integrity UNKNOWN.
+No match in SciSpace is not evidence that a work does not exist. If the connector asks for a sign-in, a paid plan or
+refuses more searches, stop and report what was not checked.
 
 ## No network
 

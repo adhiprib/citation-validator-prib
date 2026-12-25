@@ -98,6 +98,8 @@ No key is required. These environment variables help with long lists:
 | `S2_API_KEY`, `NCBI_API_KEY` | higher limits |
 
 If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
+If the [SciSpace connector](https://claude.com/marketplace/connectors/scispace) is connected, the assistant also searches there for
+entries that the other services could not settle. It is optional.
 Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
 `api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
 
@@ -114,11 +116,11 @@ Your manuscript stays on the machine. Only titles, first authors, years and iden
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 136 tests, no network
+pip install pytest && python -m pytest tests          # 142 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 136 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 142 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key, and Semantic Scholar refused all of them. PubMed has been tested with mock
@@ -141,7 +143,7 @@ Five more projects were read for comparison: [CiteCheck](https://github.com/colo
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references) and
 [refchecker](https://github.com/markrussinovich/refchecker). Thanks to their authors, and to the open services that answer the
-queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv and Open Library.
+queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library and SciSpace.
 
 ## Licence
 

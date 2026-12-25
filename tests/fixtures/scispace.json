@@ -1,0 +1,77 @@
+[
+ {
+  "ref_id": "R2",
+  "accessed": "2026-12-25T06:00:00Z",
+  "paper": {
+   "id": "analisis-keselamatan-termohidrolik-bulk-shielding-reaktor-sxreq88m2k",
+   "title": "Analisis keselamatan termohidrolik bulk shielding reaktor kartini",
+   "url": "https://scispace.com/papers/analisis-keselamatan-termohidrolik-bulk-shielding-reaktor-sxreq88m2k?utm_source=claude&utm_medium=tool",
+   "metadata": {
+    "authors": [
+     "Azizul Khakim"
+    ],
+    "year": 2015,
+    "date": "2015-10-01",
+    "doi": "10.17146/TDM.2015.17.3.2321",
+    "citations": 1,
+    "publication_type": "Journal Article",
+    "open_access": true
+   }
+  }
+ },
+ {
+  "ref_id": "R10",
+  "accessed": "2026-12-25T06:00:00Z",
+  "paper": {
+   "id": "analisis-desain-proses-sistem-pendingin-pada-reaktor-riset-2mocwd4lil",
+   "title": "Analisis desain proses sistem pendingin pada reaktor riset inovatif 50 mw",
+   "url": "https://scispace.com/papers/analisis-desain-proses-sistem-pendingin-pada-reaktor-riset-2mocwd4lil?utm_source=claude&utm_medium=tool",
+   "metadata": {
+    "authors": [
+     "SD Sukmanto Dibyo",
+     "Eph Endiah Puji Hastuti",
+     "Idi Ign. Djoko Irianto"
+    ],
+    "year": 2015,
+    "date": "2015-03-15",
+    "publisher": "Badan Tenaga Nuklir Nasional (BATAN)",
+    "doi": "10.17146/TDM.2015.17.1.2235",
+    "citations": 4,
+    "publication_type": "Journal Article",
+    "open_access": true
+   }
+  }
+ },
+ {
+  "ref_id": "R1",
+  "accessed": "2026-12-25T06:00:00Z",
+  "paper": {
+   "id": "deep-learning-1yhycv11u1",
+   "title": "Deep learning",
+   "url": "https://scispace.com/papers/deep-learning-1yhycv11u1?utm_source=claude&utm_medium=tool",
+   "metadata": {
+    "authors": [
+     "Yann LeCun",
+     "Yann LeCun",
+     "Yoshua Bengio",
+     "Geoffrey E. Hinton",
+     "Geoffrey E. Hinton"
+    ],
+    "year": 2015,
+    "date": "2015-05-28",
+    "venue": "Nature",
+    "publisher": "Nature Research",
+    "doi": "10.1038/NATURE14539",
+    "citations": 74614,
+    "publication_type": "Journal Article",
+    "open_access": false,
+    "topics": [
+     "Deep learning",
+     "Object detection",
+     "Cognitive neuroscience of visual object recognition",
+     "Abstraction (linguistics)"
+    ]
+   }
+  }
+ }
+]

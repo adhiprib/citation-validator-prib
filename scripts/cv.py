@@ -6,7 +6,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from cvp import __version__, claims, report, styles, verify  # noqa: E402
+from cvp import __version__, claims, report, sources, styles, verify  # noqa: E402
 from cvp.citations import find_citations, link, name_mismatches, typed_numbers  # noqa: E402
 from cvp.extract import extract  # noqa: E402
 from cvp.net import Client, now  # noqa: E402
@@ -50,8 +50,15 @@ def cmd_audit(a):
             if not (str(m.get("evidence_url", "")).startswith("https://") and m.get("accessed") and m.get("title")):
                 sys.exit("each manual record needs ref_id, title, evidence_url (https) and accessed")
             manual.setdefault(m["ref_id"], []).append({k: v for k, v in m.items() if k != "ref_id"})
+    leads = {}
+    if a.scispace:
+        for m in json.loads(pathlib.Path(a.scispace).read_text(encoding="utf-8")):
+            p = m.get("paper") or {}
+            if not (m.get("ref_id") and m.get("accessed") and p.get("title") and str(p.get("url", "")).startswith("https://scispace.com/")):
+                sys.exit("each SciSpace item needs ref_id, accessed and paper (the unchanged reply of the connector's fetch tool)")
+            leads.setdefault(m["ref_id"], []).append(sources.scispace_record(m))
     use = tuple(a.sources.split(",")) if a.sources else verify.DEFAULT_SOURCES
-    results = [verify.verify(r, cl, use, manual.get(r["id"], ())) for r in doc["refs"]]
+    results = [verify.verify(r, cl, use, manual.get(r["id"], ()), leads.get(r["id"], ())) for r in doc["refs"]]
     st = styles.detect(cites, doc["refs"])
     au = {"tool": f"citation-validator-prib {__version__}", "source": doc["source"], "created": now(), "results": results, "issues": issues,
           "citations": cites, "style": st, "format": styles.validate(doc, cites, a.style or (st["style"] if st["confidence"] != "low" else None)),
@@ -119,6 +126,7 @@ def main(argv=None):
     p.add_argument("--style", help="style to check against (default: detected)")
     p.add_argument("--sources", help="search order, comma separated: " + ",".join(verify.DEFAULT_SOURCES))
     p.add_argument("--manual", help="JSON records read by hand")
+    p.add_argument("--scispace", help="JSON file with papers fetched through the SciSpace connector")
     p.add_argument("--claims", help="JSON claim verdicts to check")
     p.add_argument("--responses", help="JSON bundle of responses fetched with another tool")
     p.add_argument("--offline", action="store_true", help="use stored responses only and list what is missing")

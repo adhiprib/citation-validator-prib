@@ -36,6 +36,15 @@ style, format[], claims[], warnings[], notes[]
   "container": ["Jurnal ..."], "volume": "2", "issue": "1", "pages": "5-9", "doi": null}]
 ```
 
+## --scispace: papers fetched through the SciSpace connector
+
+`paper` is the reply of the connector's `fetch` tool; `text` may be left out. See "SciSpace" in `verification-policy.md`.
+
+```json
+[{"ref_id": "R2", "accessed": "2026-12-25T06:00:00Z",
+  "paper": {"title": "...", "url": "https://scispace.com/papers/...", "metadata": {"authors": ["..."], "year": 2015, "doi": "..."}}}]
+```
+
 ## --claims: claim verdicts to check
 
 `source_file` is relative to the claims file and holds the text that was read. `quote` is the passage that carries the verdict.

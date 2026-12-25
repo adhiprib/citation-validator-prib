@@ -8,7 +8,7 @@ UNVERIFIABLE, not NOT_FOUND, until these sources have been checked.
 
 | Jenis / Kind | Periksa / Check |
 |---|---|
-| Artikel jurnal / article | GARUDA `https://garuda.kemdiktisaintek.go.id/`, laman jurnal (OJS), DOI pada halaman artikel |
+| Artikel jurnal / article | SciSpace (jika konektornya ada / if its connector is available), GARUDA `https://garuda.kemdiktisaintek.go.id/`, laman jurnal (OJS), DOI pada halaman artikel |
 | Akreditasi jurnal / accreditation | SINTA. Akreditasi menilai jurnal, bukan membuktikan artikelnya ada / it rates the journal and does not prove that an article exists |
 | Skripsi, tesis, disertasi / thesis | Repositori perguruan tinggi / the university's repository |
 | Buku / book | Katalog Perpustakaan Nasional, ISBN, laman penerbit |
