@@ -1,0 +1,560 @@
+[
+ {
+  "id": "R1",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "IDDES Evaluation of Oscillating Hydraulic Jumps",
+  "source": "https://hal.science/hal-04446179v1",
+  "raw": "Jesudhas, V., Murzyn, F., & Balachandar, R. (2018). IDDES Evaluation of Oscillating Hydraulic Jumps. *POWERMEMS*, *40*, 05067. https://doi.org/10.1051/e3sconf/20184005067"
+ },
+ {
+  "id": "R2",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "The Effect of Virtual Tour on the Intention to Book Tourist Destination",
+  "source": "https://doaj.org/article/012fea6648f0425b8f9273f94b30c72a",
+  "raw": "Haghighinasab, M., Narimanyfandoghloui, S., & Lahiji, N. N. (2025). The Effect of Virtual Tour on the Intention to Book Tourist Destination. *Journal of Plant Production*, *10*(19), 145–162. https://doi.org/10.22133/tlj.2025.477953.1207"
+ },
+ {
+  "id": "R3",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Basics of doubly heavy tetraquarks",
+  "source": "https://hal.science/hal-01982823v1",
+  "raw": "Valcarce, A., Richard, J., & Vijande, J. (2018). Basics of doubly heavy tetraquarks. *CMS’2020, 53rd CIRP Conference on Manufacturing Systems*, *1137*, 012038. https://doi.org/10.1088/1742-6596/1137/1/012038"
+ },
+ {
+  "id": "R4",
+  "group": "merged",
+  "faulty": true,
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Floatable photocatalytic hydrogel nanocomposites for large-scale solar hydrogen production",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37106047/",
+  "raw": "Lee, W. H., Lee, C. W., Cha, G. D., Lee, B. H., Jeong, J. H., Park, H., Heo, J., Bootharaju, M. S., Sunwoo, S. H., Kim, J. H., Ahn, K. H., Kim, D. H., & Hyeon, T. (2023). Floatable photocatalytic hydrogel nanocomposites for for green supply chains in reverse logistics. *Nature nanotechnology*, *18*(7), 754–762."
+ },
+ {
+  "id": "R5",
+  "group": "merged",
+  "faulty": true,
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "EFFECT OF USING WASTE FIBERS ON THE STRENGTH PROPERTIES  OF SUSTAINABLE REACTIVE POWDER CONCRETE",
+  "source": "https://doaj.org/article/01fa2ef25c21409c918c9f6acda049dd",
+  "raw": "Hasan, S. S. (2024). EFFECT OF USING WASTE FIBERS ON THE STRENGTH Cultured Head Lettuce with using Solar Energy for Operating Fertigation System. *Mağallaẗ Al-kūfaẗ Al-handasiyyaẗ*, *15*(1), 95–107."
+ },
+ {
+  "id": "R6",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Self-Powered energy harvester strain sensing device for structural health monitoring",
+  "source": "https://hal.science/hal-01497552v1",
+  "raw": "Álvarez, A., Bafleur, M., Dilhac, J., Colomer, J., Dragomirescu, D., Lopez, J., Zhu, M., & Miribel, P. (2016). Self-Powered energy harvester strain sensing device for structural health monitoring. *World Conference TRIZ Future 2011-2014*, *773*, 12070–12070. https://doi.org/10.1088/1742-6596/773/1/012070"
+ },
+ {
+  "id": "R7",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Modelling of Robotic Drilling",
+  "source": "https://hal.science/hal-01693139v1",
+  "raw": "Garnier, S., Subrin, K., & Waiyagan, K. (2017). Modelling of Robotic Drilling. *16th CIRP Conference on Modeling of Machining Operations*, *58*, 416–421. https://doi.org/10.1016/j.procir.2017.03.246"
+ },
+ {
+  "id": "R8",
+  "group": "cut_right",
+  "faulty": false,
+  "expect": "cut title, everything else right: title reported as minor, DOI not called another work's",
+  "title": "Piezoelectrically enhanced photocatalysis of K(x)Na(1-x)NbO(3) (KNN) microstructures for efficient water purification",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36976638/",
+  "raw": "Guo, R., Liu, M., Xing, Y., Bai, T., Zhao, C., Huang, H., & Zhang, H. (2023). Piezoelectrically enhanced photocatalysis of K(x)Na(1-x)NbO(3) (KNN). *Nanoscale*, *15*(15), 6920–6933. https://doi.org/10.1039/d2nr07311k"
+ },
+ {
+  "id": "R9",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "evalPM: a framework for evaluating machine learning models for particulate matter prediction",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37979062/",
+  "raw": "Woltmann, L., Deepe, J., Hartmann, C., & Lehner, W. (2023). evalPM: a framework for evaluating machine learning models for particulate matter prediction. *Environmental monitoring and assessment*, *195*, 1628. https://doi.org/10.1007/s10661-023-11996-y"
+ },
+ {
+  "id": "R10",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Towards a risk-oriented Smart PSS Engineering framework",
+  "source": "https://hal-emse.ccsd.cnrs.fr/emse-02565988v1",
+  "raw": "Coba, C. M., Boucher, X., Gonzalez-Feliu, J., Vuillaume, F., & Gay, A. (2020). Towards a risk-oriented Smart PSS Engineering framework. *POWERMEMS*, *93*, 753–758. https://doi.org/10.1016/j.procir.2020.03.054"
+ },
+ {
+  "id": "R11",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Influence of porosity on the fatigue behaviour of additively fabricated TA6V alloys",
+  "source": "https://hal.science/hal-03884203v1",
+  "raw": "Le, V., Pessard, E., Morel, F., & Edy, F. (2018). Influence of porosity on the fatigue behaviour of additively fabricated TA6V alloys. *12th International Fatigue Congress (FATIGUE 2018)*, *165*, 02008. https://doi.org/10.1051/matecconf/201816502008"
+ },
+ {
+  "id": "R12",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "W mass and Triple Gauge Couplings at Tevatron",
+  "source": "https://in2p3.hal.science/in2p3-00753749v1",
+  "raw": "Petroff, P. (2012). W mass and Triple Gauge Couplings at Tevatron. *Hadron Collider Physics Symposium (HCP2012)*, *49*, 14002. https://doi.org/10.1051/epjconf/20134914002"
+ },
+ {
+  "id": "R13",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "ANALYSIS OF THE FUNCTIONAL CHARACTERISTICS’  MONETARY POLICY",
+  "source": "https://doaj.org/article/05cbe06b24a0442eaae6e3b1b94567e6",
+  "raw": "Atamanchuk, Z., & Tymchyshyn–Chemerys, J. (2018). ANALYSIS OF THE FUNCTIONAL CHARACTERISTICS’  MONETARY POLICY. *Фінансово-кредитна діяльність: проблеми теорії та практики*, *1*(24). https://doi.org/10.18371/fcaptp.v1i24.128454"
+ },
+ {
+  "id": "R14",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Microbiological and chemical characteristics of beaches along the Taranto Gulf (Ionian Sea, Southern Italy)",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35604473/",
+  "raw": "De Giglio, O., Narracci, M., Apollonio, F., Triggiano, F., Acquaviva, M. I., Caroppo, C., Diella, G., Di Leo, A., Fasano, F., Giandomenico, S., Spada, L., Cavallo, R. A., & Montagna, M. T. (2022). Microbiological and chemical characteristics of beaches along the Taranto Gulf (Ionian Sea, Southern Italy). *Environmental monitoring and assessment*, *194*, 585. https://doi.org/10.1007/s10661-022-10103-x"
+ },
+ {
+  "id": "R15",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "The Effect of the Expressive Art therapy Package with a Unity-Oriented Approach on Subjective Well-being of Middle-Aged Women",
+  "source": "https://doaj.org/article/01183c630b8c4637bbb67151ea6f3cd0",
+  "raw": "Darouei, P., Nazeri, A., Mohammadi, A. Z., & Motia, M. (2025). The Effect of the Expressive Art therapy Package with a Unity-Oriented Approach on Subjective Well-being of Middle-Aged Women. *پژوهشنامه روانشناسی مثبت*, *11*(2), 123–146. https://doi.org/10.22108/ppls.2026.131333.2222"
+ },
+ {
+  "id": "R16",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Technical and Economic Analysis of a Wind Power Generation System for Rural Electrification in Subequatorial Area of Africa",
+  "source": "https://hal.science/hal-01058683v1",
+  "raw": "Bogno, B., Sali, M., & Aillerie, M. (2014). Technical and Economic Analysis of a Wind Power Generation System for Rural Electrification in Subequatorial Area of Africa. *TMREES14 International ConferenceTechnologies and Materials for Renewable Energy, Environment and Sustainability*, *50*, 773–781. https://doi.org/10.1016/j.egypro.2014.06.095"
+ },
+ {
+  "id": "R17",
+  "group": "cut_right",
+  "faulty": false,
+  "expect": "cut title, everything else right: title reported as minor, DOI not called another work's",
+  "title": "Exploring the potential for improving material utilization efficiency to secure lithium supply for China's battery supply chain",
+  "source": "https://doaj.org/article/061d0de8c19c4b7a8f1f26710dec73fd",
+  "raw": "Sun, X., Hao, H., Geng, Y., Liu, Z., & Zhao, F. (2024). Exploring the potential for improving material utilization efficiency to. *Fundamental Research*, *4*(1), 167–177. https://doi.org/10.1016/j.fmre.2022.12.008"
+ },
+ {
+  "id": "R18",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "Analysis of Difference in Importance and Need for Basic Core Competence of Clinical Dental Hygienists",
+  "source": "https://doaj.org/article/12903d51aff8445588b638cd6fbb9eec",
+  "raw": "Lee, S., Lee, C., & Shin, M. (2020). Analysis of Difference in Importance and Need for Basic Core Competence of Clinical Dental Hygienists. *Frontiers in physiology*, *20*(3), 146–154. https://doi.org/10.17135/jdhs.2020.20.3.146"
+ },
+ {
+  "id": "R19",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "On the possibility of using waste disposable gloves as recycled fibers in sustainable 3D concrete printing using different additives",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37402786/",
+  "raw": "Mousavi, S. S., & Dehestani, M. (2023). On the possibility of using waste disposable gloves as recycled fibers in sustainable 3D concrete printing using different additives. *Scientific reports*, *13*, 10949. https://doi.org/10.1038/s41598-023-37803-9"
+ },
+ {
+  "id": "R20",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "Development of a method for automated 5G and beyond network slices penetration testing",
+  "source": "https://doaj.org/article/0611ff1f155947e28ac437a36fec6e7d",
+  "raw": "Odarchenko, R., Iavich, M., & Pinchuk, A. (2025). Development of a method for automated 5G and beyond network slices penetration testing. *Радіоелектронні і комп'ютерні системи*, *2025*(1), 248–263. https://doi.org/10.32620/reks.2025.1.17"
+ },
+ {
+  "id": "R21",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Alumina-Forming Austenitic (AFA) steels and aluminium-based coating on 15-15 Ti steel to limit mechanical damage in presence of liquid lead-bismuth eutectic and liquid lead",
+  "source": "https://lilloa.hal.science/hal-03436219v1",
+  "raw": "Serre, I. P., Ponsot, I., & Vogt, J. (2021). Alumina-Forming Austenitic (AFA) steels and aluminium-based coating on 15-15 Ti steel to limit mechanical damage in presence of liquid lead-bismuth eutectic and liquid lead. *ESREL 2015*. https://doi.org/10.1051/matecconf/202134902007"
+ },
+ {
+  "id": "R22",
+  "group": "merged",
+  "faulty": true,
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Rapid Rituximab: An Inpatient Pilot Project to Increase Education and Use Among Oncology Nurses",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35939733/",
+  "raw": "Schade, C. (2022). Rapid Rituximab: An Inpatient Pilot Project to Increase disorders via machine learning. *Clinical journal of oncology nursing*, *26*(4), 433–437."
+ },
+ {
+  "id": "R23",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "The Altitudinal Paradox: Biomass dependence, emissions, and sustainable pathways in the Garhwal Himalaya",
+  "source": "https://doaj.org/article/01e23e226d554a438085831b3013d4b2",
+  "raw": "Singh, N., Riyal, M. K., Singh, B., Sati, S. P., & Khanduri, V. P. (2026). The Altitudinal Paradox: Biomass dependence, emissions, and sustainable pathways in the Garhwal Himalaya. *Next Sustainability*, *8*, 100459. https://doi.org/10.1016/j.nxsust.2026.100459"
+ },
+ {
+  "id": "R24",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Mixed finite element method of a seawater intrusion problem in confined aquifers",
+  "source": "https://hal.science/hal-04139476v1",
+  "raw": "Medarhri, I., Farhloul, M., Najib, K., Slimani, S., & Zine, A. (2021). Mixed finite element method of a seawater intrusion problem in confined aquifers. *15th Conference on Quark Confinement and the Hadron Spectrum*, *314*, 05004. https://doi.org/10.1051/e3sconf/202131405004"
+ },
+ {
+  "id": "R25",
+  "group": "cut_wrong",
+  "faulty": true,
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Indolent Adenocarcinoma In Situ Mistaken as Aggressive during Lung Cancer Screening Program: To Heal or to Harm?",
+  "source": "https://doaj.org/article/014fcd3c89704e28b2743acb4596832d",
+  "raw": "Orlandi, R., Mattioni, G., Rolli, L., & Pastorino, U. (2024). Indolent Adenocarcinoma In Situ Mistaken as Aggressive during Lung. *Surgeries*, *5*(3), 867–874. https://doi.org/10.1038/s41598-021-98837-5"
+ },
+ {
+  "id": "R26",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "Analysis of G. Gubaydullin’s articles published in the “Maktap” magazine in 1913",
+  "source": "https://doaj.org/article/016b467d1a9b435d9d94db41eac0ab16",
+  "raw": "Galiullina, D. M. (2022). Analysis of G. Gubaydullin’s articles published in the “Maktap” magazine in 1913. *Историческая этнология*, *7*(3), 482–491. https://doi.org/10.22378/he.2022-7-3.482-491"
+ },
+ {
+  "id": "R27",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "Graphitic Carbon Nitride with Dopant Induced Charge Localization for Enhanced Photoreduction of CO(2) to CH(4)",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31559128/",
+  "raw": "Fu, J., Liu, K., Jiang, K., Li, H., An, P., Li, W., Zhang, N., Li, H., Xu, X., Zhou, H., Tang, D., Wang, X., Qiu, X., & Liu, M. (2019). Graphitic Carbon Nitride with Dopant Induced Charge Localization for Enhanced Photoreduction of CO(2) to CH(4). *Advanced science (Weinheim, Baden-Wurttemberg, Germany)*, *6*, 1900796. https://doi.org/10.1002/advs.201900796"
+ },
+ {
+  "id": "R28",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Human behavior in free search online shopping scenarios can be predicted from EEG activation using Hjorth parameters",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38027474/",
+  "raw": "Horr, N. K., Mousavi, B., Han, K., Li, A., & Tang, R. (2023). Human behavior in free search online shopping scenarios can be predicted from EEG activation using Hjorth parameters. *Frontiers in neuroscience*, *17*, 1191350. https://doi.org/10.3389/fnins.2023.1191213"
+ },
+ {
+  "id": "R29",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Insight into Pretreatment Methods of Lignocellulosic Biomass to Increase Biogas Yield: Current State, Challenges, and Opportunities",
+  "source": "https://doaj.org/article/01c0057a2c434114a1b17158746e0e2c",
+  "raw": "Hernández-Beltrán, J. U., Lira, I. O. H., Cruz-Santos, M. M., Saucedo-Luevanos, A., Hernández-Terán, F., & Balagurusamy, N. (2019). Insight into Pretreatment Methods of Lignocellulosic Biomass to Increase Biogas Yield: Current State, Challenges, and Opportunities. *Applied Sciences*, *9*, 3858. https://doi.org/10.3390/app9183721"
+ },
+ {
+  "id": "R30",
+  "group": "cut_right",
+  "faulty": false,
+  "expect": "cut title, everything else right: title reported as minor, DOI not called another work's",
+  "title": "Three-dimensional numerical study of the reactive powder concrete segments in tunnel lining",
+  "source": "https://doaj.org/article/01f321f798be4ff59588de1801660bde",
+  "raw": "Satih, A. H., Salman, A. M. I., Dhiya’a, J. S., farman, B. B., & Abdelmajeed, A. (2022). Three-dimensional numerical study of the reactive powder. *Curved and Layered Structures*, *9*(1), 286–294. https://doi.org/10.1515/cls-2022-0022"
+ },
+ {
+  "id": "R31",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Vibration behaviour of a bio-composite sandwich with auxetic core",
+  "source": "https://hal.science/hal-02955860v1",
+  "raw": "Essassi, K., Rebiere, J., Mahi, A. E., Toure, M., Souf, M. A. B., Bouguecha, A., & Haddar, M. (2018). Vibration behaviour of a bio-composite sandwich with auxetic core. *2nd Franco-Chinese Acoustic Conference (FCAC)*, *283*, 09004. https://doi.org/10.1051/matecconf/201928309004"
+ },
+ {
+  "id": "R32",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "Multiplex Real-Time Polymerase Chain Reaction Analysis of Pathogens in Peri-Implantitis and Periodontitis: A Randomized Trial",
+  "source": "https://doaj.org/article/1517e40cd70440d785b4383588613ec1",
+  "raw": "Jo, E. (2024). Multiplex Real-Time Polymerase Chain Reaction Analysis of Pathogens in Peri-Implantitis and Periodontitis: A Randomized Trial. *치위생과학회지*, *24*(2), 97–106. https://doi.org/10.17135/jdhs.2024.24.2.97"
+ },
+ {
+  "id": "R33",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "For Ratio Analysis of the Efficiency of Budget Expenses on Social Policy Aimed at Overcoming Poverty in Russian Regions",
+  "source": "https://doaj.org/article/0188ac3a82c84a43ab2fd87624458908",
+  "raw": "Dorofeev, M. L. (2023). For Ratio Analysis of the Efficiency of Budget Expenses on Social Policy Aimed at Overcoming Poverty in Russian Regions. *Вестник Российского экономического университета имени Г. В. Плеханова*, *20*(5), 38–49. https://doi.org/10.21686/2413-2829-2023-38-49"
+ },
+ {
+  "id": "R34",
+  "group": "cut_right",
+  "faulty": false,
+  "expect": "cut title, everything else right: title reported as minor, DOI not called another work's",
+  "title": "K-aurein: A notable aurein 1.2-derived peptide that modulates Candida albicans filamentation and reduces biofilm biomass",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37442853/",
+  "raw": "Silva, M. L., Carneiro, M. N., Cavalcante, R. M. B., Guerrero, J. A. P., Fontenelle, R. O. S., Lorenzón, E. N., Cilli, E. M., & Carneiro, V. A. (2023). K-aurein: A notable aurein 1.2-derived peptide that modulates. *Amino acids*, *55*(8), 1003–1012. https://doi.org/10.1007/s00726-023-03288-z"
+ },
+ {
+  "id": "R35",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "Does helimulching after severe wildfire affect soil fungal diversity and community composition in a Mediterranean ecosystem?",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37315593/",
+  "raw": "Espinosa, J., Dejene, T., Fernández, C., Madrigal, J., Aponte, C., & Martín-Pinto, P. (2023). Does helimulching after severe wildfire affect soil fungal diversity and community composition in a Mediterranean ecosystem?. *The Science of the total environment*, *892*, 164752. https://doi.org/10.1016/j.scitotenv.2023.164752"
+ },
+ {
+  "id": "R36",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "Global status of lignocellulosic biorefinery: Challenges and perspectives",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34838977/",
+  "raw": "Singh, N., Singhania, R. R., Nigam, P. S., Dong, C. D., Patel, A. K., & Puri, M. (2022). Global status of lignocellulosic biorefinery: Challenges and perspectives. *Bioresource technology*, *344*, 126415. https://doi.org/10.1016/j.biortech.2021.126415"
+ },
+ {
+  "id": "R37",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "Innovative model of trigeneration system generating desalinated water, hot and cold by using low grade heat recovery from nuclear reactor set in cascade of sorption devices",
+  "source": "https://doaj.org/article/318189d0348d4a9d8a2a7be5dfcf246c",
+  "raw": "Ryszard, Z., Marcin, M., & Maciej, L. (2019). Innovative model of trigeneration system generating desalinated water, hot and cold by using low grade heat recovery from nuclear reactor set in cascade of sorption devices. *E3S Web of Conferences*, *116*, 00108. https://doi.org/10.1051/e3sconf/201911600108"
+ },
+ {
+  "id": "R38",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Special Issue on Soil Erosion: Dust Control and Sand Stabilization (Volume II)",
+  "source": "https://doaj.org/article/0dd806c47537415383229c2b5bf98da3",
+  "raw": "Katra, I. (2023). Special Issue on Soil Erosion: Dust Control and Sand Stabilization (Volume II). *Applied Sciences*, *13*, 1864. https://doi.org/10.3390/app13031727"
+ },
+ {
+  "id": "R39",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Constraint-Based Feedback for the Interactive Design of Buildings Thermal Insulating Envelopes",
+  "source": "https://imt-mines-albi.hal.science/hal-01847286v1",
+  "raw": "Santa, A. F. B., Vareilles, É., Chantry, P., Aldanondo, M., & Gaborit, P. (2017). Constraint-Based Feedback for the Interactive Design of Buildings Thermal Insulating Envelopes. *6th International Virtual Conference of Engineering Against Failure*, *141*, 245–249. https://doi.org/10.1016/j.egypro.2017.11.100"
+ },
+ {
+  "id": "R40",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Assimilation of SAR-derived flood observations for improving fluvial flood forecast",
+  "source": "https://cnrs.hal.science/hal-04741950v1",
+  "raw": "Nguyen, T. H., Ricci, S., Piacentini, A., Kettig, P., Fatras, C., & Baillarin, S. (2022). Assimilation of SAR-derived flood observations for improving fluvial flood forecast. *14 th International HydroInformatics Conference*, *1136*. https://doi.org/10.1088/1755-1315/1136/1/012018"
+ },
+ {
+  "id": "R41",
+  "group": "cut_wrong",
+  "faulty": true,
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "ZNF692 Promotes the Progression of Colon Adenocarcinoma by Regulating HSF4 Expression",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38435777/",
+  "raw": "Yang, Z., Wu, H., Dai, D., Yuan, Y., & Shao, X. (2023). ZNF692 Promotes the Progression of Colon. *Iranian journal of public health*, *52*(12), 2601–2610. https://doi.org/10.21608/jpp.2024.258607.1298"
+ },
+ {
+  "id": "R42",
+  "group": "cut_wrong",
+  "faulty": true,
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Growth Performance, Survival Rate, and Water Quality in an Aquaculture System Using Different Feeding Strategies for Juveniles of Nile Tilapia (Oreochromis niloticus)",
+  "source": "https://doaj.org/article/02c7de31105c44ac9b0ac32d49897e06",
+  "raw": "Ribeiro, D., Carvalho, E. D., & Fonseca, G. (2024). Growth Performance, Survival Rate, and Water Quality in an Aquaculture System Using. *Aquatic Sciences and Engineering*, *39*(1), 17–23. https://doi.org/10.21608/jpp.2024.258607.1298"
+ },
+ {
+  "id": "R43",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "Open problems and perspectives offered by current and future instruments",
+  "source": "https://hal.science/hal-03734408v1",
+  "raw": "Gerin, M. (2010). Open problems and perspectives offered by current and future instruments. *Chemistry in Astrophysical Media, AstrOHP 2010*, *18*, 06002. https://doi.org/10.1051/epjconf/20111806002"
+ },
+ {
+  "id": "R44",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "Effect of welding speed on the microstructure and hardness distribution of laser beam welding joints",
+  "source": "https://doaj.org/article/009f2f60e3ee4436860ca6e377978a27",
+  "raw": "Xin-yuan, C., Kui-lin, L., Yong-hao, L., & Zhao-deng, L. (2015). Effect of welding speed on the microstructure and hardness distribution of laser beam welding joints. *Advances in Materials Science and Engineering*, *37*(6), 714–720. https://doi.org/10.13374/j.issn2095-9389.2015.06.006"
+ },
+ {
+  "id": "R45",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "DZero data-intensive computing on the Open Science Grid",
+  "source": "https://in2p3.hal.science/in2p3-00250685v1",
+  "raw": "Abbott, B., Baranovski, A., Diesburg, M., Garzoglio, G., Kurca, T., & Mhashilkar, P. (2007). DZero data-intensive computing on the Open Science Grid. *International Conference on Computing in High Energy and Nuclear Physics (CHEP07)*, *119*, 062001. https://doi.org/10.1088/1742-6596/119/6/062001"
+ },
+ {
+  "id": "R46",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Frequency-Domain Optimization of Multi-TMD Systems Using Hierarchical PSO for Offshore Wind Turbine Vibration Suppression",
+  "source": "https://doaj.org/article/018c928180d94dd887b3879e0500bdfd",
+  "raw": "Zhou, C., Fu, D., Ma, X., Shen, Z., & Guan, Y. (2025). Frequency-Domain Optimization of Multi-TMD Systems Using Hierarchical PSO for Offshore Wind Turbine Vibration Suppression. *Energies*, *18*, 6717. https://doi.org/10.3390/en18246580"
+ },
+ {
+  "id": "R47",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "A Geographical Analysis of Landfill Sites in the City of Ramadi and the Possibility of Investing in the Production of Electrical Energy",
+  "source": "https://doaj.org/article/0409c70c68dc403ea171ae6f7ba452a7",
+  "raw": "M, S. A., & H, N. S. (2020). A Geographical Analysis of Landfill Sites in the City of Ramadi and the Possibility of Investing in the Production of Electrical Energy. *International journal of environmental research and public health*, *2020*(2), 1296–1325. https://doi.org/10.37653/juah.2020.170880"
+ },
+ {
+  "id": "R48",
+  "group": "artno_right",
+  "faulty": false,
+  "expect": "genuine, no issue, article number: VERIFIED or minor",
+  "title": "Design and Test of a Fiber Bragg Grating Vibration Sensor for a Warning Sign Pile",
+  "source": "https://doaj.org/article/013dd2ce065b49a787071ce605664438",
+  "raw": "Mahissi, M., Dossou, M., Sandah, F., Tu, T., & Cai, W. (2026). Design and Test of a Fiber Bragg Grating Vibration Sensor for a Warning Sign Pile. *Sensors*, *26*, 7440. https://doi.org/10.3390/s26237440"
+ },
+ {
+  "id": "R49",
+  "group": "merged",
+  "faulty": true,
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Effects of iron ions, doping methods and nanotubular morphology on TiO(2) solar photocatalytic performance",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34185696/",
+  "raw": "Melki, R., Laoufi, N. A., & Mouheb, A. (2021). Effects of iron ions, doping methods and nanotubular for green supply chains in reverse logistics. *Water science and technology : a journal of the International Association on Water Pollution Research*, *83*(12), 3020–3032."
+ },
+ {
+  "id": "R50",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "Analysis on the Utilization of Renewable Energy for Carbon Neutralization in Sewage Treatment Facilities",
+  "source": "https://doaj.org/article/0ef12720049d43728c3ab0fb4cf91807",
+  "raw": "Yoon, Y., Park, J., Kang, J., Choi, J., Park, J., & Kwak, P. (2022). Analysis on the Utilization of Renewable Energy for Carbon Neutralization in Sewage Treatment Facilities. *Advances in Materials Science and Engineering*, *44*(12), 543–551. https://doi.org/10.4491/KSEE.2022.44.12.543"
+ },
+ {
+  "id": "R51",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Bio-inspired Generative Design for Contact Interfaces",
+  "source": "https://hal.science/hal-04922862v1",
+  "raw": "Hernandez-Aristizabal, D., Arroyave-Tobón, S., & Linares, J. (2024). Bio-inspired Generative Design for Contact Interfaces. *10th International Conference on Greenhouse Gas Control Technologies*, *128*, 245–249. https://doi.org/10.1016/j.procir.2024.03.011"
+ },
+ {
+  "id": "R52",
+  "group": "cut_right",
+  "faulty": false,
+  "expect": "cut title, everything else right: title reported as minor, DOI not called another work's",
+  "title": "Experimental exposure of healthy subjects with emissions from a gas metal arc welding process--part II: biomonitoring of chromium and nickel",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22311006/",
+  "raw": "Gube, M., Brand, P., Schettgen, T., Bertram, J., Gerards, K., Reisgen, U., & Kraus, T. (2013). Experimental exposure of healthy subjects with emissions from a gas metal. *International archives of occupational and environmental health*, *86*(1), 31–7. https://doi.org/10.1007/s00420-012-0738-8"
+ },
+ {
+  "id": "R53",
+  "group": "merged",
+  "faulty": true,
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Evaluation of the performance of two types of low volume high velocity ventilation systems for the CO2 welding process",
+  "source": "https://doaj.org/article/07bf8203ab754456a8055f8d944f5c8b",
+  "raw": "Sabzehali, S., Rismanchian, M., & Feizi, A. (2023). Evaluation of the performance of two types of low volume for green supply chains in reverse logistics. *International Journal of Environmental Health Engineering*, *12*(1), 32–32."
+ },
+ {
+  "id": "R54",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "COST ANALYSIS OF TUBERCULOSIS CONTROL ACTIVITIES CENTERED AT THE PATIENT AND PERFORMED ON THE OUT-PATIENT BASIS IN THE URBAN SETTINGS",
+  "source": "https://doaj.org/article/0189eb661f174a9ba402347e411e853d",
+  "raw": "Gelmanova, I. E., Zemlyanaya, N. A., Yedilbaev, A. B., & Kruk, E. A. (2016). COST ANALYSIS OF TUBERCULOSIS CONTROL ACTIVITIES CENTERED AT THE PATIENT AND PERFORMED ON THE OUT-PATIENT BASIS IN THE URBAN SETTINGS. *Chemical Engineering Transactions*, *94*(7), 16–24. https://doi.org/10.21292/2075-1230-2016-94-7-16-24"
+ },
+ {
+  "id": "R55",
+  "group": "cut_wrong",
+  "faulty": true,
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Plastic deformation in silicon nitride ceramics via bond switching at coherent interfaces",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36302007/",
+  "raw": "Zhang, J., Liu, G., Cui, W., Ge, Y., Du, S., Gao, Y., Zhang, Y., Li, F., Chen, Z., Du, S., & Chen, K. (2022). Plastic deformation in silicon nitride ceramics via. *Science (New York, N.Y.)*, *378*(6618), 371–376. https://doi.org/10.1038/s41598-021-98837-5"
+ },
+ {
+  "id": "R56",
+  "group": "series_right",
+  "faulty": false,
+  "expect": "genuine paper from a proceedings series, cited with the event: VERIFIED or minor",
+  "title": "A model for exploring technological changes in new systems",
+  "source": "https://hal.science/hal-05403758v1",
+  "raw": "Taheri, A., Cavallucci, D., & Oget, D. (2014). A model for exploring technological changes in new systems. *World Conference TRIZ Future 2011-2014*, *131*, 1146–1156. https://doi.org/10.1016/j.proeng.2015.12.436"
+ },
+ {
+  "id": "R57",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "Lean Leadership as a Tool to Minimize the Impact of Uncertainty on Individual and Organizational Attitudes and Behaviour: A Meta-Analysis",
+  "source": "https://doaj.org/article/03889985d279484ab35a47ca990dd7cb",
+  "raw": "Kutbi, J. (2018). Lean Leadership as a Tool to Minimize the Impact of Uncertainty on Individual and Organizational Attitudes and Behaviour: A Meta-Analysis. *Water science and technology : a journal of the International Association on Water Pollution Research*, *38*(3), 277–294. https://doi.org/10.21608/aja.2018.17422"
+ },
+ {
+  "id": "R58",
+  "group": "script_wrong",
+  "faulty": true,
+  "expect": "another real journal in Latin letters, record with the journal in another script: not VERIFIED, or the name listed as unchecked",
+  "title": "Gender Analysis Republishing Violence on Celebrities' Instagram Pages",
+  "source": "https://doaj.org/article/00f7500ea92242b492402b9426f33f2d",
+  "raw": "Kamali, T. S., & Tavassoli, A. (2022). Gender Analysis Republishing Violence on Celebrities' Instagram Pages. *Agronomy*, *8*(29), 435–395. https://doi.org/10.22054/nms.2022.62157.1244"
+ },
+ {
+  "id": "R59",
+  "group": "script_right",
+  "faulty": false,
+  "expect": "genuine, journal in another script: VERIFIED or minor",
+  "title": "Method for determining phase shift using two-phase interpolation transformation",
+  "source": "https://doaj.org/article/06f4acb999a7402d9932ef04eab06a1d",
+  "raw": "Gubin, S., Tyshko, S., Bezmenov, S., Dovhyi, I., & Chimbanga, E. (2024). Method for determining phase shift using two-phase interpolation transformation. *Радіоелектронні і комп'ютерні системи*, *2024*(3), 96–107. https://doi.org/10.32620/reks.2024.3.07"
+ },
+ {
+  "id": "R60",
+  "group": "artno_wrong",
+  "faulty": true,
+  "expect": "no issue, wrong article number: pages reported",
+  "title": "Dissimilar Resistance Welding of NiTi Microwires for High-Performance SMA Bundle Actuators",
+  "source": "https://doaj.org/article/07785cbb3dd043caa83e62bb172db211",
+  "raw": "Scholtes, D., Zäh, R., Faupel, B., Seelecke, S., & Motzki, P. (2024). Dissimilar Resistance Welding of NiTi Microwires for High-Performance SMA Bundle Actuators. *Actuators*, *13*, 537. https://doi.org/10.3390/act13100400"
+ },
+ {
+  "id": "R61",
+  "group": "cut_wrong",
+  "faulty": true,
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Enhanced Recovery After Surgery: Are the Principles Applicable to Adult and Geriatric Acute Care and Trauma Surgery?",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30711234/",
+  "raw": "Singh, M., Askari, R., & Stopfkuchen-Evans, M. (2019). Enhanced Recovery After Surgery: Are the Principles Applicable to. *Anesthesiology clinics*, *37*(1), 67–77. https://doi.org/10.1007/s11356-021-14302-w"
+ },
+ {
+  "id": "R62",
+  "group": "series_wrong",
+  "faulty": true,
+  "expect": "paper from a proceedings series under the name of another real event: not VERIFIED, or the name listed as unchecked",
+  "title": "Experimental and numerical analysis of a new wind tunnel for building and mechanical ventilation components performance assessment",
+  "source": "https://hal.science/hal-04287121v1",
+  "raw": "Mahiba, G. E., Mélois, A., & Mankibi, M. E. (2023). Experimental and numerical analysis of a new wind tunnel for building and mechanical ventilation components performance assessment. *CIRP CMS*, *396*, 02036. https://doi.org/10.1051/e3sconf/202339602036"
+ }
+]

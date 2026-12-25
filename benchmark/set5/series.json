@@ -1,0 +1,1022 @@
+{
+ "series": [
+  {
+   "src": "hal",
+   "series": "10.1088/1742-6596",
+   "title": "Basics of doubly heavy tetraquarks",
+   "authors": [
+    "A. Valcarce",
+    "J.-M. Richard",
+    "J. Vijande"
+   ],
+   "year": "2018",
+   "journal": "13th International Conference on Beauty, Charm and  Hyperons",
+   "volume": null,
+   "issue": null,
+   "pages": "012038",
+   "doi": "10.1088/1742-6596/1137/1/012038",
+   "url": "https://hal.science/hal-01982823v1",
+   "hal_volume": "1137",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1742-6596",
+   "title": "DZero data-intensive computing on the Open Science Grid",
+   "authors": [
+    "B. Abbott",
+    "A. Baranovski",
+    "M. Diesburg",
+    "G. Garzoglio",
+    "T. Kurca",
+    "P. Mhashilkar"
+   ],
+   "year": "2007",
+   "journal": "International Conference on Computing in High Energy and Nuclear Physics (CHEP07)",
+   "volume": null,
+   "issue": null,
+   "pages": "062001",
+   "doi": "10.1088/1742-6596/119/6/062001",
+   "url": "https://in2p3.hal.science/in2p3-00250685v1",
+   "hal_volume": "119",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1742-6596",
+   "title": "Spin Observables in Transition-Distribution-Amplitude Studies",
+   "authors": [
+    "J P Lansberg",
+    "B Pire",
+    "L Szymanowski"
+   ],
+   "year": "2010",
+   "journal": "19th International Spin Physics Symposium (SPIN2010)",
+   "volume": null,
+   "issue": null,
+   "pages": "012090",
+   "doi": "10.1088/1742-6596/295/1/012090",
+   "url": "https://in2p3.hal.science/in2p3-00544735v1",
+   "hal_volume": "295",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1742-6596",
+   "title": "Self-Powered energy harvester strain sensing device for structural health monitoring",
+   "authors": [
+    "A Álvarez",
+    "Marise Bafleur",
+    "Jean-Marie Dilhac",
+    "J Colomer",
+    "Daniela Dragomirescu",
+    "J. Lopez",
+    "M Zhu",
+    "Pedro Miribel"
+   ],
+   "year": "2016",
+   "journal": "POWERMEMS",
+   "volume": null,
+   "issue": null,
+   "pages": "12070 - 12070",
+   "doi": "10.1088/1742-6596/773/1/012070",
+   "url": "https://hal.science/hal-01497552v1",
+   "hal_volume": "773",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1757-899X",
+   "title": "Numerical analysis of the bulge test in temperature for the EN AW 6061-T6 sheet",
+   "authors": [
+    "A Boyer",
+    "L Germain",
+    "H Laurent",
+    "D Neto",
+    "M Oliveira"
+   ],
+   "year": "2020",
+   "journal": "IDDRG 2020",
+   "volume": null,
+   "issue": null,
+   "pages": "012024",
+   "doi": "10.1088/1757-899X/967/1/012024",
+   "url": "https://hal.science/hal-04649967v1",
+   "hal_volume": "967",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1757-899X",
+   "title": "Pink Beam Magnified Topo-Tomography",
+   "authors": [
+    "C. Yildirim",
+    "W. Ludwig",
+    "A. Shukla",
+    "L. Puertas Peláez"
+   ],
+   "year": "2026",
+   "journal": "46th Risø International Symposium on Materials Science",
+   "volume": null,
+   "issue": null,
+   "pages": "012051",
+   "doi": "10.1088/1757-899X/1350/1/012051",
+   "url": "https://hal.science/hal-05867212v1",
+   "hal_volume": "1350",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1757-899X",
+   "title": "Modelling of Columnar-to-Equiaxed and Equiaxed-to- Columnar Transitions in Ingots Using a Multiphase Model",
+   "authors": [
+    "Nicolas Leriche",
+    "Hervé Combeau",
+    "Charles-André Gandin",
+    "Miha Zaloznik"
+   ],
+   "year": "2015",
+   "journal": "MCWASP XIV: International Conference on Modelling of Casting, Welding and Advanced Solidification Processes",
+   "volume": null,
+   "issue": null,
+   "pages": "012087",
+   "doi": "10.1088/1757-899X/84/1/012087",
+   "url": "https://minesparis-psl.hal.science/hal-01254330v1",
+   "hal_volume": "84",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1757-899X",
+   "title": "New Intelligent Semi-Products based on Recycled Carbon Fibres",
+   "authors": [
+    "Alexandre Faure",
+    "Olivier Mantaux",
+    "Arnaud Gillet",
+    "Gilles Cazaurang"
+   ],
+   "year": "2021",
+   "journal": "International Conference on Innovation in Aviation & Space to the Satisfaction of the European Citizens",
+   "volume": null,
+   "issue": null,
+   "pages": "012102",
+   "doi": "10.1088/1757-899X/1226/1/012102",
+   "url": "https://hal.science/hal-05781005v1",
+   "hal_volume": "1226",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1755-1315",
+   "title": "Green building incentive model during design recognition to ensure the reliability of green building operation and maintenance achievement",
+   "authors": [
+    "Mohammed Ali Berawi",
+    "Van Basten",
+    "Yusuf Latief",
+    "Igor Crevits"
+   ],
+   "year": "2019",
+   "journal": "3rd International Conference on Eco Engineering Development",
+   "volume": null,
+   "issue": null,
+   "pages": "1-10",
+   "doi": "10.1088/1755-1315/426/1/012020",
+   "url": "https://uphf.hal.science/hal-03382649v1",
+   "hal_volume": "426",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1755-1315",
+   "title": "Assimilation of SAR-derived flood observations for improving fluvial flood forecast",
+   "authors": [
+    "Thanh Huy Nguyen",
+    "Sophie Ricci",
+    "Andrea Piacentini",
+    "P. Kettig",
+    "Christophe Fatras",
+    "S. Baillarin"
+   ],
+   "year": "2022",
+   "journal": "14 th International HydroInformatics Conference",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1088/1755-1315/1136/1/012018",
+   "url": "https://cnrs.hal.science/hal-04741950v1",
+   "hal_volume": "1136",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1755-1315",
+   "title": "Sociological approach to the territorialization of night-time atmospheres",
+   "authors": [
+    "Houel Nicolas",
+    "Potard Saïg"
+   ],
+   "year": "2022",
+   "journal": "8th International Light Symposium: Re-thinking Lighting Design in a Sustainable Future (Light Symposium 2022)",
+   "volume": null,
+   "issue": null,
+   "pages": "361-372",
+   "doi": "10.1088/1755-1315/1099/1/012036",
+   "url": "https://hal.science/hal-05161157v1",
+   "hal_volume": "1099",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1088/1755-1315",
+   "title": "Modelling of “Water-in-glass” Solar Water Heaters Installation",
+   "authors": [
+    "Julien Gambade",
+    "Hervé Noël",
+    "Patrick Glouannec",
+    "Anthony Magueresse"
+   ],
+   "year": "2022",
+   "journal": "7th International Conference on Sustainable and Renewable Energy Engineering (ICSREE 2022)",
+   "volume": null,
+   "issue": null,
+   "pages": "012004",
+   "doi": "10.1088/1755-1315/1050/1/012004",
+   "url": "https://hal.science/hal-05695857v1",
+   "hal_volume": "1050",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/e3sconf",
+   "title": "Mixed finite element method of a seawater intrusion problem in confined aquifers",
+   "authors": [
+    "Ibtissam Medarhri",
+    "Mohamed Farhloul",
+    "Khalid Najib",
+    "Soumia Slimani",
+    "Abdelmalek Zine"
+   ],
+   "year": "2021",
+   "journal": "SAWIS International Conference on GIS and Applied Computing for Water Resources (WMAD21)",
+   "volume": null,
+   "issue": null,
+   "pages": "05004",
+   "doi": "10.1051/e3sconf/202131405004",
+   "url": "https://hal.science/hal-04139476v1",
+   "hal_volume": "314",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/e3sconf",
+   "title": "Vestale loop: a robust, versatile, reliable and remote controlled bench for environmental magnetic sensing at hectometric scale",
+   "authors": [
+    "Clément Dezord",
+    "Gilles Micolau",
+    "Chahine Abbas",
+    "Arnaud Mesgouez",
+    "Elisabeth Pozzo Di Borgo"
+   ],
+   "year": "2022",
+   "journal": "i-DUST 2022 – Inter-Disciplinary Underground Science and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1051/e3sconf/202235702001",
+   "url": "https://cnrs.hal.science/hal-04180151v1",
+   "hal_volume": "357",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/e3sconf",
+   "title": "IDDES Evaluation of Oscillating Hydraulic Jumps",
+   "authors": [
+    "Vimaldoss Jesudhas",
+    "Frédéric Murzyn",
+    "Ram Balachandar"
+   ],
+   "year": "2018",
+   "journal": "E3S Web of Conferences: River Flow 2018 - Ninth International Conference on Fluvial Hydraulics",
+   "volume": null,
+   "issue": null,
+   "pages": "05067",
+   "doi": "10.1051/e3sconf/20184005067",
+   "url": "https://hal.science/hal-04446179v1",
+   "hal_volume": "40",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/e3sconf",
+   "title": "Experimental and numerical analysis of a new wind tunnel for building and mechanical ventilation components performance assessment",
+   "authors": [
+    "Ghizlane El Mahiba",
+    "Adeline Mélois",
+    "Mohamed El Mankibi"
+   ],
+   "year": "2023",
+   "journal": "The 11th International Conference on Indoor Air Quality, Ventilation & Energy Conservation in Buildings (IAQVEC2023)",
+   "volume": null,
+   "issue": null,
+   "pages": "02036",
+   "doi": "10.1051/e3sconf/202339602036",
+   "url": "https://hal.science/hal-04287121v1",
+   "hal_volume": "396",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/matecconf",
+   "title": "Vibration behaviour of a bio-composite sandwich with auxetic core",
+   "authors": [
+    "Khawla Essassi",
+    "Jean-Luc Rebiere",
+    "Abderrahim El Mahi",
+    "Mahamane Toure",
+    "Mohamed Amine Ben Souf",
+    "Anas Bouguecha",
+    "Mohamed Haddar"
+   ],
+   "year": "2018",
+   "journal": "2nd Franco-Chinese Acoustic Conference (FCAC)",
+   "volume": null,
+   "issue": null,
+   "pages": "09004",
+   "doi": "10.1051/matecconf/201928309004",
+   "url": "https://hal.science/hal-02955860v1",
+   "hal_volume": "283",
+   "hal_journal": "MATEC Web of Conferences"
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/matecconf",
+   "title": "Experimental determination of the critical locus of binary systems containing CO2 and an ethyl ester",
+   "authors": [
+    "Niramol Juntarachat",
+    "Lucie Coniglio",
+    "Romain Privat",
+    "Jean-Noël Jaubert"
+   ],
+   "year": "2013",
+   "journal": "XXXIX JEEP - 39TH EDITION OF THE JOINT EUROPEAN DAYS ON EQUILIBRIUM BETWEEN PHASES",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1051/matecconf/20130301020",
+   "url": "https://hal.univ-lorraine.fr/hal-01292158v1",
+   "hal_volume": "3",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/matecconf",
+   "title": "Influence of porosity on the fatigue behaviour of additively fabricated TA6V alloys",
+   "authors": [
+    "Viet-Duc Le",
+    "Etienne Pessard",
+    "Franck Morel",
+    "François Edy"
+   ],
+   "year": "2018",
+   "journal": "12th International Fatigue Congress (FATIGUE 2018)",
+   "volume": null,
+   "issue": null,
+   "pages": "02008",
+   "doi": "10.1051/matecconf/201816502008",
+   "url": "https://hal.science/hal-03884203v1",
+   "hal_volume": "165",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/matecconf",
+   "title": "Alumina-Forming Austenitic (AFA) steels and aluminium-based coating on 15-15 Ti steel to limit mechanical damage in presence of liquid lead-bismuth eutectic and liquid lead",
+   "authors": [
+    "Ingrid Proriol Serre",
+    "Ines Ponsot",
+    "Jean-Bernard Vogt"
+   ],
+   "year": "2021",
+   "journal": "6th International Virtual Conference of Engineering Against Failure",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1051/matecconf/202134902007",
+   "url": "https://lilloa.hal.science/hal-03436219v1",
+   "hal_volume": null,
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/epjconf",
+   "title": "Dust evolution in pre-stellar cores",
+   "authors": [
+    "Charlène Lefèvre",
+    "Laurent Pagani",
+    "Bilal Ladjelate",
+    "Michiel Min",
+    "Hiroyuki Hirashita",
+    "Robert Zylka"
+   ],
+   "year": "2019",
+   "journal": "mm Universe @ NIKA2",
+   "volume": null,
+   "issue": null,
+   "pages": "00013",
+   "doi": "10.1051/epjconf/202022800013",
+   "url": "https://hal.science/hal-02483918v1",
+   "hal_volume": "228",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/epjconf",
+   "title": "Open problems and perspectives offered by current and future instruments",
+   "authors": [
+    "Maryvonne Gerin"
+   ],
+   "year": "2010",
+   "journal": "Chemistry in Astrophysical Media, AstrOHP 2010",
+   "volume": null,
+   "issue": null,
+   "pages": "06002",
+   "doi": "10.1051/epjconf/20111806002",
+   "url": "https://hal.science/hal-03734408v1",
+   "hal_volume": "18",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/epjconf",
+   "title": "Two-photon decay of fully-charmed tetraquarks from light-by-light scattering at the LHC",
+   "authors": [
+    "Volodymyr Biloshytskyi",
+    "Lucian Harland-Lang",
+    "Bogdan Malaescu",
+    "Vladimir Pascalutsa",
+    "Kristof Schmieden",
+    "Matthias Schott"
+   ],
+   "year": "2022",
+   "journal": "15th Conference on Quark Confinement and the Hadron Spectrum",
+   "volume": null,
+   "issue": null,
+   "pages": "06007",
+   "doi": "10.1051/epjconf/202227406007",
+   "url": "https://hal.science/hal-03882914v1",
+   "hal_volume": "274",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1051/epjconf",
+   "title": "W mass and Triple Gauge Couplings at Tevatron",
+   "authors": [
+    "P. Petroff"
+   ],
+   "year": "2012",
+   "journal": "Hadron Collider Physics Symposium (HCP2012)",
+   "volume": null,
+   "issue": null,
+   "pages": "14002",
+   "doi": "10.1051/epjconf/20134914002",
+   "url": "https://in2p3.hal.science/in2p3-00753749v1",
+   "hal_volume": "49",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.egypro",
+   "title": "A coupled hydromechanical fault model for the study of the integrity and safety of geological storage of CO2",
+   "authors": [
+    "Ariane Ducellier",
+    "Darius Seyedi",
+    "Evelyne Foerster"
+   ],
+   "year": "2010",
+   "journal": "10th International Conference on Greenhouse Gas Control Technologies",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1016/j.egypro.2011.02.490",
+   "url": "https://brgm.hal.science/hal-00563812v1",
+   "hal_volume": null,
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.egypro",
+   "title": "Constraint-Based Feedback for the Interactive Design of Buildings Thermal Insulating Envelopes",
+   "authors": [
+    "Andres Felipe Barco Santa",
+    "Élise Vareilles",
+    "Philippe Chantry",
+    "Michel Aldanondo",
+    "Paul Gaborit"
+   ],
+   "year": "2017",
+   "journal": "CPESE 2017 - 4th International Conference on Power and Energy Systems Engineering",
+   "volume": null,
+   "issue": null,
+   "pages": "245-249",
+   "doi": "10.1016/j.egypro.2017.11.100",
+   "url": "https://imt-mines-albi.hal.science/hal-01847286v1",
+   "hal_volume": "141",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.egypro",
+   "title": "Technical and Economic Analysis of a Wind Power Generation System for Rural Electrification in Subequatorial Area of Africa",
+   "authors": [
+    "Bachirou Bogno",
+    "Mohammadou Sali",
+    "Michel Aillerie"
+   ],
+   "year": "2014",
+   "journal": "TMREES14 International ConferenceTechnologies and Materials for Renewable Energy, Environment and Sustainability",
+   "volume": null,
+   "issue": null,
+   "pages": "773-781",
+   "doi": "10.1016/j.egypro.2014.06.095",
+   "url": "https://hal.science/hal-01058683v1",
+   "hal_volume": "50",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.egypro",
+   "title": "Development of a Case Study for Eco-Industrial Park Deployment under Uncertainty",
+   "authors": [
+    "E. Kuznetsova",
+    "Enrico Zio"
+   ],
+   "year": "2015",
+   "journal": "ESREL 2015",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1016/j.egypro.2013.07.028",
+   "url": "https://hal.science/hal-01232232v1",
+   "hal_volume": null,
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.proeng",
+   "title": "Variability of the mechanical properties among flax fiber bundles and strands",
+   "authors": [
+    "Antoine Barbulee",
+    "Moussa Gomina"
+   ],
+   "year": "2017",
+   "journal": "3rd International Conference on Natural Fibers - Advanced Materials for a Greener World (ICNF)",
+   "volume": null,
+   "issue": null,
+   "pages": "487 - 493",
+   "doi": "10.1016/j.proeng.2017.07.068",
+   "url": "https://normandie-univ.hal.science/hal-02175432v1",
+   "hal_volume": "200",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.proeng",
+   "title": "Selective Ammonia Gas Sensor based on SnO<sub>2</sub>-APTES Modification",
+   "authors": [
+    "Mohamad Hijazi",
+    "Mathilde Rieu",
+    "Valérie Stambouli",
+    "Guy Tournier",
+    "Jean-Paul Viricelle",
+    "Christophe Pijolat"
+   ],
+   "year": "2016",
+   "journal": "30th anniversary Eurosensors Conference (EUROSENSORS 2016)",
+   "volume": null,
+   "issue": null,
+   "pages": "280-283",
+   "doi": "10.1016/j.proeng.2016.11.193",
+   "url": "https://hal.science/hal-01436032v1",
+   "hal_volume": "168",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.proeng",
+   "title": "A model for exploring technological changes in new systems",
+   "authors": [
+    "Ali Taheri",
+    "Denis Cavallucci",
+    "David Oget"
+   ],
+   "year": "2014",
+   "journal": "World Conference TRIZ Future 2011-2014",
+   "volume": null,
+   "issue": null,
+   "pages": "1146-1156",
+   "doi": "10.1016/j.proeng.2015.12.436",
+   "url": "https://hal.science/hal-05403758v1",
+   "hal_volume": "131",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.proeng",
+   "title": "Influence of physical and chemical treatments on the mechanical properties of bamboo fibers",
+   "authors": [
+    "Milene M. Eloy da Costa",
+    "Santino L.S. Melo",
+    "João Victor Miranda dos Santos",
+    "Eduardo Araújo",
+    "George Cunha",
+    "Enio Pontes de Deus",
+    "Nicolas Schmitt"
+   ],
+   "year": "2017",
+   "journal": "3rd International Conference on Natural Fibers: Advanced Materials for a Greener World (ICNF 2017)",
+   "volume": null,
+   "issue": null,
+   "pages": "",
+   "doi": "10.1016/j.proeng.2017.07.064",
+   "url": "https://hal.science/hal-01714048v1",
+   "hal_volume": null,
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.procir",
+   "title": "Bio-inspired Generative Design for Contact Interfaces",
+   "authors": [
+    "David Hernandez-Aristizabal",
+    "Santiago Arroyave-Tobón",
+    "Jean-Marc Linares"
+   ],
+   "year": "2024",
+   "journal": "34th CIRP Design Conference",
+   "volume": null,
+   "issue": null,
+   "pages": "245-249",
+   "doi": "10.1016/j.procir.2024.03.011",
+   "url": "https://hal.science/hal-04922862v1",
+   "hal_volume": "128",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.procir",
+   "title": "Towards a risk-oriented Smart PSS Engineering framework",
+   "authors": [
+    "Camilo Murillo Coba",
+    "Xavier Boucher",
+    "Jesus Gonzalez-Feliu",
+    "François Vuillaume",
+    "Alexandre Gay"
+   ],
+   "year": "2020",
+   "journal": "CMS’2020, 53rd CIRP Conference on Manufacturing Systems",
+   "volume": null,
+   "issue": null,
+   "pages": "753-758",
+   "doi": "10.1016/j.procir.2020.03.054",
+   "url": "https://hal-emse.ccsd.cnrs.fr/emse-02565988v1",
+   "hal_volume": "93",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.procir",
+   "title": "Solving Facility Layout Problem with safety consideration of Reconfigurable Manufacturing and Assembly Systems",
+   "authors": [
+    "Mariem Besbes",
+    "Yassine Idel Mahjoub",
+    "Thérèse Bonte",
+    "Thierry Berger",
+    "Yves Sallez",
+    "Zolghadri Marc"
+   ],
+   "year": "2021",
+   "journal": "CIRP CMS",
+   "volume": null,
+   "issue": null,
+   "pages": "1942-1947",
+   "doi": "10.1016/j.procir.2021.11.328",
+   "url": "https://uphf.hal.science/hal-03528808v1",
+   "hal_volume": "104",
+   "hal_journal": null
+  },
+  {
+   "src": "hal",
+   "series": "10.1016/j.procir",
+   "title": "Modelling of Robotic Drilling",
+   "authors": [
+    "Sébastien Garnier",
+    "Kévin Subrin",
+    "Kriangkrai Waiyagan"
+   ],
+   "year": "2017",
+   "journal": "16th CIRP Conference on Modeling of Machining Operations",
+   "volume": null,
+   "issue": null,
+   "pages": "416 - 421",
+   "doi": "10.1016/j.procir.2017.03.246",
+   "url": "https://hal.science/hal-01693139v1",
+   "hal_volume": "58",
+   "hal_journal": null
+  }
+ ],
+ "script": [
+  {
+   "src": "doaj",
+   "language": "RU",
+   "title": "COST ANALYSIS OF TUBERCULOSIS CONTROL ACTIVITIES CENTERED AT THE PATIENT AND PERFORMED ON THE OUT-PATIENT BASIS IN THE URBAN SETTINGS",
+   "authors": [
+    "I. E. Gelmanova",
+    "N. A. Zemlyanaya",
+    "A. B. Yedilbaev",
+    "E. A. Kruk"
+   ],
+   "year": "2016",
+   "journal": "Туберкулез и болезни лёгких",
+   "volume": "94",
+   "issue": "7",
+   "pages": "16-24",
+   "doi": "10.21292/2075-1230-2016-94-7-16-24",
+   "url": "https://doaj.org/article/0189eb661f174a9ba402347e411e853d"
+  },
+  {
+   "src": "doaj",
+   "language": "RU",
+   "title": "For Ratio Analysis of the Efficiency of Budget Expenses on Social Policy Aimed at Overcoming Poverty in Russian Regions",
+   "authors": [
+    "M. L. Dorofeev"
+   ],
+   "year": "2023",
+   "journal": "Вестник Российского экономического университета имени Г. В. Плеханова",
+   "volume": "20",
+   "issue": "5",
+   "pages": "38-49",
+   "doi": "10.21686/2413-2829-2023-38-49",
+   "url": "https://doaj.org/article/0188ac3a82c84a43ab2fd87624458908"
+  },
+  {
+   "src": "doaj",
+   "language": "RU",
+   "title": "Analysis of G. Gubaydullin’s articles published in the “Maktap” magazine in 1913",
+   "authors": [
+    "Dilyara M. Galiullina"
+   ],
+   "year": "2022",
+   "journal": "Историческая этнология",
+   "volume": "7",
+   "issue": "3",
+   "pages": "482-491",
+   "doi": "https://doi.org/10.22378/he.2022-7-3.482-491",
+   "url": "https://doaj.org/article/016b467d1a9b435d9d94db41eac0ab16"
+  },
+  {
+   "src": "doaj",
+   "language": "UK",
+   "title": "Method for determining phase shift using two-phase interpolation transformation",
+   "authors": [
+    "Sergiy Gubin",
+    "Sergiy Tyshko",
+    "Serhii Bezmenov",
+    "Ihor Dovhyi",
+    "Emma Chimbanga"
+   ],
+   "year": "2024",
+   "journal": "Радіоелектронні і комп'ютерні системи",
+   "volume": "2024",
+   "issue": "3",
+   "pages": "96-107",
+   "doi": "10.32620/reks.2024.3.07",
+   "url": "https://doaj.org/article/06f4acb999a7402d9932ef04eab06a1d"
+  },
+  {
+   "src": "doaj",
+   "language": "UK",
+   "title": "ANALYSIS OF THE FUNCTIONAL CHARACTERISTICS’  MONETARY POLICY",
+   "authors": [
+    "Z. Atamanchuk",
+    "J. Tymchyshyn–Chemerys"
+   ],
+   "year": "2018",
+   "journal": "Фінансово-кредитна діяльність: проблеми теорії та практики",
+   "volume": "1",
+   "issue": "24",
+   "pages": "",
+   "doi": "10.18371/fcaptp.v1i24.128454",
+   "url": "https://doaj.org/article/05cbe06b24a0442eaae6e3b1b94567e6"
+  },
+  {
+   "src": "doaj",
+   "language": "UK",
+   "title": "Development of a method for automated 5G and beyond network slices penetration testing",
+   "authors": [
+    "Roman Odarchenko",
+    "Maksim Iavich",
+    "Alla Pinchuk"
+   ],
+   "year": "2025",
+   "journal": "Радіоелектронні і комп'ютерні системи",
+   "volume": "2025",
+   "issue": "1",
+   "pages": "248-263",
+   "doi": "10.32620/reks.2025.1.17",
+   "url": "https://doaj.org/article/0611ff1f155947e28ac437a36fec6e7d"
+  },
+  {
+   "src": "doaj",
+   "language": "FA",
+   "title": "The Effect of the Expressive Art therapy Package with a Unity-Oriented Approach on Subjective Well-being of Middle-Aged Women",
+   "authors": [
+    "Parisa Darouei",
+    "Afsaneh Nazeri",
+    "Ali Zadeh Mohammadi",
+    "Mahdi Motia"
+   ],
+   "year": "2025",
+   "journal": "پژوهشنامه روانشناسی مثبت",
+   "volume": "11",
+   "issue": "2",
+   "pages": "123-146",
+   "doi": "10.22108/ppls.2026.131333.2222",
+   "url": "https://doaj.org/article/01183c630b8c4637bbb67151ea6f3cd0"
+  },
+  {
+   "src": "doaj",
+   "language": "FA",
+   "title": "Gender Analysis Republishing Violence on Celebrities' Instagram Pages",
+   "authors": [
+    "Talat Sadat Kamali",
+    "Afsaneh Tavassoli"
+   ],
+   "year": "2022",
+   "journal": "مطالعات رسانه‌های نوین",
+   "volume": "8",
+   "issue": "29",
+   "pages": "435-395",
+   "doi": "10.22054/nms.2022.62157.1244",
+   "url": "https://doaj.org/article/00f7500ea92242b492402b9426f33f2d"
+  },
+  {
+   "src": "doaj",
+   "language": "FA",
+   "title": "The Effect of Virtual Tour on the Intention to Book Tourist Destination",
+   "authors": [
+    "Manijeh Haghighinasab",
+    "Samira Narimanyfandoghloui",
+    "Nazila Niakan Lahiji"
+   ],
+   "year": "2025",
+   "journal": "گردشگری و اوقات فراغت",
+   "volume": "10",
+   "issue": "19",
+   "pages": "145-162",
+   "doi": "10.22133/tlj.2025.477953.1207",
+   "url": "https://doaj.org/article/012fea6648f0425b8f9273f94b30c72a"
+  },
+  {
+   "src": "doaj",
+   "language": "AR",
+   "title": "Lean Leadership as a Tool to Minimize the Impact of Uncertainty on Individual and Organizational Attitudes and Behaviour: A Meta-Analysis",
+   "authors": [
+    "Jameel Kutbi"
+   ],
+   "year": "2018",
+   "journal": "المجلة العربية للإدارة",
+   "volume": "38",
+   "issue": "3",
+   "pages": "277-294",
+   "doi": "10.21608/aja.2018.17422",
+   "url": "https://doaj.org/article/03889985d279484ab35a47ca990dd7cb"
+  },
+  {
+   "src": "doaj",
+   "language": "AR",
+   "title": "A Geographical Analysis of Landfill Sites in the City of Ramadi and the Possibility of Investing in the Production of Electrical Energy",
+   "authors": [
+    "Salah A. M",
+    "Nazeer S. H"
+   ],
+   "year": "2020",
+   "journal": "مجلة جامعة الأنبار للعلوم الإنسانية",
+   "volume": "2020",
+   "issue": "2",
+   "pages": "1296-1325",
+   "doi": "10.37653/juah.2020.170880",
+   "url": "https://doaj.org/article/0409c70c68dc403ea171ae6f7ba452a7"
+  },
+  {
+   "src": "doaj",
+   "language": "AR",
+   "title": "المزاح المذموم وأثره بين الزوجين دراسة فقهية مقارنة لأبواب \"الأسرة والجنايات\" / Reprehensible joking and its effect between spouses: A comparative jurisprudential study of the chapters on \"Family and Crimes\"",
+   "authors": [
+    "سهام عبدالحليم عبدالمنعم عبدالرحمن"
+   ],
+   "year": "2024",
+   "journal": "مجلة البحوث الفقهیة والقانونیة",
+   "volume": "47",
+   "issue": "47",
+   "pages": "2927-2994",
+   "doi": "10.21608/jlr.2024.318902.1516",
+   "url": "https://doaj.org/article/03b8636c9a0a447cb4ed717e3c4b4588"
+  },
+  {
+   "src": "doaj",
+   "language": "ZH",
+   "title": "Effect of welding speed on the microstructure and hardness distribution of laser beam welding joints",
+   "authors": [
+    "CAO Xin-yuan",
+    "LUO Kui-lin",
+    "LU Yong-hao",
+    "LI Zhao-deng"
+   ],
+   "year": "2015",
+   "journal": "工程科学学报",
+   "volume": "37",
+   "issue": "6",
+   "pages": "714-720",
+   "doi": "10.13374/j.issn2095-9389.2015.06.006",
+   "url": "https://doaj.org/article/009f2f60e3ee4436860ca6e377978a27"
+  },
+  {
+   "src": "doaj",
+   "language": "ZH",
+   "title": "A Two-Modal Weather Classification Method and Its Application in Photovoltaic Power Probability Prediction",
+   "authors": [
+    "FU Xiaobiao",
+    "HOU Jiaqi",
+    "LI Baoju",
+    "WEN Yakun",
+    "LAI Xiaowen",
+    "GUO Lei",
+    "WANG Zhiwei",
+    "WANG Yao",
+    "ZHANG Haifeng",
+    "LI Dexin"
+   ],
+   "year": "2024",
+   "journal": "发电技术",
+   "volume": "45",
+   "issue": "2",
+   "pages": "299-311",
+   "doi": "10.12096/j.2096-4528.pgt.23017",
+   "url": "https://doaj.org/article/00a2c868fdd34c88aa96efca02ea2c9d"
+  },
+  {
+   "src": "doaj",
+   "language": "KO",
+   "title": "Multiplex Real-Time Polymerase Chain Reaction Analysis of Pathogens in Peri-Implantitis and Periodontitis: A Randomized Trial",
+   "authors": [
+    "Eun-Deok Jo"
+   ],
+   "year": "2024",
+   "journal": "치위생과학회지",
+   "volume": "24",
+   "issue": "2",
+   "pages": "97-106",
+   "doi": "10.17135/jdhs.2024.24.2.97",
+   "url": "https://doaj.org/article/1517e40cd70440d785b4383588613ec1"
+  },
+  {
+   "src": "doaj",
+   "language": "KO",
+   "title": "Analysis of Difference in Importance and Need for Basic Core Competence of Clinical Dental Hygienists",
+   "authors": [
+    "Sun-Mi Lee",
+    "Chun-Sun Lee",
+    "Myong-Suk Shin"
+   ],
+   "year": "2020",
+   "journal": "치위생과학회지",
+   "volume": "20",
+   "issue": "3",
+   "pages": "146-154",
+   "doi": "10.17135/jdhs.2020.20.3.146",
+   "url": "https://doaj.org/article/12903d51aff8445588b638cd6fbb9eec"
+  },
+  {
+   "src": "doaj",
+   "language": "KO",
+   "title": "Analysis on the Utilization of Renewable Energy for Carbon Neutralization in Sewage Treatment Facilities",
+   "authors": [
+    "Younghan Yoon",
+    "Jae-Hyeoung Park",
+    "Jeong-Hee Kang",
+    "June-Seok Choi",
+    "Jungsu Park",
+    "Phil-Jae Kwak"
+   ],
+   "year": "2022",
+   "journal": "대한환경공학회지",
+   "volume": "44",
+   "issue": "12",
+   "pages": "543-551",
+   "doi": "10.4491/KSEE.2022.44.12.543",
+   "url": "https://doaj.org/article/0ef12720049d43728c3ab0fb4cf91807"
+  }
+ ]
+}

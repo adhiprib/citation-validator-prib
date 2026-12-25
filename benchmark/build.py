@@ -53,7 +53,8 @@ if (HERE / "fakes.json").exists():
 KINDS = ["year", "authors", "container", "volume", "pages", "doi"] * 5
 if HERE.name != "set1":
     KINDS += ["pages"] * 5
-OLD = {x["title"].lower() for d in sorted(HERE.parent.glob("set*")) if d.name < HERE.name for v in json.loads((d / "pool.json").read_text(encoding="utf-8")).values() for x in v}
+groups = lambda p: p.values() if isinstance(p, dict) else [p]
+OLD = {x["title"].lower() for d in sorted(HERE.parent.glob("set*")) if d.name < HERE.name for v in groups(json.loads((d / "pool.json").read_text(encoding="utf-8"))) for x in v}
 
 
 def person(name, src):
@@ -150,6 +151,8 @@ for k in P:
     P[k] = [x for x in P[k] if x["title"].lower() not in seen and not seen.add(x["title"].lower())]
     rnd.shuffle(P[k])
 full = lambda x: x.get("doi") and x.get("volume") and re.fullmatch(r"\d+-\d+", x.get("pages") or "")
+if HERE.name not in ("set1", "set2"):  # article numbers too: the later draws have too few page ranges
+    full = lambda x: x.get("doi") and x.get("volume") and re.fullmatch(r"\d+(-\d+)?", x.get("pages") or "")
 take = lambda k, n, ok=lambda x: True: [P[k].remove(x) or x for x in [x for x in P[k] if ok(x)][:n]]
 
 # 30 genuine works with one field changed
@@ -157,6 +160,7 @@ near = [] if HERE.name == "set1" else take("pubmed", 10, lambda x: x.get("near")
 rnd.shuffle(near)
 near = near[:10]
 base = take("pubmed", len(KINDS) // 2, full) + take("doaj", len(KINDS) - len(KINDS) // 2, full)
+print(len(base), "of", len(KINDS), "works with volume, page range and DOI")
 rnd.shuffle(base)
 for i, x in enumerate(near):
     add("error", "near_journal", {**x, "journal": x["near"], "abbr": None, "print_doi": i % 2 == 0}, true={"journal": x["journal"]})
@@ -173,6 +177,8 @@ for i, kind in enumerate(KINDS):
         x["journal"], x["abbr"] = o["journal"], o.get("abbr")
     elif kind == "volume":
         x["volume"] = str(int(re.sub(r"\D", "", x["volume"]) or 1) + rnd.randint(3, 9))
+    elif kind == "pages" and "-" not in x["pages"]:
+        x["pages"] = str(int(x["pages"]) + rnd.randint(40, 90))
     elif kind == "pages":
         a, b = map(int, x["pages"].split("-"))
         d = rnd.randint(40, 90)

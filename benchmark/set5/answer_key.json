@@ -1,0 +1,1862 @@
+[
+ {
+  "file": "apa",
+  "id": "R1",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Implementation of the Onsager Theorem to Evaluate the Speed of the Deflagration Wave",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33286781/",
+  "raw": "Sher, E., Moshkovich-Makarenko, I., Moshkovich, Y., & Cukurel, B. (2020). Implementation of the Onsager Theorem to Evaluate the Speed of the Deflagration Wave. *Entropy*, *22*(9)."
+ },
+ {
+  "file": "apa",
+  "id": "R2",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Analisis Tingkat Kepuasan Pasien Rawat Inap terhadap Pelayanan Kefarmasian di Instalasi Farmasi RS X Tahuna",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/00470dc9a7c7419396c3ed4384a1a6fa",
+  "raw": "Citraningtyas, G., Jayanto, I., Nangaro, J., & Nangaro, A. (2020). Analisis Tingkat Kepuasan Pasien Rawat Inap terhadap Pelayanan Kefarmasian di Instalasi Farmasi RS X Tahuna. *Jurnal Manajemen dan Pelayanan Farmasi*, *10*(1), 14–25."
+ },
+ {
+  "file": "apa",
+  "id": "R3",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Corrosion Science and Engineering",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1167595874",
+  "raw": "Pedeferri, P. (2018). *Corrosion Science and Engineering*. Springer International Publishing. ISBN 9783319976259"
+ },
+ {
+  "file": "apa",
+  "id": "R4",
+  "class": "error",
+  "sub": "pages",
+  "title": "A Two-Stage Spot Welding Defect Detection Framework Based on Spatial-Frequency Decoupling and Cross-Modal Attention Fusion",
+  "doi_printed": false,
+  "true": {
+   "year": "2026",
+   "journal": "IEEE Access",
+   "volume": "14",
+   "pages": "90812-90836",
+   "doi": "10.1109/ACCESS.2026.3703648",
+   "first_author": "Duan"
+  },
+  "source": "https://doaj.org/article/073d4eae758046f7b3c30039d0433c2d",
+  "raw": "Duan, G., Ji, Z., Yao, Y., & Cao, L. (2026). A Two-Stage Spot Welding Defect Detection Framework Based on Spatial-Frequency Decoupling and Cross-Modal Attention Fusion. *IEEE Access*, *14*, 90902–90926."
+ },
+ {
+  "file": "apa",
+  "id": "R5",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Rotor whirl suppression using magnetorheological squeeze films with asymmetric seals",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Tremblay, L., & Arslan, F. (2015). Rotor whirl suppression using magnetorheological squeeze films with asymmetric seals. *Journal of Sound and Vibration*, *349*(6), 226–241."
+ },
+ {
+  "file": "apa",
+  "id": "R6",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Experimental investigation on convective Heat Transfer Enhancement by EHD",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://hal.science/hal-01833277v1",
+  "raw": "Hamdi, M., Havet, M., & Rouaud, O. (2016). Experimental investigation on convective Heat Transfer Enhancement by EHD. In *16th International Symposium on Transport Phenomena and Dynamics of Rotating Machinery*."
+ },
+ {
+  "file": "apa",
+  "id": "R7",
+  "class": "error",
+  "sub": "volume",
+  "title": "Evaluation of Corrosion Behavior of Zn–Al–Mg-Coated Steel in Corrosive Heterogeneous Soil",
+  "doi_printed": true,
+  "true": {
+   "year": "2025",
+   "journal": "Crystals",
+   "volume": "15",
+   "pages": "738",
+   "doi": "10.3390/cryst15080738",
+   "first_author": "Lloreda-Jurado"
+  },
+  "source": "https://doaj.org/article/036dc2173e294b9cb9f63ac8874c6f59",
+  "raw": "Lloreda-Jurado, P. J., & Chicardi, E. (2025). Evaluation of Corrosion Behavior of Zn–Al–Mg-Coated Steel in Corrosive Heterogeneous Soil. *Crystals*, *24*(8), 738. https://doi.org/10.3390/cryst15080738"
+ },
+ {
+  "file": "apa",
+  "id": "R8",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Thermal Enhancement Effects of Buoyancy-Driven Heat Transfer of Hybrid Nanofluid Confined in a Tilted U-Shaped Cavity",
+  "doi_printed": false,
+  "true": {
+   "journal": "Journal of Applied Fluid Mechanics"
+  },
+  "source": "https://doaj.org/article/033e6ae623834f2a8c8827aa1eb9c589",
+  "raw": "Asmadi, M. S., Kasmani, R. M., Siri, Z., & Saleh, H. (2022). Thermal Enhancement Effects of Buoyancy-Driven Heat Transfer of Hybrid Nanofluid Confined in a Tilted U-Shaped Cavity. *Applied Mechanics*, *15*(2), 337–348."
+ },
+ {
+  "file": "apa",
+  "id": "R9",
+  "class": "error",
+  "sub": "doi",
+  "title": "Methods of corrosion prevention for steel in marine environments: A review",
+  "doi_printed": true,
+  "true": {
+   "year": "2025",
+   "journal": "Results in Surfaces and Interfaces",
+   "volume": "18",
+   "pages": "100430",
+   "doi": "10.1016/j.rsurfi.2025.100430",
+   "first_author": "Dalmora"
+  },
+  "source": "https://doaj.org/article/0358e1c76d2c4b289733e41116b8cdf5",
+  "raw": "Dalmora, G. P. V., Filho, E. P. B., Conterato, A. A. M., Roso, W. S., Pereira, C. E., & Dettmer, A. (2025). Methods of corrosion prevention for steel in marine environments: A review. *Results in Surfaces and Interfaces*, *18*, 100430. https://doi.org/10.1016/j.biortech.2021.126415"
+ },
+ {
+  "file": "apa",
+  "id": "R10",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Transient dryout of sintered wick evaporators under periodic microgravity loading",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Hallberg, E., & Danso, K. (2020). Transient dryout of sintered wick evaporators under periodic microgravity loading. *International Journal of Heat and Mass Transfer*, *153*(2), 119602–119615."
+ },
+ {
+  "file": "apa",
+  "id": "R11",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Corrosion behavior of high entropy alloys",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://hal.science/hal-04362082v1",
+  "raw": "Roche, V. (2023). Corrosion behavior of high entropy alloys. In *XXI BMRS 2023*."
+ },
+ {
+  "file": "apa",
+  "id": "R12",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Dynamics and Vibration Analyses of Gearbox in Wind Turbine",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/111266355X",
+  "raw": "Han, Q., Wei, J., Han, Q., & Zhang, H. (2017). *Dynamics and Vibration Analyses of Gearbox in Wind Turbine*. Springer Singapore."
+ },
+ {
+  "file": "apa",
+  "id": "R13",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Fundamentals of Mental Health Nursing",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1135584923",
+  "raw": "Clifton, A., Hemingway, S., Felton, A., & Stacey, G. (2017). *Fundamentals of Mental Health Nursing: An Essential Guide for Nursing and Healthcare Students*. John Wiley & Sons."
+ },
+ {
+  "file": "apa",
+  "id": "R14",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Klasifikasi tingkat kematangan pisang kepok menggunakan spektrum pantulan ponsel dan hutan acak",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Gunarto, A., & Susanti, E. (2022). Klasifikasi tingkat kematangan pisang kepok menggunakan spektrum pantulan ponsel dan hutan acak. *Jurnal Teknik Pertanian Lampung*, *11*(3), 455–466."
+ },
+ {
+  "file": "apa",
+  "id": "R15",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Contrastive pretraining for weld pool image segmentation with scarce defect labels",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Nyberg, S., & Aguilar, M. (2023). Contrastive pretraining for weld pool image segmentation with scarce defect labels. *Journal of Manufacturing Processes*, *92*(1), 318–330."
+ },
+ {
+  "file": "apa",
+  "id": "R16",
+  "class": "error",
+  "sub": "doi",
+  "title": "Presence of fetal DNA in maternal exhaled breath condensate",
+  "doi_printed": true,
+  "true": {
+   "year": "2023",
+   "journal": "Prenatal diagnosis",
+   "volume": "43",
+   "pages": "28-35",
+   "doi": "10.1002/pd.6277",
+   "first_author": "Tıplamaz"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36464942/",
+  "raw": "Tıplamaz, S., İP, E., Ünal, C., Ö, S., Beksaç, M. S., & Akkiprik, M. (2023). Presence of fetal DNA in maternal exhaled breath condensate. *Prenatal diagnosis*, *43*(1), 28–35. https://doi.org/10.1007/s10661-022-10103-x"
+ },
+ {
+  "file": "apa",
+  "id": "R17",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Sulfate-reducing consortia and pitting of buried ductile iron in reclaimed soils",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "Diallo, M., & Fischer, T. (2020). Sulfate-reducing consortia and pitting of buried ductile iron in reclaimed soils. *Corrosion Science*, *171*(2), 108690–108702. https://doi.org/10.3390/e22091011"
+ },
+ {
+  "file": "apa",
+  "id": "R18",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PENGEMBANGAN MULTIMEDIA PEMBELAJARAN INTERAKTIF KOMPETENSI DASAR PEMASANGAN SISTEM PENERANGAN DAN WIRING KELISTRIKAN DI SMK",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/0292fe78332443bfa4af112426f5f869",
+  "raw": "Nopriyanti, N., & Sudira, P. (2015). PENGEMBANGAN MULTIMEDIA PEMBELAJARAN INTERAKTIF KOMPETENSI DASAR PEMASANGAN SISTEM PENERANGAN DAN WIRING KELISTRIKAN DI SMK. *Jurnal Pendidikan Vokasi*, *5*(2), 222–235."
+ },
+ {
+  "file": "apa",
+  "id": "R19",
+  "class": "error",
+  "sub": "volume",
+  "title": "Validate CFD Simulation of H-Darrieus Vertical Axis Wind Turbine (VAWT) with Experimental Data",
+  "doi_printed": true,
+  "true": {
+   "year": "2025",
+   "journal": "Engineering Proceedings",
+   "volume": "84",
+   "pages": "53",
+   "doi": "10.3390/engproc2025084053",
+   "first_author": "Ridho"
+  },
+  "source": "https://doaj.org/article/033cef9514d247089645619f93f72086",
+  "raw": "Ridho, M. H., & Prabowo (2025). Validate CFD Simulation of H-Darrieus Vertical Axis Wind Turbine (VAWT) with Experimental Data. *Engineering Proceedings*, *89*(1), 53. https://doi.org/10.3390/engproc2025084053"
+ },
+ {
+  "file": "apa",
+  "id": "R20",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PENGGUNAAN MEDIA PENGAJARAN (ALAT PERAGA) UNTUK MENINGKATKAN HASIL BELAJAR MATEMATIKA SISWA KELAS V SDN 009 TEMBILAHAN KECAMATAN TEMBILAHAN KABUPATEN INDRAGIRI HILIR",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/02a192e4b1644b7db1b50bdf32af77d1",
+  "raw": "Indraleka, I. (2017). PENGGUNAAN MEDIA PENGAJARAN (ALAT PERAGA) UNTUK MENINGKATKAN HASIL BELAJAR MATEMATIKA SISWA KELAS V SDN 009 TEMBILAHAN KECAMATAN TEMBILAHAN KABUPATEN INDRAGIRI HILIR. *Primary: Jurnal Pendidikan Guru Sekolah Dasar*, *6*(1), 157–164. https://doi.org/10.33578/jpfkip.v6i1.4098"
+ },
+ {
+  "file": "apa",
+  "id": "R21",
+  "class": "error",
+  "sub": "container",
+  "title": "Effectiveness of Educational Programs for Clinical Competence in Family Nursing: A Systematic Review",
+  "doi_printed": false,
+  "true": {
+   "year": "2021",
+   "journal": "Journal of family nursing",
+   "volume": "27",
+   "pages": "255-274",
+   "doi": "10.1177/10748407211038683",
+   "first_author": "Gutiérrez-Alemán"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34420376/",
+  "raw": "Gutiérrez-Alemán, T., Esandi, N., Pardavila-Belio, M. I., Pueyo-Garrigues, M., Canga-Armayor, N., Alfaro-Díaz, C., & Canga-Armayor, A. (2021). Effectiveness of Educational Programs for Clinical Competence in Family Nursing: A Systematic Review. *Entropy*, *27*(4), 255–274."
+ },
+ {
+  "file": "apa",
+  "id": "R22",
+  "class": "error",
+  "sub": "authors",
+  "title": "A Reliability-Based Design Approach for the Flexural Resistance of Compression Yielded Fibre-Reinforced Polymer (FRP)-Reinforced Concrete Beams",
+  "doi_printed": false,
+  "true": {
+   "year": "2024",
+   "journal": "Buildings",
+   "volume": "14",
+   "pages": "2415",
+   "doi": "10.3390/buildings14082415",
+   "first_author": "Ramamoorthy"
+  },
+  "source": "https://doaj.org/article/01f60727f2394504aeca1f2a543480c0",
+  "raw": "Jabbour, M., Guo, B., Kazmi, S. M. S., & Wu, Y. (2024). A Reliability-Based Design Approach for the Flexural Resistance of Compression Yielded Fibre-Reinforced Polymer (FRP)-Reinforced Concrete Beams. *Buildings*, *14*(8), 2415."
+ },
+ {
+  "file": "apa",
+  "id": "R23",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Shifts in Epidemiology and Antibiotic Resistance of Haemophilus Influenzae in Children From Chongqing (2019&amp;ndash;2024): Pre-, During, and Post-COVID-19",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/02bb50f6aeaf4491bf0df87ae447fd43",
+  "raw": "J, W., R, W., C, J., Y, X., Z, X., & F, L. (2025). Shifts in Epidemiology and Antibiotic Resistance of Haemophilus Influenzae in Children From Chongqing (2019&amp;ndash;2024): Pre-, During, and Post-COVID-19. *Infection and Drug Resistance*, *Volume 18*(Issue 1), 4461–4470."
+ },
+ {
+  "file": "apa",
+  "id": "R24",
+  "class": "error",
+  "sub": "pages",
+  "title": "Agroecology-based soil erosion assessment for better conservation planning in Ethiopian river basins",
+  "doi_printed": true,
+  "true": {
+   "year": "2021",
+   "journal": "Environmental research",
+   "volume": "195",
+   "pages": "110786",
+   "doi": "10.1016/j.envres.2021.110786",
+   "first_author": "Fenta"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33497678/",
+  "raw": "Fenta, A. A., Tsunekawa, A., Haregeweyn, N., Tsubo, M., Yasuda, H., Kawai, T., Ebabu, K., Berihun, M. L., Belay, A. S., & Sultan, D. (2021). Agroecology-based soil erosion assessment for better conservation planning in Ethiopian river basins. *Environmental research*, *195*, 110827. https://doi.org/10.1016/j.envres.2021.110786"
+ },
+ {
+  "file": "apa",
+  "id": "R25",
+  "class": "error",
+  "sub": "volume",
+  "title": "Leveraging the Internet of Things and Blockchain Technology in Supply Chain Management",
+  "doi_printed": false,
+  "true": {
+   "year": "2019",
+   "journal": "Future Internet",
+   "volume": "11",
+   "pages": "161",
+   "doi": "10.3390/fi11070161",
+   "first_author": "Rejeb"
+  },
+  "source": "https://doaj.org/article/062167bb74094a96bead80b24ff23031",
+  "raw": "Rejeb, A., Keogh, J. G., & Treiblmaier, H. (2019). Leveraging the Internet of Things and Blockchain Technology in Supply Chain Management. *Future Internet*, *15*(7), 161."
+ },
+ {
+  "file": "apa",
+  "id": "R26",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Fatigue assessment of blade bolts under yawed inflow by strain energy partitioning",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "Rasmussen, K., & Dlamini, Z. (2017). Fatigue assessment of blade bolts under yawed inflow by strain energy partitioning. *Wind Energy*, *20*(9), 1571–1586. https://doi.org/10.1002/we.2971"
+ },
+ {
+  "file": "apa",
+  "id": "R27",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Creep of hemp-lime composites under cyclic humidity",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "Novotny, R., & Ali, S. (2017). Creep of hemp-lime composites under cyclic humidity. *Construction and Building Materials*, *152*(3), 711–722. https://doi.org/10.3390/molecules28145405"
+ },
+ {
+  "file": "apa",
+  "id": "R28",
+  "class": "error",
+  "sub": "year",
+  "title": "Mapping drivers of tropical forest loss with satellite image time series and machine learning",
+  "doi_printed": true,
+  "true": {
+   "year": "2024",
+   "journal": "Environmental Research Letters",
+   "volume": "19",
+   "pages": "064053",
+   "doi": "10.1088/1748-9326/ad44b2",
+   "first_author": "Pišl"
+  },
+  "source": "https://doaj.org/article/002a4b9ed4624ea2bbe4153fa9d85cf6",
+  "raw": "Pišl, J., Rußwurm, M., Hughes, L. H., Lenczner, G., See, L., Wegner, J. D., & Tuia, D. (2019). Mapping drivers of tropical forest loss with satellite image time series and machine learning. *Environmental Research Letters*, *19*(6), 064053. https://doi.org/10.1088/1748-9326/ad44b2"
+ },
+ {
+  "file": "apa",
+  "id": "R29",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Integron turnover in hospital sink biofilms after copper retrofitting",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "Bakker, N., Choudhury, A., & Leung, P. (2022). Integron turnover in hospital sink biofilms after copper retrofitting. *Journal of Hospital Infection*, *125*(4), 60–69. https://doi.org/10.1016/j.jhin.2022.04.960"
+ },
+ {
+  "file": "apa",
+  "id": "R30",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Lagrangian approach for the study of heat transfer in a nuclear reactor core using the SPH methodology",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/2108.00884v1",
+  "raw": "Pahuamba-Valdez, F., Mayoral-Villa, E., Alvarado-Rodriguez, C. E., Klapp, J., Goomez-Torres, A. M., & Valle-Gallegos, E. D. (2021). Lagrangian approach for the study of heat transfer in a nuclear reactor core using the SPH methodology. arXiv:2108.00884"
+ },
+ {
+  "file": "apa",
+  "id": "R31",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Improving management of vaccine supply chains: A multi-methods evaluation of vSTEP in Zambia",
+  "doi_printed": false,
+  "true": {
+   "journal": "Vaccine"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35987874/",
+  "raw": "Linnander, E., Ineza, L., Mupeta Bobo, P., & Bechtold, K. (2022). Improving management of vaccine supply chains: A multi-methods evaluation of vSTEP in Zambia. *Vaccine Research*, *40*(38), 5579–5584."
+ },
+ {
+  "file": "apa",
+  "id": "R32",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "A review on the role of vorticity on convective heat transfer",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/04e2b4fe372441bc93b66c9f6a2a803c",
+  "raw": "Nour, M. M., Rehman, A., Ashraf, M., Rashad, A. M., Aldurayhim, A., & Nabwey, H. A. (2026). A review on the role of vorticity on convective heat transfer. *Discover Applied Sciences*, *8*(4)."
+ },
+ {
+  "file": "apa",
+  "id": "R33",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Design, development, and evaluation of a registry system for hyperbaric oxygen therapy: A methodological study",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35949684/",
+  "raw": "Oliaei, S., Karimi, A., Shamsabadi, A., Mirzapour, P., Mojdeganlou, H., Nazeri, Z., Bagheri, A. B., Nazarian, N., Jashaninejad, R., Qodrati, M., Amiri Fard, I., Ghanadinezhad, F., Afzalian, A., Heydari, M., Mehraeen, E., & SeyedAlinaghi, S. (2022). Design, development, and evaluation of a registry system for hyperbaric oxygen therapy: A methodological study. *Health science reports*, *5*(5), e768. https://doi.org/10.1002/hsr2.768"
+ },
+ {
+  "file": "apa",
+  "id": "R34",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Acoustic precursors of tip vortex cavitation in ducted tidal rotors",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Larsen, T., & Mukherjee, D. (2018). Acoustic precursors of tip vortex cavitation in ducted tidal rotors. *Ocean Engineering*, *166*(1), 204–216."
+ },
+ {
+  "file": "apa",
+  "id": "R35",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Stabilization of organic carbon in top- and subsoil by biochar application into calcareous farmland",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37890636/",
+  "raw": "Wang, Y., Yin, Y., Joseph, S., Flury, M., Wang, X., Tahery, S., Li, B., & Shang, J. (2024). Stabilization of organic carbon in top- and subsoil by biochar application into calcareous farmland. *The Science of the total environment*, *907*, 168046. https://doi.org/10.1016/j.scitotenv.2023.168046"
+ },
+ {
+  "file": "apa",
+  "id": "R36",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Catalytic Pyrolysis of Tar Model Compound with Various Bio-Char Catalysts to Recycle Char from Biomass Pyrolysis",
+  "doi_printed": true,
+  "true": {
+   "journal": "BioResources"
+  },
+  "source": "https://doaj.org/article/01ac7731572a456589c6615ac66918c8",
+  "raw": "Liu, J., He, Y., Ma, X., Liu, G., Yao, Y., Liu, H., Chen, H., Huang, Y., Chen, C., & Wang, W. (2016). Catalytic Pyrolysis of Tar Model Compound with Various Bio-Char Catalysts to Recycle Char from Biomass Pyrolysis. *Bioresources and Bioprocessing*, *11*(2), 3752–3768. https://doi.org/10.15376/biores.11.2.3752-3768"
+ },
+ {
+  "file": "apa",
+  "id": "R37",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Application Value of Elbow Pressing Method Combined with Zhongtong Ling Application in Children with Swelling and Pain after Operation of Supracondylar Fracture of the Humerus",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36082056/",
+  "raw": "Qiu, L., Wang, Y., & Wang, X. (2022). Application Value of Elbow Pressing Method Combined with Zhongtong Ling Application in Children with Swelling and Pain after Operation of Supracondylar Fracture of the Humerus. *Contrast media & molecular imaging*, *2022*, 8594443."
+ },
+ {
+  "file": "apa",
+  "id": "R38",
+  "class": "error",
+  "sub": "year",
+  "title": "Sensor platform for assessment of water usage patterns in informal settlements",
+  "doi_printed": false,
+  "true": {
+   "year": "2023",
+   "journal": "Scientific reports",
+   "volume": "13",
+   "pages": "18958",
+   "doi": "10.1038/s41598-023-46236-3",
+   "first_author": "Rico"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37919377/",
+  "raw": "Rico, A., Larson, K., & Gamboa, M. (2020). Sensor platform for assessment of water usage patterns in informal settlements. *Scientific reports*, *13*(1), 18958."
+ },
+ {
+  "file": "apa",
+  "id": "R39",
+  "class": "error",
+  "sub": "authors",
+  "title": "Geospatial Assessment of Soil Erosion Intensity and Sediment Yield Using the Revised Universal Soil Loss Equation (RUSLE) Model",
+  "doi_printed": true,
+  "true": {
+   "year": "2020",
+   "journal": "ISPRS International Journal of Geo-Information",
+   "volume": "9",
+   "pages": "356",
+   "doi": "10.3390/ijgi9060356",
+   "first_author": "Maqsoom"
+  },
+  "source": "https://doaj.org/article/0b63acf712b142718f88ad3b8d8062d0",
+  "raw": "Hiebl, B., Aslam, B., Hassan, U., Kazmi, Z. A., Sodangi, M., Tufail, R. F., & Farooq, D. (2020). Geospatial Assessment of Soil Erosion Intensity and Sediment Yield Using the Revised Universal Soil Loss Equation (RUSLE) Model. *ISPRS International Journal of Geo-Information*, *9*(6), 356. https://doi.org/10.3390/ijgi9060356"
+ },
+ {
+  "file": "apa",
+  "id": "R40",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Ecological restoration stimulates environmental outcomes but exacerbates water shortage in the Loess Plateau",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35833015/",
+  "raw": "Ngaba, M. J. Y., Uwiragiye, Y., Miao, H., Li, Z., & Zhou, J. (2022). Ecological restoration stimulates environmental outcomes but exacerbates water shortage in the Loess Plateau. *PeerJ*, *10*, e13658."
+ },
+ {
+  "file": "apa",
+  "id": "R41",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Characterization and Analysis of In-Plane Shear Behavior of Glass Warp-Knitted Non-Crimp Fabrics Based on Picture Frame Method",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30154375/",
+  "raw": "Habboush, A., Sanbhal, N., Shao, H., Jiang, J., & Chen, N. (2018). Characterization and Analysis of In-Plane Shear Behavior of Glass Warp-Knitted Non-Crimp Fabrics Based on Picture Frame Method. *Materials*, *11*(9)."
+ },
+ {
+  "file": "apa",
+  "id": "R42",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "(ARTICLE RETRACTED) Strategi Pemenuhan Kebutuhan Ekonomi Janda Cerai Mati",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/04838402e6174e1998ea5f003648b084",
+  "raw": "Mawardi, K., Maâ€™sumah, S., & Yulizar, F. (2018). (ARTICLE RETRACTED) Strategi Pemenuhan Kebutuhan Ekonomi Janda Cerai Mati. *Yinyang: Jurnal Studi Islam, Gender dan Anak*, *13*(2)."
+ },
+ {
+  "file": "apa",
+  "id": "R43",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Analisis getaran poros pompa sentrifugal akibat kavitasi dini pada instalasi air baku pulau kecil",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "Setyawan, D., & Rahmi, N. (2021). Analisis getaran poros pompa sentrifugal akibat kavitasi dini pada instalasi air baku pulau kecil. *Jurnal Rekayasa Mesin*, *12*(2), 301–311."
+ },
+ {
+  "file": "apa",
+  "id": "R44",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Innovative Practice of Music Education in the Universities in the Context of 5G Network",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35747714/",
+  "raw": "Huang, S. (2022). Innovative Practice of Music Education in the Universities in the Context of 5G Network. *Computational intelligence and neuroscience*, *2022*, 3451422. https://doi.org/10.1155/2022/3451422"
+ },
+ {
+  "file": "apa",
+  "id": "R45",
+  "class": "error",
+  "sub": "year",
+  "title": "\"I'm scared\": Journaling Uncovers Student Perceptions Prior to a Psychiatric Clinical Rotation",
+  "doi_printed": true,
+  "true": {
+   "year": "2020",
+   "journal": "Journal of the American Psychiatric Nurses Association",
+   "volume": "26",
+   "pages": "189-195",
+   "doi": "10.1177/1078390319844002",
+   "first_author": "Wedgeworth"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30983470/",
+  "raw": "Wedgeworth, M. L., Ford, C. D., & Tice, J. R. (2015). \"I'm scared\": Journaling Uncovers Student Perceptions Prior to a Psychiatric Clinical Rotation. *Journal of the American Psychiatric Nurses Association*, *26*(2), 189–195. https://doi.org/10.1177/1078390319844002"
+ },
+ {
+  "file": "apa",
+  "id": "R46",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "The Expression of Antibacterial Peptide Turgencin A in Pichia pastoris and an Analysis of Its Antibacterial Activity",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37513276/",
+  "raw": "Dong, C., Li, M., Zhang, R., Lu, W., Xu, L., Liu, J., & Chu, X. (2023). The Expression of Antibacterial Peptide Turgencin A in Pichia pastoris and an Analysis of Its Antibacterial Activity. *Molecules*, *28*(14). https://doi.org/10.3390/molecules28145405"
+ },
+ {
+  "file": "apa",
+  "id": "R47",
+  "class": "error",
+  "sub": "pages",
+  "title": "Review of Research on the Present Situation of Development and Resource Potential of Wind and Solar Energy in China",
+  "doi_printed": false,
+  "true": {
+   "year": "2024",
+   "journal": "Energies",
+   "volume": "17",
+   "pages": "4158",
+   "doi": "10.3390/en17164158",
+   "first_author": "Li"
+  },
+  "source": "https://doaj.org/article/16c55b69828c4623a516bb04af8130d0",
+  "raw": "Li, T., Liu, Y., & Lv, A. (2024). Review of Research on the Present Situation of Development and Resource Potential of Wind and Solar Energy in China. *Energies*, *17*(16), 4242."
+ },
+ {
+  "file": "apa",
+  "id": "R48",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Control-Theoretic Modeling of Multi-Species Water Quality Dynamics in Drinking Water Networks: Survey, Methods, and Test Cases",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/2204.13911v2",
+  "raw": "Elsherif, S. M., Wang, S., Taha, A. F., Sela, L., Giacomoni, M. H., & Abokifa, A. (2022). Control-Theoretic Modeling of Multi-Species Water Quality Dynamics in Drinking Water Networks: Survey, Methods, and Test Cases. arXiv:2204.13911"
+ },
+ {
+  "file": "apa",
+  "id": "R49",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Corrosion Resistance Evaluation of HVOF Produced Hydroxyapatite and TiO2-hydroxyapatite Coatings in Hanks' Solution",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/0303cef1ac1a43eba685c6394e3bfe42",
+  "raw": "Melero, H. C., Sakai, R. T., Vignatti, C. A., Benedetti, A. V., Fernández, J., Guilemany, J. M., & Suegama, P. H. (2018). Corrosion Resistance Evaluation of HVOF Produced Hydroxyapatite and TiO2-hydroxyapatite Coatings in Hanks' Solution. *Materials Research*, *21*(2). https://doi.org/10.1590/1980-5373-mr-2017-0210"
+ },
+ {
+  "file": "apa",
+  "id": "R50",
+  "class": "error",
+  "sub": "container",
+  "title": "Natural cork agglomerate employed as an environmentally friendly solution for quiet sandwich composites",
+  "doi_printed": true,
+  "true": {
+   "year": "2012",
+   "journal": "Scientific reports",
+   "volume": "2",
+   "pages": "403",
+   "doi": "10.1038/srep00403",
+   "first_author": "Sargianis"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22574250/",
+  "raw": "Sargianis, J., Kim, H. I., & Suhr, J. (2012). Natural cork agglomerate employed as an environmentally friendly solution for quiet sandwich composites. *Frontiers in neuroscience*, *2*, 403. https://doi.org/10.1038/srep00403"
+ },
+ {
+  "file": "apa",
+  "id": "R51",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Influence of Variable Nonlocal Parameter and Porosity on the Free Vibration Behavior of Functionally Graded Nanoplates",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/01744a27de5140b1a2d03128f50d9c19",
+  "raw": "Vinh, P. V., & Huy, L. Q. (2021). Influence of Variable Nonlocal Parameter and Porosity on the Free Vibration Behavior of Functionally Graded Nanoplates. *Shock and Vibration*, *2021*. https://doi.org/10.1155/2021/1219429"
+ },
+ {
+  "file": "ieee",
+  "id": "R1",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Emergency Nursing at a Glance",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1081673710",
+  "raw": "[1] N. Holbery and P. Newcombe, *Emergency Nursing at a Glance*. John Wiley & Sons, 2016."
+ },
+ {
+  "file": "ieee",
+  "id": "R2",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Demand signal repair in humanitarian blood supply chains",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "[2] B. McAllister and Y. X. Tan, “Demand signal repair in humanitarian blood supply chains,” *Transportation Research Part E: Logistics and Transportation Review*, vol. 117, no. 3, pp. 150–164, 2018, doi: 10.1016/j.tre.2018.07.950."
+ },
+ {
+  "file": "ieee",
+  "id": "R3",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Submarine groundwater discharge interacts with creek geomorphology to affect eastern oyster Crassostrea virginica growth rates in a coastal Georgia creek",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37554337/",
+  "raw": "[3] J. M. Carroll, W. de la Torre, and J. L. Kelly, “Submarine groundwater discharge interacts with creek geomorphology to affect eastern oyster Crassostrea virginica growth rates in a coastal Georgia creek,” *PeerJ*, vol. 11, p. e15837, 2023, doi: 10.7717/peerj.15837."
+ },
+ {
+  "file": "ieee",
+  "id": "R4",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Initial outcomes and insights from a novel high-risk prostate cancer screening clinic",
+  "doi_printed": false,
+  "true": {
+   "journal": "The Prostate"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36207779/",
+  "raw": "[4] J. B. Harper, S. E. Greenberg, T. C. Hunt, K. A. Cooney, and B. B. O'Neil, “Initial outcomes and insights from a novel high-risk prostate cancer screening clinic,” *Prostate Cancer*, vol. 83, no. 2, pp. 151–157, 2023."
+ },
+ {
+  "file": "ieee",
+  "id": "R5",
+  "class": "error",
+  "sub": "authors",
+  "title": "Quorum Quenching Approaches against Bacterial-Biofilm-Induced Antibiotic Resistance",
+  "doi_printed": true,
+  "true": {
+   "year": "2024",
+   "journal": "Antibiotics",
+   "volume": "13",
+   "pages": "619",
+   "doi": "10.3390/antibiotics13070619",
+   "first_author": "D’Aquila"
+  },
+  "source": "https://doaj.org/article/036ad0658588422ab74b6304dd34dc45",
+  "raw": "[5] Y. Wen et al., “Quorum Quenching Approaches against Bacterial-Biofilm-Induced Antibiotic Resistance,” *Antibiotics*, vol. 13, no. 7, p. 619, 2024, doi: 10.3390/antibiotics13070619."
+ },
+ {
+  "file": "ieee",
+  "id": "R6",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Two-way text dialogue for non-responders to bowel screening invitations in deprived areas",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "[6] D. J. Fraser and W. S. Lim, “Two-way text dialogue for non-responders to bowel screening invitations in deprived areas,” *Journal of Medical Screening*, vol. 23, no. 3, pp. 141–148, 2016."
+ },
+ {
+  "file": "ieee",
+  "id": "R7",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "UNJUK KERJA MESIN PEMOTONG PADI TIPE GLX 328-RH PADA BEBERAPA RPM DI LAHAN KERING",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/3c81b348083f48f6a3f798593f84ecc3",
+  "raw": "[7] M. T. A. Saputra, S. Suharyatun, S. Asmara, and A. Haryanto, “UNJUK KERJA MESIN PEMOTONG PADI TIPE GLX 328-RH PADA BEBERAPA RPM DI LAHAN KERING,” *Jurnal Teknik Pertanian Lampung*, vol. 7, no. 3, pp. 168–174, 2018, doi: 10.23960/jtep-l.v7i3.168-174."
+ },
+ {
+  "file": "ieee",
+  "id": "R8",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Heterogeneous Electrode Processes and Localized Corrosion",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1029103291",
+  "raw": "[8] Y. M. Tan and R. W. Revie, *Heterogeneous Electrode Processes and Localized Corrosion*. Wiley, 2013. ISBN: 9780470647950"
+ },
+ {
+  "file": "ieee",
+  "id": "R9",
+  "class": "error",
+  "sub": "pages",
+  "title": "Decontamination of neutron-activated radioactive concrete waste by separating Eu, Co, Fe, and Mn-containing sand particles using dense medium separation",
+  "doi_printed": true,
+  "true": {
+   "year": "2023",
+   "journal": "Journal of hazardous materials",
+   "volume": "443",
+   "pages": "130183",
+   "doi": "10.1016/j.jhazmat.2022.130183",
+   "first_author": "Hong"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36272373/",
+  "raw": "[9] S. Hong and W. Um, “Decontamination of neutron-activated radioactive concrete waste by separating Eu, Co, Fe, and Mn-containing sand particles using dense medium separation,” *Journal of hazardous materials*, vol. 443, no. Pt A, p. 130262, 2023, doi: 10.1016/j.jhazmat.2022.130183."
+ },
+ {
+  "file": "ieee",
+  "id": "R10",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Probabilistic nowcasting of cyanobacterial blooms from low-cost buoys",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "[10] A. Pereira and C. K. Wong, “Probabilistic nowcasting of cyanobacterial blooms from low-cost buoys,” *Water Research*, vol. 202, no. 6, pp. 117412–117424, 2021, doi: 10.3390/ma15020455."
+ },
+ {
+  "file": "ieee",
+  "id": "R11",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Investigations of the performance of 3D printed micro wind turbine composed of PLA material",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/039caf3645d6443382f0d1550289a586",
+  "raw": "[11] S. A, R. K. S, B. Aljafari, and S. B. Thanikanti, “Investigations of the performance of 3D printed micro wind turbine composed of PLA material,” *Heliyon*, vol. 10, no. 3, p. e25356, 2024, doi: 10.1016/j.heliyon.2024.e25356."
+ },
+ {
+  "file": "ieee",
+  "id": "R12",
+  "class": "error",
+  "sub": "year",
+  "title": "Important Explorations on Surface Corrosion of the Copper Coins Sourced from the Qing Dynasty",
+  "doi_printed": true,
+  "true": {
+   "year": "2022",
+   "journal": "Scanning",
+   "volume": "2022",
+   "pages": "1647217",
+   "doi": "10.1155/2022/1647217",
+   "first_author": "Yin"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35912123/",
+  "raw": "[12] X. Yin et al., “Important Explorations on Surface Corrosion of the Copper Coins Sourced from the Qing Dynasty,” *Scanning*, vol. 2022, p. 1647217, 2017, doi: 10.1155/2022/1647217."
+ },
+ {
+  "file": "ieee",
+  "id": "R13",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Room-Temperature Chemical Welding and Sintering of Metallic Nanostructures by Capillary Condensation",
+  "doi_printed": true,
+  "true": {
+   "journal": "Nano letters"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27159354/",
+  "raw": "[13] S. S. Yoon and D. Y. Khang, “Room-Temperature Chemical Welding and Sintering of Metallic Nanostructures by Capillary Condensation,” *Micro & Nano Letters*, vol. 16, no. 6, pp. 3550–6, 2016, doi: 10.1021/acs.nanolett.6b00621."
+ },
+ {
+  "file": "ieee",
+  "id": "R14",
+  "class": "error",
+  "sub": "pages",
+  "title": "Position statement of the German STI Society on the prophylactic use of doxycycline to prevent STIs (Doxy-PEP, Doxy-PrEP)",
+  "doi_printed": true,
+  "true": {
+   "year": "2024",
+   "journal": "Journal der Deutschen Dermatologischen Gesellschaft",
+   "volume": "22",
+   "pages": "466-478",
+   "doi": "10.1111/ddg.15282",
+   "first_author": "Werner"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38123738/",
+  "raw": "[14] R. N. Werner, A. J. Schmidt, A. Potthoff, P. Spornraft-Ragaller, and N. H. Brockmeyer, “Position statement of the German STI Society on the prophylactic use of doxycycline to prevent STIs (Doxy-PEP, Doxy-PrEP),” *Journal der Deutschen Dermatologischen Gesellschaft*, vol. 22, no. 3, pp. 516–528, 2024, doi: 10.1111/ddg.15282."
+ },
+ {
+  "file": "ieee",
+  "id": "R15",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Dampak lelang daring terhadap pendapatan nelayan cumi skala kecil di Kepulauan Bangka Belitung",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "[15] W. Pratama and H. Kusnadi, “Dampak lelang daring terhadap pendapatan nelayan cumi skala kecil di Kepulauan Bangka Belitung,” *Jurnal Sosial Ekonomi Kelautan dan Perikanan*, vol. 13, no. 2, pp. 215–227, 2018."
+ },
+ {
+  "file": "ieee",
+  "id": "R16",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "ULCAR framework for unsupervised audit of expert labels in nuclear reactor operational events",
+  "doi_printed": true,
+  "true": {
+   "journal": "International Journal of Advanced Nuclear Reactor Design and Technology"
+  },
+  "source": "https://doaj.org/article/360cafc3790147f6ad4ef2606292c7ee",
+  "raw": "[16] Y. Wu, L. Qi, X. Wang, and N. Wei, “ULCAR framework for unsupervised audit of expert labels in nuclear reactor operational events,” *International Journal of Advanced Culture Technology*, vol. 8, no. 4, pp. 627–639, 2026, doi: 10.1016/j.jandt.2026.10.008."
+ },
+ {
+  "file": "ieee",
+  "id": "R17",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Antiresistin Neutralizing Antibody Alleviates Doxorubicin-Induced Cardiac Injury in Mice",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36561112/",
+  "raw": "[17] Y. Hu et al., “Antiresistin Neutralizing Antibody Alleviates Doxorubicin-Induced Cardiac Injury in Mice,” *Disease markers*, vol. 2022, p. 3040521, 2022, doi: 10.1155/2022/3040521."
+ },
+ {
+  "file": "ieee",
+  "id": "R18",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Chloride ingress through self-healed cracks in slag-blended mortar exposed to tidal cycles",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "[18] J. Moreno, S. Pillay, and R. Kato, “Chloride ingress through self-healed cracks in slag-blended mortar exposed to tidal cycles,” *Cement and Concrete Composites*, vol. 101, no. 4, pp. 77–89, 2019."
+ },
+ {
+  "file": "ieee",
+  "id": "R19",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Improving Model Chain Approaches for Probabilistic Solar Energy Forecasting through Post-processing and Machine Learning",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/2406.04424v1",
+  "raw": "[19] N. Horat, S. Klerings, and S. Lerch, “Improving Model Chain Approaches for Probabilistic Solar Energy Forecasting through Post-processing and Machine Learning,” arXiv:2406.04424, 2024."
+ },
+ {
+  "file": "ieee",
+  "id": "R20",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Two self-sampling strategies for HPV primary cervical cancer screening compared with clinician-collected sampling: an economic evaluation",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/0138e67e71ad4dd9bb4297b3038febad",
+  "raw": "[20] E. J. Crosbie et al., “Two self-sampling strategies for HPV primary cervical cancer screening compared with clinician-collected sampling: an economic evaluation,” *BMJ Open*, vol. 13, no. 6, 2023."
+ },
+ {
+  "file": "ieee",
+  "id": "R21",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Graph-regularised surrogates for control rod worth in pebble-bed cores",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "[21] F. Bianchi and M. Sato, “Graph-regularised surrogates for control rod worth in pebble-bed cores,” *Annals of Nuclear Energy*, vol. 159, no. 2, pp. 108325–108338, 2021, doi: 10.1016/j.anucene.2021.108925."
+ },
+ {
+  "file": "ieee",
+  "id": "R22",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Prevalence and antibiotic resistance of Salmonella spp. in South Punjab-Pakistan.",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/03dfa2f97ca44e48b2fb3dd016b02776",
+  "raw": "[22] A. Qamar, T. Ismail, and S. Akhtar, “Prevalence and antibiotic resistance of Salmonella spp. in South Punjab-Pakistan,” *PLoS ONE*, vol. 15, no. 11, p. e0232382, 2020."
+ },
+ {
+  "file": "ieee",
+  "id": "R23",
+  "class": "error",
+  "sub": "authors",
+  "title": "Chlorophyll and phycocyanin in-situ fluorescence in mixed cyanobacterial species assemblages: Effects of morphology, cell size and growth phase",
+  "doi_printed": true,
+  "true": {
+   "year": "2022",
+   "journal": "Water research",
+   "volume": "212",
+   "pages": "118127",
+   "doi": "10.1016/j.watres.2022.118127",
+   "first_author": "Rousso"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35121420/",
+  "raw": "[23] W. H. Lee et al., “Chlorophyll and phycocyanin in-situ fluorescence in mixed cyanobacterial species assemblages: Effects of morphology, cell size and growth phase,” *Water research*, vol. 212, p. 118127, 2022, doi: 10.1016/j.watres.2022.118127."
+ },
+ {
+  "file": "ieee",
+  "id": "R24",
+  "class": "error",
+  "sub": "container",
+  "title": "ANTICOAGULANT EXPOSURE IN GOLDEN EAGLE (AQUILA CHRYSAETOS) POWER LINE ELECTROCUTION AND WIND TURBINE MORTALITIES",
+  "doi_printed": true,
+  "true": {
+   "year": "2022",
+   "journal": "Journal of wildlife diseases",
+   "volume": "58",
+   "pages": "348-355",
+   "doi": "10.7589/JWD-D-21-00144",
+   "first_author": "Viner"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35100409/",
+  "raw": "[24] T. C. Viner, R. A. Kagan, A. Lehner, and J. P. Buchweitz, “ANTICOAGULANT EXPOSURE IN GOLDEN EAGLE (AQUILA CHRYSAETOS) POWER LINE ELECTROCUTION AND WIND TURBINE MORTALITIES,” *Acta of bioengineering and biomechanics*, vol. 58, no. 2, pp. 348–355, 2022, doi: 10.7589/JWD-D-21-00144."
+ },
+ {
+  "file": "ieee",
+  "id": "R25",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Pengaruh permainan kartu isotop terhadap pemahaman konsep peluruhan radioaktif siswa SMA di Ambon",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "[25] L. Hapsari and P. Manurung, “Pengaruh permainan kartu isotop terhadap pemahaman konsep peluruhan radioaktif siswa SMA di Ambon,” *Jurnal Inovasi Pendidikan IPA*, vol. 6, no. 2, pp. 188–198, 2020."
+ },
+ {
+  "file": "ieee",
+  "id": "R26",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Evaporative pre-cooling of bifacial modules with greywater mist in arid cities",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "[26] P. Gustavsson and H. Omar, “Evaporative pre-cooling of bifacial modules with greywater mist in arid cities,” *Solar Energy*, vol. 224, no. 2, pp. 1102–1115, 2021, doi: 10.1016/j.solener.2021.06.102."
+ },
+ {
+  "file": "ieee",
+  "id": "R27",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Coulomb-mediated single-electron heat transfer statistics across capacitively coupled silicon nanodots",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/2507.12799v1",
+  "raw": "[27] K. Chida, A. Andrieux, and K. Nishiguchi, “Coulomb-mediated single-electron heat transfer statistics across capacitively coupled silicon nanodots,” arXiv:2507.12799, 2025."
+ },
+ {
+  "file": "ieee",
+  "id": "R28",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Interaction of cesium bound fission product compounds (CsI and CsOH) with abundant inorganic compounds of atmosphere: Effect on hygroscopic growth properties",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34329010/",
+  "raw": "[28] G. Mishra, S. N. Tripathi, T. Saud, M. Joshi, A. Khan, and B. K. Sapra, “Interaction of cesium bound fission product compounds (CsI and CsOH) with abundant inorganic compounds of atmosphere: Effect on hygroscopic growth properties,” *Journal of hazardous materials*, vol. 418, p. 126356, 2021."
+ },
+ {
+  "file": "ieee",
+  "id": "R29",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Structural Stability of the SUPER304H Steel Used in Energetics",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35057173/",
+  "raw": "[29] L. Pilsová, J. Horváth, and V. Mára, “Structural Stability of the SUPER304H Steel Used in Energetics,” *Materials*, vol. 15, no. 2, 2022, doi: 10.3390/ma15020455."
+ },
+ {
+  "file": "ieee",
+  "id": "R30",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Ecopoétique d'une utopie concrète: Auroville",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://hal.science/hal-04241779v1",
+  "raw": "[30] R. Astruc, “Ecopoétique d'une utopie concrète: Auroville,” in *Expériences des lieux, lieux des expériences*, 2022."
+ },
+ {
+  "file": "ieee",
+  "id": "R31",
+  "class": "error",
+  "sub": "pages",
+  "title": "Stretchable and colorless freestanding microwire arrays for transparent solar cells with flexibility",
+  "doi_printed": false,
+  "true": {
+   "year": "2019",
+   "journal": "Light, science & applications",
+   "volume": "8",
+   "pages": "121",
+   "doi": "10.1038/s41377-019-0234-y",
+   "first_author": "Kang"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31871673/",
+  "raw": "[31] S. B. Kang et al., “Stretchable and colorless freestanding microwire arrays for transparent solar cells with flexibility,” *Light, science & applications*, vol. 8, p. 170, 2019."
+ },
+ {
+  "file": "ieee",
+  "id": "R32",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Effect of Stereotactic Body Radiation Therapy Combined with Thermoplastic Fixation on Set-Up Errors in Breast Cancer Patients Undergoing Radiotherapy",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35959358/",
+  "raw": "[32] L. Zhu et al., “Effect of Stereotactic Body Radiation Therapy Combined with Thermoplastic Fixation on Set-Up Errors in Breast Cancer Patients Undergoing Radiotherapy,” *Computational and mathematical methods in medicine*, vol. 2022, p. 8370842, 2022."
+ },
+ {
+  "file": "ieee",
+  "id": "R33",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Solar Mobility: Two Years of Practical Experience Charging Ten Cars With Solar Energy",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://hal.science/hal-01009442v1",
+  "raw": "[33] J. Merten, H. Guillou, D. L. Ha, M. Quenard, O. Wiss, and F. Barruel, “Solar Mobility: Two Years of Practical Experience Charging Ten Cars With Solar Energy,” in *5th Inernationnal Conference on Integration of Renewable and Distributed Energy Sources*, p. 7 pages, 2012."
+ },
+ {
+  "file": "ieee",
+  "id": "R34",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Hubungan Working Memory dengan Metalinguistik Siswa Kelas 2 Sekolah Dasar",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/027de448ea474229a68cd0bb4391afc9",
+  "raw": "[34] A. N. Mufidah, H. T. A. Pratomo, and S. nugroho, “Hubungan Working Memory dengan Metalinguistik Siswa Kelas 2 Sekolah Dasar,” *Joyful Learning Journal*, vol. 14, no. 1, 2025."
+ },
+ {
+  "file": "ieee",
+  "id": "R35",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pengaruh Model Pembelajaran Problem Based Learning Berbantuan Media Video Terhadap Kemampuan Bepikir Kritis Siswa SMAN 13 Samarinda Pada Materi Bakteri",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/023aceb575aa443fa4ebad92926e9478",
+  "raw": "[35] Rifky, S. Purwati, Herliani, and S. V. T. Lumowa, “Pengaruh Model Pembelajaran Problem Based Learning Berbantuan Media Video Terhadap Kemampuan Bepikir Kritis Siswa SMAN 13 Samarinda Pada Materi Bakteri,” *Pendipa*, vol. 9, no. 2, pp. 537–544, 2025, doi: 10.33369/pendipa.9.2.537-544."
+ },
+ {
+  "file": "ieee",
+  "id": "R36",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Analysis of the Effect of Quality Nursing on Recovery after Thoracic Surgery",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36247703/",
+  "raw": "[36] Y. Zhou and M. Xu, “Analysis of the Effect of Quality Nursing on Recovery after Thoracic Surgery,” *Emergency medicine international*, vol. 2022, p. 6204832, 2022."
+ },
+ {
+  "file": "ieee",
+  "id": "R37",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Pirfenidone attenuates cardiac hypertrophy against isoproterenol by inhibiting activation of the janus tyrosine kinase-2/signal transducer and activator of transcription 3 (JAK-2/STAT3) signaling pathway",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35609321/",
+  "raw": "[37] Z. Chen et al., “Pirfenidone attenuates cardiac hypertrophy against isoproterenol by inhibiting activation of the janus tyrosine kinase-2/signal transducer and activator of transcription 3 (JAK-2/STAT3) signaling pathway,” *Bioengineered*, vol. 13, no. 5, pp. 12772–12782, 2022, doi: 10.1080/21655979.2022.2073145."
+ },
+ {
+  "file": "ieee",
+  "id": "R38",
+  "class": "error",
+  "sub": "volume",
+  "title": "Clinical prototype implementation enabling an improved day-to-day mammography compression",
+  "doi_printed": true,
+  "true": {
+   "year": "2023",
+   "journal": "Physica medica",
+   "volume": "106",
+   "pages": "102524",
+   "doi": "10.1016/j.ejmp.2023.102524",
+   "first_author": "Hertel"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36641900/",
+  "raw": "[38] M. Hertel et al., “Clinical prototype implementation enabling an improved day-to-day mammography compression,” *Physica medica*, vol. 112, p. 102524, 2023, doi: 10.1016/j.ejmp.2023.102524."
+ },
+ {
+  "file": "ieee",
+  "id": "R39",
+  "class": "error",
+  "sub": "doi",
+  "title": "Corrosion inhibitory potential of selected flavonoid derivatives: Electrochemical, molecular⋅⋅⋅Zn surface interactions and quantum chemical approaches",
+  "doi_printed": true,
+  "true": {
+   "year": "2022",
+   "journal": "Results in Engineering",
+   "volume": "16",
+   "pages": "100694",
+   "doi": "10.1016/j.rineng.2022.100694",
+   "first_author": "Sithuba"
+  },
+  "source": "https://doaj.org/article/035e399acc2145e985777fddae02511b",
+  "raw": "[39] T. Sithuba et al., “Corrosion inhibitory potential of selected flavonoid derivatives: Electrochemical, molecular⋅⋅⋅Zn surface interactions and quantum chemical approaches,” *Results in Engineering*, vol. 16, p. 100694, 2022, doi: 10.1007/s11356-021-13011-8."
+ },
+ {
+  "file": "ieee",
+  "id": "R40",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Transformer-based anomaly scoring for gearbox acoustic emission streams",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "[40] A. Sorensen and L. Perez, “Transformer-based anomaly scoring for gearbox acoustic emission streams,” *Mechanical Systems and Signal Processing*, vol. 178, no. 1, pp. 109288–109301, 2022, doi: 10.1002/biot.201700030."
+ },
+ {
+  "file": "ieee",
+  "id": "R41",
+  "class": "error",
+  "sub": "pages",
+  "title": "Facile Fabrication of Electrospun Nanofibrous Aerogels for Efficient Oil Absorption and Emulsified Oil-Water Separation",
+  "doi_printed": false,
+  "true": {
+   "year": "2022",
+   "journal": "ACS omega",
+   "volume": "7",
+   "pages": "6674-6681",
+   "doi": "10.1021/acsomega.1c06080",
+   "first_author": "Jiang"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35252662/",
+  "raw": "[41] G. Jiang et al., “Facile Fabrication of Electrospun Nanofibrous Aerogels for Efficient Oil Absorption and Emulsified Oil-Water Separation,” *ACS omega*, vol. 7, no. 8, pp. 6736–6743, 2022."
+ },
+ {
+  "file": "ieee",
+  "id": "R42",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pertumbuhan Rimpang dan Kadar Kurkumin Temulawak Melalui Pemberian Kompos Daun Jati, Air Kelapa dan Limbah Cair Ampas Tahu",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/0fae2d12473c4e0891d40338849ef3f3",
+  "raw": "[42] K. Kusnadi and P. P. Nugraha, “Pertumbuhan Rimpang dan Kadar Kurkumin Temulawak Melalui Pemberian Kompos Daun Jati, Air Kelapa dan Limbah Cair Ampas Tahu,” *PSEJ (Pancasakti Science Education Journal)*, vol. 3, no. 2, pp. 73–82, 2018."
+ },
+ {
+  "file": "ieee",
+  "id": "R43",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pengaruh Umur Terhadap Persentase Karkas dan Non Karkas Ternak Kerbau Jantan",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/0189ab67c7684160951bbdfda7be703d",
+  "raw": "[43] I. Iskandar, “Pengaruh Umur Terhadap Persentase Karkas dan Non Karkas Ternak Kerbau Jantan,” *Jurnal Ilmiah Ilmu-Ilmu Peternakan*, vol. 15, no. 1, 2012."
+ },
+ {
+  "file": "ieee",
+  "id": "R44",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Conscious coupling: The challenges and opportunities of cascading enzymatic microreactors",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28481000/",
+  "raw": "[44] P. Gruber, M. P. C. Marques, B. O'Sullivan, F. Baganz, R. Wohlgemuth, and N. Szita, “Conscious coupling: The challenges and opportunities of cascading enzymatic microreactors,” *Biotechnology journal*, vol. 12, no. 7, 2017."
+ },
+ {
+  "file": "ieee",
+  "id": "R45",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Biochar-amended rain gardens for tetracycline attenuation in informal settlements",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "[45] I. Petrovic, N. Hashimoto, and B. Quaye, “Biochar-amended rain gardens for tetracycline attenuation in informal settlements,” *Science of the Total Environment*, vol. 838, no. 3, pp. 156021–156034, 2022."
+ },
+ {
+  "file": "ieee",
+  "id": "R46",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Catalytic conversion of biomass into transportation fuels",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://univ-smb.hal.science/hal-01817408v1",
+  "raw": "[46] J. M. Lévêque, A. Hernoux, U. Lassi, S. Boisseau, and M. F. Marais, “Catalytic conversion of biomass into transportation fuels,” in *GPE2011*, 2011."
+ },
+ {
+  "file": "vancouver",
+  "id": "R1",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Hydrothermal carbonization of brewery sludge with lignite fines for co-firing",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "1. Ivanova O, Chukwu E. Hydrothermal carbonization of brewery sludge with lignite fines for co-firing. Fuel. 2020;275(8):117931-117943. doi: 10.1016/j.fuel.2020.117931"
+ },
+ {
+  "file": "vancouver",
+  "id": "R2",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Perancangan Sistem Permesinan Dan Sistem Penggerak Pada Auger Cutter Suction Dredger (ACSD) Sebagai  Metode Pengerukan Di Waduk",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/03d994c348ab4152b86f601da1ae54a7",
+  "raw": "2. Prasetyo A, Santoso A. Perancangan Sistem Permesinan Dan Sistem Penggerak Pada Auger Cutter Suction Dredger (ACSD) Sebagai Metode Pengerukan Di Waduk. Jurnal Teknik ITS. 2014;3(1)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R3",
+  "class": "error",
+  "sub": "volume",
+  "title": "Harnessing diurnal dynamics: Deciphering the interplay of light cycles on algal-bacterial membrane bioreactors",
+  "doi_printed": false,
+  "true": {
+   "year": "2024",
+   "journal": "The Science of the total environment",
+   "volume": "913",
+   "pages": "169644",
+   "doi": "10.1016/j.scitotenv.2023.169644",
+   "first_author": "Cheng"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38159758/",
+  "raw": "3. Cheng S, Zhang Y, Zhao Y, Hu X, Lin H, Teng J, et al. Harnessing diurnal dynamics: Deciphering the interplay of light cycles on algal-bacterial membrane bioreactors. Sci Total Environ. 2024;922:169644."
+ },
+ {
+  "file": "vancouver",
+  "id": "R4",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pengeluaran Pemerintah dan Pertumbuhan Ekonomi Regional: Studi Kasus Data Panel di Indonesia",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/04d36c40f1394fa49636050ef49337df",
+  "raw": "4. Sodik J. Pengeluaran Pemerintah dan Pertumbuhan Ekonomi Regional: Studi Kasus Data Panel di Indonesia. Economic Journal of Emerging Markets. 2009;12(1)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R5",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Proposal of Combined Noise and Hand-Arm Vibration Index for Occupational Exposure: Application to a Study Case in the Olive Sector",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36361218/",
+  "raw": "5. Nieto-Álvarez R, de la Hoz-Torres ML, Aguilar AJ, Martínez-Aires MD, Ruiz DP. Proposal of Combined Noise and Hand-Arm Vibration Index for Occupational Exposure: Application to a Study Case in the Olive Sector. Int J Environ Res Public Health. 2022;19(21). doi: 10.3390/ijerph192114345"
+ },
+ {
+  "file": "vancouver",
+  "id": "R6",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Nurse educators’ perceptions on facilitating reflective thinking in clinical nursing education",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/0489f3ac466f4c86af2e836a5b30bead",
+  "raw": "6. Chabeli M, Muller M. Nurse educators’ perceptions on facilitating reflective thinking in clinical nursing education. Health SA Gesondheid: Journal of Interdisciplinary Health Sciences. 2004;9(1)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R7",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Predictive modeling of consumer purchase behavior on social media: Integrating theory of planned behavior and machine learning for actionable insights",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38150431/",
+  "raw": "7. Azad MS, Khan SS, Hossain R, Rahman R, Momen S. Predictive modeling of consumer purchase behavior on social media: Integrating theory of planned behavior and machine learning for actionable insights. PLoS One. 2023;18(12):e0296336. doi: 10.1371/journal.pone.0296336"
+ },
+ {
+  "file": "vancouver",
+  "id": "R8",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Harnessing Machine Learning for Procedural Content Generation in Gaming: A Comprehensive Review",
+  "doi_printed": false,
+  "true": {
+   "journal": "Journal of Artificial Intelligence and Data Mining"
+  },
+  "source": "https://doaj.org/article/00496bc0a9c0443da111664babf38387",
+  "raw": "8. Saffari S, Dorrigiv M, Yaghmaee F. Harnessing Machine Learning for Procedural Content Generation in Gaming: A Comprehensive Review. Journal of Big Data and Artificial Intelligence. 2024;12(4):583-597."
+ },
+ {
+  "file": "vancouver",
+  "id": "R9",
+  "class": "error",
+  "sub": "pages",
+  "title": "Research and Development of Vibration Diagnostics Methods for Electric Motors Using Machine Learning",
+  "doi_printed": false,
+  "true": {
+   "year": "2026",
+   "journal": "Automation",
+   "volume": "7",
+   "pages": "190",
+   "doi": "10.3390/automation7060190",
+   "first_author": "Kozhubaev"
+  },
+  "source": "https://doaj.org/article/00c4ea6ad07646038e440f1b7566c010",
+  "raw": "9. Kozhubaev Y, Kazanin D, Dorovskikh R, Dolgiy P, Molodtsov G. Research and Development of Vibration Diagnostics Methods for Electric Motors Using Machine Learning. Automation. 2026;7(6):237."
+ },
+ {
+  "file": "vancouver",
+  "id": "R10",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Effect of Acupotomy Combined with Electroacupuncture Therapy on Finger Mobility and Pain Relief in Patients with Carpal Tunnel Syndrome",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35872928/",
+  "raw": "10. Li J, Kou Y, Zhang S, Wang K. Effect of Acupotomy Combined with Electroacupuncture Therapy on Finger Mobility and Pain Relief in Patients with Carpal Tunnel Syndrome. Comput Math Methods Med. 2022;2022:2550875."
+ },
+ {
+  "file": "vancouver",
+  "id": "R11",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Contour hedgerows and sediment connectivity in steep cassava fields",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "11. Adu K, Berglund O. Contour hedgerows and sediment connectivity in steep cassava fields. Land Degradation and Development. 2016;27(7):1744-1756. doi: 10.1371/journal.pone.0296336"
+ },
+ {
+  "file": "vancouver",
+  "id": "R12",
+  "class": "error",
+  "sub": "year",
+  "title": "Direct Description of Inherent Strains for Thin-Plate Welding Distortion Modelling",
+  "doi_printed": false,
+  "true": {
+   "year": "2026",
+   "journal": "Engineering Proceedings",
+   "volume": "151",
+   "pages": "32",
+   "doi": "10.3390/engproc2026151032",
+   "first_author": "Tomstad"
+  },
+  "source": "https://doaj.org/article/0756e6aad53a40ef9a08d5f2d697c110",
+  "raw": "12. Tomstad AJ, Bunaziv I, Eriksson M. Direct Description of Inherent Strains for Thin-Plate Welding Distortion Modelling. Engineering Proceedings. 2021;151(1):32."
+ },
+ {
+  "file": "vancouver",
+  "id": "R13",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Virtual ward handover rehearsal and documentation errors among newly licensed nurses",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "13. Whitfield AR, Obi C. Virtual ward handover rehearsal and documentation errors among newly licensed nurses. Journal of Clinical Nursing. 2021;30(11):1588-1599."
+ },
+ {
+  "file": "vancouver",
+  "id": "R14",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Effects of iron ions, doping methods and nanotubular morphology on TiO2 solar photocatalytic performance",
+  "doi_printed": false,
+  "true": {
+   "journal": "Water science and technology"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34185696/",
+  "raw": "14. Melki R, Laoufi NA, Mouheb A. Effects of iron ions, doping methods and nanotubular morphology on TiO2 solar photocatalytic performance. Adsorption Science & Technology. 2021;83(12):3020-3032."
+ },
+ {
+  "file": "vancouver",
+  "id": "R15",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Exploring Opportunities to Enhance the Screening and Surveillance of Hepatocellular Carcinoma in Non-Alcoholic Fatty Liver Disease (NAFLD) through Risk Stratification Algorithms Incorporating Ultrasound Elastography",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37627125/",
+  "raw": "15. Taru MG, Lupsor-Platon M. Exploring Opportunities to Enhance the Screening and Surveillance of Hepatocellular Carcinoma in Non-Alcoholic Fatty Liver Disease (NAFLD) through Risk Stratification Algorithms Incorporating Ultrasound Elastography. Cancers. 2023;15(16)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R16",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Wind turbine icing characteristics and icing-induced power losses to utility-scale wind turbines",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34635597/",
+  "raw": "16. Gao L, Hu H. Wind turbine icing characteristics and icing-induced power losses to utility-scale wind turbines. Proc Natl Acad Sci U S A. 2021;118(42)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R17",
+  "class": "error",
+  "sub": "pages",
+  "title": "Biomass-derived solvent engineering enhances whole-cell-catalyzed regioselective acylation of prim-O-glucosylcimifugin",
+  "doi_printed": false,
+  "true": {
+   "year": "2026",
+   "journal": "Industrial Crops and Products",
+   "volume": "254",
+   "pages": "124759",
+   "doi": "10.1016/j.indcrop.2026.124759",
+   "first_author": "Huang"
+  },
+  "source": "https://doaj.org/article/017fb9569fa547d6b2954cb76f3d8d6a",
+  "raw": "17. Huang Z, Zhao X, Tong Y, Li X, Li Y, Xu D, et al. Biomass-derived solvent engineering enhances whole-cell-catalyzed regioselective acylation of prim-O-glucosylcimifugin. Industrial Crops and Products. 2026;254:124799."
+ },
+ {
+  "file": "vancouver",
+  "id": "R18",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Delay discounting in inventory pooling between competing pharmaceutical wholesalers",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "18. Castellano G, Reddy V. Delay discounting in inventory pooling between competing pharmaceutical wholesalers. International Journal of Production Economics. 2017;193(2):412-425."
+ },
+ {
+  "file": "vancouver",
+  "id": "R19",
+  "class": "error",
+  "sub": "container",
+  "title": "Electrophoretic Deposition, Microstructure, and Selected Properties of Poly(lactic-co-glycolic) Acid-Based Antibacterial Coatings on Mg Substrate",
+  "doi_printed": false,
+  "true": {
+   "year": "2023",
+   "journal": "ACS omega",
+   "volume": "8",
+   "pages": "18074-18089",
+   "doi": "10.1021/acsomega.3c01384",
+   "first_author": "Manzur"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37251160/",
+  "raw": "19. Manzur J, Akhtar M, Aizaz A, Ahmad K, Yasir M, Minhas BZ, et al. Electrophoretic Deposition, Microstructure, and Selected Properties of Poly(lactic-co-glycolic) Acid-Based Antibacterial Coatings on Mg Substrate. Sci Rep. 2023;8(20):18074-18089."
+ },
+ {
+  "file": "vancouver",
+  "id": "R20",
+  "class": "error",
+  "sub": "container",
+  "title": "Unsupervised machine learning identifies distinct ALS molecular subtypes in post-mortem motor cortex and blood expression data",
+  "doi_printed": true,
+  "true": {
+   "year": "2023",
+   "journal": "Acta Neuropathologica Communications",
+   "volume": "11",
+   "pages": "1-20",
+   "doi": "10.1186/s40478-023-01686-8",
+   "first_author": "Marriott"
+  },
+  "source": "https://doaj.org/article/0039ccac3a864796aca41190b1b2c47d",
+  "raw": "20. Marriott H, Kabiljo R, Hunt GP, Khleifat AA, Jones A, Troakes C, et al. Unsupervised machine learning identifies distinct ALS molecular subtypes in post-mortem motor cortex and blood expression data. Materials. 2023;11(1):1-20. doi: 10.1186/s40478-023-01686-8"
+ },
+ {
+  "file": "vancouver",
+  "id": "R21",
+  "class": "error",
+  "sub": "doi",
+  "title": "Influence of Varying Fractal Characteristics on the Dynamic Response of a Semi-Submersible Floating Wind Turbine Platform",
+  "doi_printed": true,
+  "true": {
+   "year": "2025",
+   "journal": "Journal of Marine Science and Engineering",
+   "volume": "13",
+   "pages": "1708",
+   "doi": "10.3390/jmse13091708",
+   "first_author": "Zhang"
+  },
+  "source": "https://doaj.org/article/02b07a3a464a471c84f5effd89d21d29",
+  "raw": "21. Zhang W, Huang H, Liu Q, Yan Y, Li C, Miao W, et al. Influence of Varying Fractal Characteristics on the Dynamic Response of a Semi-Submersible Floating Wind Turbine Platform. Journal of Marine Science and Engineering. 2025;13(9):1708. doi: 10.1188/22.CJON.433-437"
+ },
+ {
+  "file": "vancouver",
+  "id": "R22",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Residential Environment Pollution Monitoring System Based on Cloud Computing and Internet of Things",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36032802/",
+  "raw": "22. Mi J, Sun X, Zhang S, Liu N. Residential Environment Pollution Monitoring System Based on Cloud Computing and Internet of Things. Int J Anal Chem. 2022;2022:1013300."
+ },
+ {
+  "file": "vancouver",
+  "id": "R23",
+  "class": "error",
+  "sub": "doi",
+  "title": "High-intensity power-resolved radiation imaging of an operational nuclear reactor",
+  "doi_printed": true,
+  "true": {
+   "year": "2015",
+   "journal": "Nature communications",
+   "volume": "6",
+   "pages": "8592",
+   "doi": "10.1038/ncomms9592",
+   "first_author": "Beaumont"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26450669/",
+  "raw": "23. Beaumont JS, Mellor MP, Villa M, Joyce MJ. High-intensity power-resolved radiation imaging of an operational nuclear reactor. Nat Commun. 2015;6:8592. doi: 10.1002/adma.201800154"
+ },
+ {
+  "file": "vancouver",
+  "id": "R24",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Integrasi Problem Based Learning Dengan Model Cooperative Script Untuk Meningkatkan Hasil Belajar Ekonomi Pada Siswa Di SMA Muhammadiyah 1 Palangkaraya",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://doaj.org/article/037b173cfae64d96b3f6f74a977070c4",
+  "raw": "24. Jailani M, Qudsiyah U. Integrasi Problem Based Learning Dengan Model Cooperative Script Untuk Meningkatkan Hasil Belajar Ekonomi Pada Siswa Di SMA Muhammadiyah 1 Palangkaraya. Soedirman Economics Education Journal. 2020;2(1):55-71. doi: 10.32424/seej.v2i1.2255"
+ },
+ {
+  "file": "vancouver",
+  "id": "R25",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Nondestructive detection and quantification of localized corrosion rates by electrochemical tomography",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/2309.08527v1",
+  "raw": "25. Ede MCV, Fichtner A, Angst U. Nondestructive detection and quantification of localized corrosion rates by electrochemical tomography. arXiv:2309.08527. 2023."
+ },
+ {
+  "file": "vancouver",
+  "id": "R26",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Enhancement of heat transfer rate of solar energy via rotating Jeffrey nanofluids using Caputo–Fabrizio fractional operator: An application to solar energy",
+  "doi_printed": true,
+  "true": {
+   "journal": "Energy Reports"
+  },
+  "source": "https://doaj.org/article/03e5147d327f4d319d72188cf46460a1",
+  "raw": "26. Abro KA, Memon AA, Abro SH, Khan I, Tlili I. Enhancement of heat transfer rate of solar energy via rotating Jeffrey nanofluids using Caputo–Fabrizio fractional operator: An application to solar energy. Materials Reports: Energy. 2019;5:41-49. doi: 10.1016/j.egyr.2018.09.009"
+ },
+ {
+  "file": "vancouver",
+  "id": "R27",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "LEACHING OF CONCRETE COMPOSITES CAUSED BY CHEMICAL CORROSION MODELING",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://hal.science/hal-05818915v1",
+  "raw": "27. Harbulakova VO. LEACHING OF CONCRETE COMPOSITES CAUSED BY CHEMICAL CORROSION MODELING. In: 14th SGEM GeoConference on ECOLOGY, ECONOMICS, EDUCATION AND LEGISLATION; 2014. doi: 10.5593/sgem2014/b51/s20.056"
+ },
+ {
+  "file": "vancouver",
+  "id": "R28",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Technology, Manufacturing and Grid Connection of Photovoltaic Solar Cells",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1159646201",
+  "raw": "28. Wang G. Technology, Manufacturing and Grid Connection of Photovoltaic Solar Cells. John Wiley & Sons; 2018. ISBN 9781119035206"
+ },
+ {
+  "file": "vancouver",
+  "id": "R29",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Penurunan kadar fosfat limbah binatu dengan zeolit alam teraktivasi abu sabut kelapa",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "29. Yusuf M, Damayanti R, Nainggolan T. Penurunan kadar fosfat limbah binatu dengan zeolit alam teraktivasi abu sabut kelapa. Jurnal Teknologi Lingkungan. 2019;20(1):73-82."
+ },
+ {
+  "file": "vancouver",
+  "id": "R30",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Scientific and technical library of the E. O. Paton n Electric Welding Institute of the National Academy of Sciences of Ukraine in the sociocommunication space",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/07a4ab71e6034403a552d2fbc70b1513",
+  "raw": "30. Svitlana I. Scientific and technical library of the E. O. Paton n Electric Welding Institute of the National Academy of Sciences of Ukraine in the sociocommunication space. Наукові праці Національної бібліотеки України імені В.І. Вернадського. 2024:169-180."
+ },
+ {
+  "file": "vancouver",
+  "id": "R31",
+  "class": "error",
+  "sub": "authors",
+  "title": "Estimation of Soil Erosion in Nepal Using a RUSLE Modeling and Geospatial Tool",
+  "doi_printed": false,
+  "true": {
+   "year": "2019",
+   "journal": "Geosciences",
+   "volume": "9",
+   "pages": "147",
+   "doi": "10.3390/geosciences9040147",
+   "first_author": "Koirala"
+  },
+  "source": "https://doaj.org/article/0d0dbb8de64f4146abb376e1c4365c0e",
+  "raw": "31. Alabdullatif N, Thakuri S, Joshi S, Chauhan R. Estimation of Soil Erosion in Nepal Using a RUSLE Modeling and Geospatial Tool. Geosciences. 2019;9(4):147."
+ },
+ {
+  "file": "vancouver",
+  "id": "R32",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Gully head retreat after wildfire on loess escarpments: a drone photogrammetry record",
+  "doi_printed": false,
+  "true": null,
+  "source": null,
+  "raw": "32. Okonkwo U, Jansen H. Gully head retreat after wildfire on loess escarpments: a drone photogrammetry record. Geomorphology. 2020;367(5):107301-107314."
+ },
+ {
+  "file": "vancouver",
+  "id": "R33",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Finite Element Simulation of Heat Transfer",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/1063262267",
+  "raw": "33. Bergheau JM, Fortunier R. Finite Element Simulation of Heat Transfer. John Wiley & Sons; 2010."
+ },
+ {
+  "file": "vancouver",
+  "id": "R34",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Thermodynamics of Pharmaceutical Systems",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://d-nb.info/995650330",
+  "raw": "34. Connors KA. Thermodynamics of Pharmaceutical Systems: An Introduction for Students of Pharmacy. Wiley; 2010. ISBN 9780470425121"
+ },
+ {
+  "file": "vancouver",
+  "id": "R35",
+  "class": "error",
+  "sub": "near_journal",
+  "title": "Examining the link between terrestrial and aquatic phosphorus speciation in a subtropical catchment: the role of selective erosion and transport of fine sediments during storm events",
+  "doi_printed": true,
+  "true": {
+   "journal": "Water research"
+  },
+  "source": "https://pubmed.ncbi.nlm.nih.gov/21529880/",
+  "raw": "35. Kerr JG, Burford MA, Olley JM, Bunn SE, Udy J. Examining the link between terrestrial and aquatic phosphorus speciation in a subtropical catchment: the role of selective erosion and transport of fine sediments during storm events. Environmental Research: Water. 2011;45(11):3331-40. doi: 10.1016/j.watres.2011.03.048"
+ },
+ {
+  "file": "vancouver",
+  "id": "R36",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Stress corrosion thresholds of additively repaired nickel alloy nozzles in borated water",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "36. Ferreira D, Yoon SH. Stress corrosion thresholds of additively repaired nickel alloy nozzles in borated water. Journal of Nuclear Materials. 2019;521(1):44-57. doi: 10.1016/j.jnucmat.2019.04.944"
+ },
+ {
+  "file": "vancouver",
+  "id": "R37",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Ginsenoside Rg1 Suppresses Non-Small-Cell Lung Cancer via MicroRNA-126-PI3K-AKT-mTOR Pathway",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35815288/",
+  "raw": "37. Chen P, Li X, Yu X, Yang M. Ginsenoside Rg1 Suppresses Non-Small-Cell Lung Cancer via MicroRNA-126-PI3K-AKT-mTOR Pathway. Evid Based Complement Alternat Med. 2022;2022:1244836. doi: 10.1155/2022/1244836"
+ },
+ {
+  "file": "vancouver",
+  "id": "R38",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Moral distress journaling in intensive care nurse residency programmes: a cluster trial",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "38. Harrington C, Boateng Y. Moral distress journaling in intensive care nurse residency programmes: a cluster trial. Nurse Education in Practice. 2023;68(1):103588-103597. doi: 10.1016/j.nepr.2023.103988"
+ },
+ {
+  "file": "vancouver",
+  "id": "R39",
+  "class": "error",
+  "sub": "pages",
+  "title": "Impact of the magnetic field and the height and number of triangular blades inside a rectangular cavity on natural convection heat transfer",
+  "doi_printed": false,
+  "true": {
+   "year": "2024",
+   "journal": "Results in Physics",
+   "volume": "57",
+   "pages": "107410",
+   "doi": "10.1016/j.rinp.2024.107410",
+   "first_author": "Mustafa"
+  },
+  "source": "https://doaj.org/article/03340e36f5a24a07a7d2ee1b465c61d9",
+  "raw": "39. Mustafa J, Alqaed S, Sajadi SM, Alsaiari AM, Aybar HŞ. Impact of the magnetic field and the height and number of triangular blades inside a rectangular cavity on natural convection heat transfer. Results in Physics. 2024;57:107480."
+ },
+ {
+  "file": "vancouver",
+  "id": "R40",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Inkuiri Terstruktur Berpendekatan CRT (Culturally Responsive Teaching) sebagai Upaya Meningkatkan Pemahaman Konsep Siswa SMP",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/026a436a371848839c83c36c99eed36e",
+  "raw": "40. Alfina SA, Rosdiana L. Inkuiri Terstruktur Berpendekatan CRT (Culturally Responsive Teaching) sebagai Upaya Meningkatkan Pemahaman Konsep Siswa SMP. Jurnal Studi Guru dan Pembelajaran. 2026;9(2)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R41",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Bioaugmented Constructed Wetlands with Trichoderma spp. for Mitigating Antibiotic Resistance Spreading",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://imt-mines-ales.hal.science/hal-03689489v1",
+  "raw": "41. Tadić Đ, Sauvêtre A, Chiron S. Bioaugmented Constructed Wetlands with Trichoderma spp. for Mitigating Antibiotic Resistance Spreading. In: WETPOL 2021: 9th International Symposium on Wetland Pollutant Dynamics and Control; 2021."
+ },
+ {
+  "file": "vancouver",
+  "id": "R42",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Concrete Constructions of Real Equiangular Line Sets",
+  "doi_printed": false,
+  "true": null,
+  "source": "http://arxiv.org/abs/0811.2779v1",
+  "raw": "42. Tremain JC. Concrete Constructions of Real Equiangular Line Sets. arXiv:0811.2779. 2008."
+ },
+ {
+  "file": "vancouver",
+  "id": "R43",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Analisis dan Rencana Pengembangan Jaringan Distribusi Air Bersih Unit Cabang Timur PDAM Kabupaten Klaten",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/001eced8b7b848a29f6c1c8d458b7ae1",
+  "raw": "43. Lestari AT, Indarjanto H. Analisis dan Rencana Pengembangan Jaringan Distribusi Air Bersih Unit Cabang Timur PDAM Kabupaten Klaten. Jurnal Teknik ITS. 2017;5(2)."
+ },
+ {
+  "file": "vancouver",
+  "id": "R44",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Product visibility in the South African citrus cold chain: Examining the efficacy of temperature loggers",
+  "doi_printed": true,
+  "true": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36691536/",
+  "raw": "44. Khumalo G, Goedhals-Gerber LL, Cronje P, Berry T. Product visibility in the South African citrus cold chain: Examining the efficacy of temperature loggers. Heliyon. 2023;9(1):e12732. doi: 10.1016/j.heliyon.2022.e12732"
+ },
+ {
+  "file": "vancouver",
+  "id": "R45",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Condensation heat transfer on laser-textured titanium tubes under vibration",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "45. Lindholm V, Rao K. Condensation heat transfer on laser-textured titanium tubes under vibration. Applied Thermal Engineering. 2018;137(5):502-513. doi: 10.1016/j.heliyon.2022.e12732"
+ },
+ {
+  "file": "vancouver",
+  "id": "R46",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Heat transfer analyses of thermoplastic composites welding assembly process",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://hal.science/hal-01716421v1",
+  "raw": "46. Angélico RA, Tita V, Schmitt N, Billardon R. Heat transfer analyses of thermoplastic composites welding assembly process. In: 22th International Congress of Mechanical Engineering (COBEM 2013); 2013."
+ },
+ {
+  "file": "vancouver",
+  "id": "R47",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "General practice receptionists and antibiotic triage: an ethnographic study",
+  "doi_printed": true,
+  "true": null,
+  "source": null,
+  "raw": "47. Eze N, Kowalczyk J. General practice receptionists and antibiotic triage: an ethnographic study. BMC Family Practice. 2019;20(1):133-142. doi: 10.3390/cancers15164097"
+ },
+ {
+  "file": "vancouver",
+  "id": "R48",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Assessment of physico-chemical parameters of surface water quality of Taudaha lake of Kathmandu and their comparison with other global published values",
+  "doi_printed": false,
+  "true": null,
+  "source": "https://doaj.org/article/022cd187b0264931a504a42141ee5428",
+  "raw": "48. Pradhananga AR, Shakya RK, Shakya PR. Assessment of physico-chemical parameters of surface water quality of Taudaha lake of Kathmandu and their comparison with other global published values. Bibechana. 2012;9."
+ }
+]
