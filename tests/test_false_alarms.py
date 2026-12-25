@@ -91,7 +91,7 @@ def test_one_failure_does_not_close_a_host():
         n.append(url)
         return (429, {}, b"") if url.endswith("bad") else (200, {}, b"{}")
     c = Client(transport=flaky, sleep=lambda s: None, retries=1)
-    for name in ("bad", "a", "bad", "b"):
+    for name in ("a", "bad", "b", "bad", "c"):
         if name == "bad":
             with pytest.raises(AccessError):
                 c.get("https://doi.org/ra/bad")
@@ -107,7 +107,7 @@ def test_access_errors_are_asked_once_more(tmp_path, monkeypatch):
     def late(url, h, t):  # Crossref refuses the first reference, then recovers
         if "api.crossref.org" in url:
             state["n"] += 1
-            if state["n"] <= 3 * 2:
+            if state["n"] <= 3:
                 return 429, {}, b""
         return web(url, h, t)
     monkeypatch.setattr(cv, "Client", lambda *a, **k: Client(transport=late, sleep=lambda s: None))
@@ -115,3 +115,42 @@ def test_access_errors_are_asked_once_more(tmp_path, monkeypatch):
     src.write_text("## References\n\n" + RAW.format(j="Journal of Heat Transfer", p="1–9") + "\n", encoding="utf-8")
     cv.main(["audit", str(src), "--out", str(tmp_path / "o"), "--sources", "crossref,openalex"])
     assert json.loads((tmp_path / "o/audit.json").read_text(encoding="utf-8"))["results"][0]["status"] == "VERIFIED"
+
+
+def test_a_service_that_always_refuses_costs_little_time():
+    now, calls = [0.0], []
+
+    def refuse(url, h, t):
+        calls.append(now[0])
+        now[0] += 0.3
+        return 429, {"Retry-After": "30"}, b""
+    c = Client(transport=refuse, sleep=lambda s: now.__setitem__(0, now[0] + s), clock=lambda: now[0])
+    start, waited = 0.0, 0.0
+    for i in range(300):
+        start = now[0]
+        with pytest.raises(AccessError):
+            c.get(f"https://api.openalex.org/works?search={i}")
+        waited += now[0] - start
+        now[0] += 5  # the other services work on each reference meanwhile
+    assert waited < 120 and len(calls) <= 3 + 6
+
+
+def test_host_that_comes_back_is_used_again():
+    now, up = [0.0], [False]
+    c = Client(transport=lambda u, h, t: (200, {}, b"{}") if up[0] else (503, {}, b""), sleep=lambda s: None, clock=lambda: now[0])
+    with pytest.raises(AccessError):
+        c.get("https://doi.org/ra/a")
+    up[0] = True
+    with pytest.raises(AccessError):
+        c.get("https://doi.org/ra/a")
+    now[0] = 61
+    assert c.get("https://doi.org/ra/a")["status"] == 200 and not c.down
+
+
+def test_fields_the_record_lacks_are_named(run):
+    from cvp import report
+    raw = RAW.format(j="Journal of Heat Transfer", p="485–494")
+    r = run(raw, Web([cr(page=None)]))
+    assert r["status"] == "VERIFIED" and r["unchecked"] == ["pages"] and r["confidence"] == "medium" and "Not checked" in r["reason"]
+    assert "not checked (absent from the record): pages" in report._diff(r, report.T["en"])
+    assert run(RAW.format(j="Journal of Heat Transfer", p="1–9"), Web([cr()]))["unchecked"] == []

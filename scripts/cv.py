@@ -61,7 +61,7 @@ def cmd_audit(a):
     use = tuple(a.sources.split(",")) if a.sources else verify.DEFAULT_SOURCES
     results = [verify.verify(r, cl, use, manual.get(r["id"], ()), leads.get(r["id"], ())) for r in doc["refs"]]
     if not a.offline and cl.answered:  # what was answered is cached or kept, so only the gaps are asked again
-        cl.down.clear()
+        cl.recheck()
         results = [verify.verify(r, cl, use, manual.get(r["id"], ()), leads.get(r["id"], ())) if x["status"] == "ACCESS_ERROR" else x
                    for r, x in zip(doc["refs"], results)]
     st = styles.detect(cites, doc["refs"])

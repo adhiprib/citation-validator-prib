@@ -38,7 +38,8 @@ five fields were compared and agree.
   "International Conference on" are ignored.
 - **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`.
 - **Type**: a preprint and its journal version are separate records.
-- A field missing on either side is not compared and never counts as agreement.
+- A field missing on either side is not compared and never counts as agreement. If the citation gives it and the record does not,
+  it is listed under `unchecked` and in the report. Without journal, volume or pages the confidence is at most `medium`. Tell the user.
 
 ## Sources
 
@@ -60,7 +61,8 @@ only through an official connector.
 
 Replies are cached for 30 days in the output folder. Each request has a timeout, at most two retries and a minimum gap
 per host. A host that fails for three requests in a
-row is left alone for a minute, and one that a proxy refuses for the rest of the run. After HTTP 429 the gap grows. References that
+row, or for its first one, is left alone for a minute. Then one quick request checks it, and each failed check doubles the pause.
+A host that a proxy refuses is left alone for the rest of the run. After HTTP 429 the gap grows. References that
 ended as ACCESS_ERROR are asked once more at the end.
 
 ## SciSpace

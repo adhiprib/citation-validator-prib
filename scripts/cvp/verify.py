@@ -115,6 +115,11 @@ def _r(cmp_, field):
     return next((c["result"] for c in cmp_ if c["field"] == field), "n/a")
 
 
+def _unchecked(cmp_):
+    """Fields that the citation gives and the record cannot confirm. Agreement elsewhere says nothing about them."""
+    return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
+
+
 def is_match(cmp_):
     """Strong identity: same title plus first author or year, and neither contradicts badly."""
     return _r(cmp_, "title") == "ok" and _r(cmp_, "authors") in ("ok", "minor", "n/a") and _r(cmp_, "year") in ("ok", "minor", "n/a") \
@@ -249,7 +254,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
         return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"],
                 "cited": {"title": ref.get("title"), "first_author": (ref.get("authors") or [{}])[0].get("family"), "doi": ref.get("doi")}, "status": status, "confidence": conf, "reason": why,
-                "record": rec, "comparison": cmp_, "mismatches": mism, "findings": findings + list(extra), "evidence": ev,
+                "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "findings": findings + list(extra), "evidence": ev,
                 "independent_families": sorted({e["family"].replace("-derived", "") for e in ev}),
                 "candidates": [{k: r.get(k) for k in ("title", "doi", "years", "container", "type", "source", "evidence_url", "accessed")}
                                for r, _ in near[:3] if similarity(ref.get("title") or "", r.get("title") or "") > 0.6],
@@ -261,8 +266,10 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
             sev = "major" if any(c["result"] == "major" for c in bad) else "minor"
             return out("METADATA_MISMATCH", chosen, "high" if sev == "major" else "medium",
                        f"The work exists ({via}), but these fields differ: " + ", ".join(c["field"] for c in bad))
+        gaps = _unchecked(chosen[1])
         compared = [c["field"] for c in chosen[1] if c["result"] == "ok"]
-        return out("VERIFIED", chosen, "high" if len(compared) >= 5 else "medium", f"Found {via}; fields that agree: " + ", ".join(compared))
+        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and not set(gaps) & {"container", "volume", "pages"} else "medium",
+                   f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not checked, because the record has nothing to compare: " + ", ".join(gaps) if gaps else ""))
 
     if good:
         best = max(good, key=rank)

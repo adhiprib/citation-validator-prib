@@ -16,11 +16,11 @@ T = {
                act={"VERIFIED": "Tidak perlu perubahan.", "METADATA_MISMATCH": "Cocokkan dengan sumber, lalu perbaiki.", "AMBIGUOUS": "Pilih secara manual; tambahkan DOI/ISBN.",
                     "NOT_FOUND": "Cari dokumen aslinya. Belum tentu palsu.", "UNVERIFIABLE": "Periksa di repositori, GARUDA, atau lembaga penerbit.", "ACCESS_ERROR": "Ulangi saat jaringan tersedia."},
                ret="Jangan dipakai sebagai dukungan; baca pemberitahuan retraksi.", eoc="Baca pernyataan kekhawatiran sebelum memakai.", cor="Baca koreksinya.",
-               lim=["VERIFIED berarti karya itu ada dan metadata yang dibandingkan cocok. Status ini tidak menilai mutu atau isi karya.",
+               lim=["VERIFIED berarti karya itu ada dan metadata yang dibandingkan cocok. Kolom perbedaan menyebut bagian yang tidak bisa diperiksa. Status ini tidak menilai mutu atau isi karya.",
                     "NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.",
                     "NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.",
                     "OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen."],
-               noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
+               unchecked="tidak diperiksa (tidak ada di catatan sumber)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
     "en": dict(title="Reference audit report", source="Source", made="Created", summary="Summary", total="References", bib="Bibliographic status",
                integ="Integrity status", crit="Critical findings", none="None.", links="Citation consistency", fmt="Format check", per="Reference table",
                claims="Claim audit", limits="Limits of this audit", prop="Proposed corrections (not applied)", cand="Candidates to check",
@@ -30,11 +30,11 @@ T = {
                act={"VERIFIED": "No change needed.", "METADATA_MISMATCH": "Compare with the source and correct.", "AMBIGUOUS": "Choose by hand; add a DOI or ISBN.",
                     "NOT_FOUND": "Look for the original document. Not proof of fabrication.", "UNVERIFIABLE": "Check the repository, GARUDA or the issuing body.", "ACCESS_ERROR": "Run again when the network is available."},
                ret="Do not use as support; read the retraction notice.", eoc="Read the expression of concern before use.", cor="Read the correction.",
-               lim=["VERIFIED means that the work exists and the compared metadata agree. It does not rate the work's quality or content.",
+               lim=["VERIFIED means that the work exists and the compared metadata agree. The differences column names what could not be checked. It does not rate the work's quality or content.",
                     "NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.",
                     "NO_NOTICE_FOUND does not guarantee that a work has never been retracted.",
                     "OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation."],
-               noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
+               unchecked="not checked (absent from the record)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
 }
 
 
@@ -66,9 +66,10 @@ def _advice(x, t):
     return " ".join(filter(None, [{"RETRACTED": t["ret"], "EXPRESSION_OF_CONCERN": t["eoc"], "CORRECTED": t["cor"]}.get(k), None if x["status"] == "VERIFIED" and k in ("RETRACTED", "EXPRESSION_OF_CONCERN", "CORRECTED") else t["act"][x["status"]]]))
 
 
-def _diff(x):
-    return "; ".join(f"{m['field']}: {m['cited']} → {'/'.join(map(str, m['recorded'])) if isinstance(m['recorded'], list) else m['recorded']}"
-                     + (f" ({m['note']})" if m["note"] else "") for m in x["mismatches"])
+def _diff(x, t):
+    gaps = [f"{t['unchecked']}: {', '.join(x['unchecked'])}"] if x.get("unchecked") else []
+    return "; ".join([f"{m['field']}: {m['cited']} → {'/'.join(map(str, m['recorded'])) if isinstance(m['recorded'], list) else m['recorded']}"
+                     + (f" ({m['note']})" if m["note"] else "") for m in x["mismatches"]] + gaps)
 
 
 def markdown(a, lang="id", bibliography=None):
@@ -101,7 +102,7 @@ def markdown(a, lang="id", bibliography=None):
     for x in res:
         ev = "<br>".join(_link(e["url"]) for e in x["evidence"][:3])
         o.append("| " + " | ".join([x["id"] + (f" [{x['label']}]" if x.get("label") else ""), esc(x["raw"], 500), x["status"], x["confidence"], esc(_meta(x["record"])),
-                                    esc(_diff(x)), ev, x["evidence"][0]["accessed"][:10] if x["evidence"] else "", x["integrity"]["status"],
+                                    esc(_diff(x, t)), ev, x["evidence"][0]["accessed"][:10] if x["evidence"] else "", x["integrity"]["status"],
                                     esc(_advice(x, t))]) + " |")
     o.append("")
     c = [x for x in res if x["candidates"] and x["status"] != "VERIFIED"]
@@ -170,7 +171,7 @@ def write_csv(path, a):
         w.writerow(["id", "label", "original", "status", "confidence", "reason", "record", "differences", "evidence_urls", "accessed", "integrity",
                     "notice_dois", "findings", "recommendation"])
         for x in a["results"]:
-            w.writerow([_cell(v) for v in (x["id"], x["label"], x["raw"], x["status"], x["confidence"], x["reason"], _meta(x["record"]), _diff(x),
+            w.writerow([_cell(v) for v in (x["id"], x["label"], x["raw"], x["status"], x["confidence"], x["reason"], _meta(x["record"]), _diff(x, T["en"]),
                         " ".join(e["url"] for e in x["evidence"]), x["evidence"][0]["accessed"] if x["evidence"] else "", x["integrity"]["status"],
                         " ".join(sorted({n["doi"] for n in x["integrity"]["notices"] if n.get("doi")})),
                         "; ".join(f["code"] + ": " + f["detail"] for f in x["findings"]), _advice(x, T["en"]))])
