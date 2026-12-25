@@ -1,6 +1,6 @@
 """Set for the title, journal name, article number and event name rules. Reads pool.json, writes apa.md and answer_key.json. Deterministic.
 
-EXPECT was written before the first run. The first six groups are faulty, the rest is genuine or incomplete.
+EXPECT was written before the first run. The first six groups are faulty, the rest is genuine or incomplete."""
 import json
 import pathlib
 import random
