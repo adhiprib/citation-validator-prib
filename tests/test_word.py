@@ -166,3 +166,17 @@ def test_generated_bibliography_is_commented_at_the_citation(tmp_path):
     x, c = part(copy, "word/document.xml").decode(), re.sub(r"<[^>]+>", "\n", part(copy, "word/comments.xml").decode())
     assert "comment" not in x[x.index("ZOTERO_BIBL"):]
     assert "Entry [2] in the reference list:" in c and "Entry [3] in the reference list:" in c  # [3] is never cited
+
+
+@pytest.mark.filterwarnings("ignore:Duplicate name")
+def test_a_failed_copy_does_not_stop_the_audit(tmp_path):
+    src = make(tmp_path / "ms.docx")
+    with zipfile.ZipFile(src, "a") as z:
+        z.writestr("word/extra.xml", "<a/>")
+        z.writestr("word/extra.xml", "<a/>")
+    before, out = src.read_bytes(), tmp_path / "o"
+    out.mkdir()
+    (out / "ms-comments.docx").write_bytes(b"from an earlier run")
+    audit(src, out)
+    assert (out / "report.docx").exists() and (out / "web_search.json").exists()
+    assert not list(out.glob("ms-comments*")) and src.read_bytes() == before

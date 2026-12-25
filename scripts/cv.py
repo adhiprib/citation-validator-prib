@@ -100,14 +100,19 @@ def cmd_audit(a):
         copy = out / f"{src.stem}-{'komentar' if a.lang == 'id' else 'comments'}.docx"
         if copy.resolve() == src.resolve():
             sys.exit("choose another output folder: the original is never overwritten")
+        part = copy.with_name(copy.name + ".part")
+        copy.unlink(missing_ok=True)  # from an earlier run
         try:
-            made, lost = worddoc.annotate(src, copy, au, doc, a.lang)
-            files += [str(copy)] if made else []
+            made, lost = worddoc.annotate(src, part, au, doc, a.lang)
+            if made:
+                part.replace(copy)
+                files.append(str(copy))
             if lost:
                 print(f"{lost} places could not be marked in the copy (text boxes, for example); they are in the report")
-        except worddoc.WordError as e:
-            copy.unlink(missing_ok=True)
-            print(f"no commented copy: {e}")
+        except Exception as e:  # an odd file costs the copy, never the audit
+            print(f"no commented copy: {e if isinstance(e, worddoc.WordError) else type(e).__name__}")
+        finally:
+            part.unlink(missing_ok=True)
     n = {}
     for x in results:
         n[x["status"]] = n.get(x["status"], 0) + 1
