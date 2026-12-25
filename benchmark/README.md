@@ -21,7 +21,7 @@ Retraction detection is counted separately. For genuine works a reported mismatc
 
 The references under "fabricated" do not exist. Journal names in them are real; the articles, authors and results are invented for this test.
 
-## Second set (`set2/`), 2026-12-25: the current figures
+## Second set (`set2/`), 2026-12-25
 
 145 new references, no overlap with the first set, new invented references and a new seed. Ten altered references carry the name of a similar real
 journal. Frozen before the first run. Version 6e1d197 was sent to the live services; 8fbe59e and 2a0bcd1 were judged on the same replies.
@@ -45,6 +45,45 @@ journal. Frozen before the first run. Version 6e1d197 was sent to the live servi
 - 2a0bcd1 gives the same status as 6e1d197 for all 275 references. It changes titles in two languages and cut registry titles, which are hardly present
   here, so this shows no harm but does not measure its benefit.
 - A list of about 48 references took 9 to 16 minutes without API keys.
+
+## Fifth set (`set5/`), 2026-12-25: the current figures
+
+Version 11456c6 (feature/word-output), new draw (seed 20261229), new invented references, no overlap with the earlier sets, answer keys committed before the run.
+145 references put together like the second set, and 62 for single rules.
+
+| 145 references | set5, 11456c6 | set2, 6e1d197 |
+|---|---|---|
+| Invented or altered references that came out VERIFIED | 0 of 75 (CI 0-5%) | 1 of 75 |
+| Invented references caught | 25 of 30 (83%, CI 66-93%) | 25 of 30 |
+| Altered field named | 40 of 45 (89%, CI 77-95%) | 36 of 45 |
+| Similar journal name reported | 10 of 10 | 10 of 10 |
+| Retractions reported | 10 of 10 | 10 of 10 |
+| Genuine references VERIFIED | 46 of 60 (77%, CI 65-86%) | 37 of 60 |
+| Genuine references with a major mismatch | 6 of 60 | 7 of 60 |
+| Genuine references NOT_FOUND | 2 of 60 | 6 of 60 |
+
+The two columns are different draws, so part of the difference is chance. On the replies stored for set2, 13e4e60 verifies 42 of 60.
+
+- The 5 invented references that were not caught are again the 5 Indonesian ones; they stay UNVERIFIABLE.
+- 5 of the 6 major mismatches have one cause: the OpenAlex record gives "HAL", the archive, as the journal, and it is compared with the conference name.
+- `ieee` R22 was drawn as genuine from the catalogue. It was retracted in 2022, and the validator reports that.
+- 22 of the 56 VERIFIED references carry a note that a field could not be compared.
+- Altered articles now include article numbers, because the draw had too few page ranges.
+
+| 62 references for single rules (`build_rules.py`) | n | VERIFIED | As expected |
+|---|---|---|---|
+| Wrong article number, no issue | 8 | 2 | 6 |
+| Wrong event name, paper in a proceedings series | 9 | 3 | 9 |
+| Wrong journal, record's journal in another script | 8 | 4 | 8 |
+| Cut title, DOI of another work | 5 | 0 | 5 |
+| Two titles mixed, no DOI | 5 | 0 | 5 |
+| Right article number, no issue | 6 | 5 | 6 |
+| Right event name, paper in a proceedings series | 9 | 3 | 7 |
+| Right journal in another script | 7 | 6 | 6 |
+| Cut title, right DOI | 5 | 0 | 5 |
+
+**9 of the 35 faulty references here came out VERIFIED.** All 9 have medium confidence and name the wrong field as not checked. "As expected" accepts that for event
+and journal names, as written down before the run. A reader who looks only at the status misses them.
 
 ## References without a DOI: DOAJ and web search (`set3/`), 2026-12-25
 
