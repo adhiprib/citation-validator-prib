@@ -63,8 +63,12 @@ Copy the folder to `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-The skill has been installed on a ChatGPT Plus account (25 December 2026). OpenAI's help page names only Business, Enterprise,
-Healthcare and Edu, so availability can differ. In a workspace, an administrator can turn uploads off.
+**In a chat (worked on a Plus account, 25 December 2026).** Attach `citation-validator-prib.zip` to a new chat and ask: "Inspect this
+skill, adapt it if needed, and install it." ChatGPT added interface metadata and installed it. Check that the skill is listed under
+**Installed**.
+
+**From the menu (not tested by us).** OpenAI's help page names only Business, Enterprise, Healthcare and Edu for skills, so your
+account may not show this menu. In a workspace, an administrator can turn uploads off.
 
 1. Download `skill.zip` from the releases page. It has the same content as the Claude package plus `agents/openai.yaml`.
 2. In ChatGPT, open **Plugins** in the sidebar and choose the **Skills** tab.
@@ -73,7 +77,7 @@ Healthcare and Edu, so availability can differ. In a workspace, an administrator
 5. Start a new chat and try the bundled sample: "Use Citation Validator PRIB offline to extract the references in
    `tests/fixtures/manuscript_ieee.md` and check their style." It should find 3 references, 7 citation groups and IEEE style.
 
-The steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
+The menu steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
 Menu names can differ between accounts. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
 
 ### Command line
