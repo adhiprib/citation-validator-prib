@@ -21,7 +21,7 @@ T = {
                     "NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.",
                     "NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.",
                     "OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen."],
-               unchecked="tidak diperiksa (tidak ada di catatan sumber)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
+               unchecked="tidak diperiksa (tidak ada di catatan sumber)", unread="tidak diperiksa (tidak terbaca di entri)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
     "en": dict(title="Reference audit report", source="Source", made="Created", summary="Summary", total="References", bib="Bibliographic status",
                integ="Integrity status", crit="Critical findings", none="None.", links="Citation consistency", fmt="Format check", per="Reference table",
                claims="Claim audit", limits="Limits of this audit", prop="Proposed corrections (not applied)", cand="Candidates to check",
@@ -35,7 +35,7 @@ T = {
                     "NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.",
                     "NO_NOTICE_FOUND does not guarantee that a work has never been retracted.",
                     "OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation."],
-               unchecked="not checked (absent from the record)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
+               unchecked="not checked (absent from the record)", unread="not checked (no value read in the entry)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
 }
 
 
@@ -68,7 +68,7 @@ def _advice(x, t):
 
 
 def _diff(x, t):
-    gaps = [f"{t['unchecked']}: {', '.join(x['unchecked'])}"] if x.get("unchecked") else []
+    gaps = [f"{t[k]}: {', '.join(x[k])}" for k in ("unchecked", "unread") if x.get(k)]
     return "; ".join([f"{m['field']}: {m['cited']} → {'/'.join(map(str, m['recorded'])) if isinstance(m['recorded'], list) else m['recorded']}"
                      + (f" ({m['note']})" if m["note"] else "") for m in x["mismatches"]] + gaps)
 

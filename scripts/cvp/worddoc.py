@@ -216,12 +216,12 @@ def _append(xml, tag, new):
 L = {
     "id": dict(entry="Entri {name} di daftar pustaka:", title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
                sums="Ringkasan masalah", none="Tidak ada masalah yang ditemukan.", no="No.", ref="Referensi", what="Temuan dan saran", text="Sitasi di teks", place="Sitasi", near="Potongan kalimat", entries="Daftar pustaka",
-               src="Buka sumber", gaps="Sebagian isian tidak tercatat di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
+               src="Buka sumber", gaps="Sebagian isian tidak tercatat di sumber, jadi tidak ikut diperiksa: ", unread="Sebagian isian tidak terbaca di entri, padahal ada di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
                limit="“Cocok dengan sumber” berarti karyanya ada dan data yang dibandingkan sama. Laporan ini tidak menilai isi atau mutu karya, dan “tidak ditemukan” tidak berarti karangan. "
                      "Rincian dan bukti tiap temuan bisa diminta kepada yang menjalankan pemeriksaan ini."),
     "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
                sums="Summary of problems", none="No problems were found.", no="No.", ref="Reference", what="Findings and advice", text="Citations in the text", place="Citation", near="Passage", entries="Reference list",
-               src="Open the source", gaps="Some details are not in the source's record, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
+               src="Open the source", gaps="Some details are not in the source's record, so they were not checked: ", unread="Some details could not be read in the entry although the source has them, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
                limit="“Agrees with the source” means that the work exists and the compared details are the same. This report does not rate content or quality, and “not found” does not mean invented. "
                      "Ask the person who ran this check for the details and the evidence."),
 }
@@ -328,9 +328,10 @@ def write_report(path, audit, lang="id"):
         b.append(d.p(d.run(t["general"]), style="Heading1"))
         b += [_said(d, [p], t) for p in pr["general"]]
     label = lambda u: FIELD[lang][u].lower() if u != "doi" else "DOI"
-    gaps = [f"{names[x['id']]} ({', '.join(map(label, x['unchecked']))})" for x in res if group[x["id"]] == "fine" and x.get("unchecked")]
-    if gaps:
-        b.append(d.p(d.run(t["gaps"] + "; ".join(gaps) + ".", color="555F6B", size=18)))
+    for key, k in (("gaps", "unchecked"), ("unread", "unread")):
+        gaps = [f"{names[x['id']]} ({', '.join(map(label, x[k]))})" for x in res if group[x["id"]] == "fine" and x.get(k)]
+        if gaps:
+            b.append(d.p(d.run(t[key] + "; ".join(gaps) + ".", color="555F6B", size=18)))
     _pack(path, d, t["title"])
     return n
 

@@ -198,6 +198,11 @@ def _unquoted(s):
     return title, rest
 
 
+_ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})|\)|\bno\.? ?\w{1,6}|(?<=, )(?:1[6-9]|20)\d{2})(?P<art>(?:,\s*|\s+)"
+                         r"(?:(?:art(?:icle)?\b\.?\s*(?:id\b|no\b\.?|number\b)?\s*)(?P<a>[a-z]{0,2}\d{1,9})|(?P<b>[a-z]?(?!(?:1[6-9]|20)\d{2}\b)\d{4,9})))"
+                         r"(?=[.,;\s]*(?:$|\(?(?:1[6-9]|20)\d{2}\b|[A-Z]))", re.I)
+
+
 def kind_of(raw):
     r = raw.lower()
     if re.search(r"\b(skripsi|tesis|disertasi|thesis|dissertation)\b", r):
@@ -285,17 +290,21 @@ def parse_reference(raw):
     f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
     f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
 
+    # "25, 101058", "25, Article 101058", "vol. 25, Art. no. 101058": an article number after the volume, no issue, no page range.
+    number = _ARTICLE_NO.search(rest)
+    printed, rest = rest, rest[:number.start("art")] + rest[number.end("art"):] if number else rest
     m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12}\)", rest)
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
-    f["volume"] = m[1] if m else None
+    f["volume"] = m[1] if m else number["vol"] if number else None
     m = re.search(r"\b(?:no|issue|nomor)\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
     m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*(?:art(?:icle)?\.?\s*(?:no\.?\s*)?)?([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
          or re.search(r"\)\s?:\s?([A-Za-z]?\d+)", rest) or re.search(r"\d\(\w+\),\s([A-Za-z]?\d{2,})(?=\W|$)", rest))
     m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest) or re.search(r"\d ?\((?:1[6-9]|20)\d{2}\) ([A-Za-z]?\d+(?:[-–]\d+)?)", rest)
-    f["pages"] = re.sub(r"\s", "", m[1]) if m else None
+    f["pages"] = (number["a"] or number["b"]) if number else re.sub(r"\s", "", m[1]) if m else None
+    rest = printed
     c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*(?:\d|,|$)|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
     f["in_event"] = f["kind"] == "proceedings" or bool(re.match(r"\W*(?:in|dalam)[:\s]", rest, re.I))
     c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)

@@ -139,3 +139,35 @@ def test_journal_name_inside_the_doi_is_not_a_printed_name(run):
         assert verify.missing_container(r["raw"], r) == "Energies" and not verify.holds_container(r)
     r = run(raw + ", Energies, doi: 10.9999/energies123.", web)
     assert not verify.missing_container(r["raw"], r) and verify.holds_container(r)
+
+
+@pytest.mark.parametrize("tail,want", [
+    ("J. Heat, 25, 101058.", ("25", None, "101058")), ("J. Heat, 25, Article 101058.", ("25", None, "101058")), ("J. Heat, 25(2), Article 12.", ("25", "2", "12")),
+    ("J. Heat, 25, e10105.", ("25", None, "e10105")), ("J. Heat, 25, 101-108.", ("25", None, "101-108")), ("J. Heat, 12, 2019.", (None, None, None))])
+def test_article_number_after_a_volume_without_issue(tail, want):
+    r = parse_reference(f"Smith, A., & Jones, B. (2020). {LONG}. {tail}")
+    assert (r["container"], r["volume"], r["issue"], r["pages"]) == ("J. Heat", *want)
+
+
+@pytest.mark.parametrize("tail,want", [("vol. 25, Art. no. 101058, 2020.", ("25", None, "101058")), ("vol. 25, no. 3, Art. no. 101058, Mar. 2020.", ("25", "3", "101058")),
+                                       ("vol. 25, no. 3, 101058, 2020.", ("25", "3", "101058"))])
+def test_article_number_in_ieee(tail, want):
+    r = parse_reference(f"A. Smith and B. Jones, “{LONG},” J. Heat, {tail}")
+    assert (r["volume"], r["issue"], r["pages"]) == want
+
+
+def test_wrong_article_number_is_reported(run):
+    raw = f"Smith, A., & Jones, A. (2020). {LONG}. Journal of Heat Transfer, 25, 101058." + DOI
+    r = run(raw, Web([cr(title=LONG, volume="25", issue=None, page="100921")]))
+    assert [(m["field"], m["result"]) for m in r["mismatches"]] == [("pages", "major")]
+
+
+def test_unread_fields_are_named(run):
+    r = run(f"Smith, A., & Jones, A. (2020). {LONG}. Journal of Heat Transfer." + DOI, Web([cr(title=LONG)]))
+    assert r["unread"] == ["volume", "pages"] and "no value could be read" in r["reason"] and r["confidence"] == "medium"
+
+
+def test_cut_title_whose_record_is_in_another_script(run):
+    raw = "Smith A, Jones A. Heat transfer in. Journal of Heat Transfer. 2020;12(3):1-9." + DOI
+    r = run(raw, Web([cr(title="Теплообмен в плотных слоях с медными шарами")]))
+    assert codes(r) == ["TITLE_IN_OTHER_LANGUAGE"]

@@ -155,6 +155,13 @@ def _unchecked(cmp_):
     return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
 
 
+def _unread(ref, cmp_):
+    """Fields that the record has and that could not be read in the entry: absent there, or in a form the parser does not know."""
+    if ref.get("kind") not in ("article", "proceedings"):
+        return []
+    return [c["field"] for c in cmp_ if c["field"] in ("volume", "pages") and c["recorded"] and not c["cited"]]
+
+
 def _names_container(raw, names):
     """The entry prints one of these names as whole words, not merely inside its DOI or a link."""
     text = f" {norm(re.sub(r'(?:https?://|www[.]|doi:? *10[.]|10[.][0-9]{4,9}/)[^ ]+', ' ', raw, flags=re.I))} "
@@ -343,7 +350,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
                                      "detail": f"a possible match is marked {mark['status']}: {r['title']}. It is not certain that this is the cited work"})
         return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"],
                 "cited": {"title": ref.get("title"), "first_author": (ref.get("authors") or [{}])[0].get("family"), "doi": ref.get("doi")}, "status": status, "confidence": conf, "reason": why,
-                "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "findings": findings + list(extra), "evidence": ev,
+                "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "unread": _unread(ref, cmp_), "findings": findings + list(extra), "evidence": ev,
                 "independent_families": sorted({e["family"].replace("-derived", "") for e in ev}),
                 "candidates": [{k: r.get(k) for k in ("title", "doi", "years", "container", "type", "source", "evidence_url", "accessed")}
                                for r, _ in near[:3] if similarity(ref.get("title") or "", r.get("title") or "") > 0.6 or same_words(ref.get("title"), r.get("title"))],
@@ -355,12 +362,13 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
             sev = "major" if any(c["result"] == "major" for c in bad) else "minor"
             return out("METADATA_MISMATCH", chosen, "high" if sev == "major" else "medium",
                        f"The work exists ({via}), but these fields differ: " + ", ".join(c["field"] for c in bad))
-        gaps = _unchecked(chosen[1])
+        gaps, unread = _unchecked(chosen[1]), _unread(ref, chosen[1])
         compared = [c["field"] for c in chosen[1] if c["result"] == "ok"]
         if chosen[0]["source"] == "web":
             via = "on a web page that the assistant opened"
-        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and chosen[0]["source"] != "web" and not set(gaps) & {"container", "volume", "pages"} else "medium",
-                   f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not checked, because the record has nothing to compare: " + ", ".join(gaps) if gaps else ""))
+        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and chosen[0]["source"] != "web" and not set(gaps + unread) & {"container", "volume", "pages"} else "medium",
+                   f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not checked, because the record has nothing to compare: " + ", ".join(gaps) if gaps else "")
+                   + (". Not checked, because no value could be read in the entry: " + ", ".join(unread) if unread else ""))
 
     if good:
         best = max(good, key=rank)
@@ -375,7 +383,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         wrong = (other or scored)[0]
         if _r(wrong[1], "title") == "major" and _r(wrong[1], "authors") == "ok" and _r(wrong[1], "year") == "ok" \
                 and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and "major" not in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) \
-                and None not in (langs := [language(ref.get("title")), language(wrong[0]["title"])]) and langs[0] != langs[1]:
+                and (None not in (langs := [language(ref.get("title")), language(wrong[0]["title"])]) or "other script" in langs) and langs[0] != langs[1]:
             next(c for c in wrong[1] if c["field"] == "title")["note"] = "the two titles are in different languages, so one may be a translation"
             findings.append({"code": "TITLE_IN_OTHER_LANGUAGE", "severity": "warning", "detail": f"recorded title: {wrong[0]['title']}"})
             return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
