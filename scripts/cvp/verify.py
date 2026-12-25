@@ -2,7 +2,7 @@
 import re
 
 from . import sources as S
-from .common import (container_relation, language, norm, number_norm, pages_norm, same_person, similarity, title_parts, title_relation, clean_doi)
+from .common import (INSTITUTION, container_relation, is_series, language, norm, number_match, number_norm, pages_norm, same_person, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -25,7 +25,7 @@ def best_title(ref, rec):
     if rel in ("different", "unknown", "similar", "truncated") and not ref.get("structured"):
         # Parsing may have cut the title badly: a long recorded title that appears whole in the raw entry counts.
         raw = f" {norm(ref['raw'])} "
-        guessed = rel == "unknown" or "author/title boundary guessed" in ref.get("parse_notes", [])
+        guessed = rel == "unknown" or "author/title boundary guessed" in ref.get("parse_notes", []) or len(norm(ref.get("title")).split()) <= 2
         if guessed and any(len(norm(t).split()) >= 5 and f" {norm(t)} " in raw for t in titles):
             return "exact"
     return rel
@@ -47,6 +47,9 @@ def compare(ref, rec):
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
+    # Some journals register the authors' affiliation as an extra author.
+    if not any(INSTITUTION.search(a["family"]) for a in ca):
+        ra = [a for a in ra if not INSTITUTION.search(f"{a['given']} {a['family']}")] or ra
     cited = "; ".join(a["family"] for a in ca) + (" et al." if ref.get("authors_truncated") else "")
     found = "; ".join(a["family"] or a["given"] for a in ra)
     if not ca or not ra:
@@ -94,7 +97,7 @@ def compare(ref, rec):
         {"variant": "the names differ in a generic word or a subtitle", "partial": "one name leaves out words of the other"}.get(name, ""))
     for f in ("volume", "issue"):
         a, b = number_norm(ref.get(f)), number_norm(rec.get(f))
-        add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if a == b else "major")
+        add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if number_match(ref.get(f), rec.get(f)) else "major")
     a, b = pages_norm(ref.get("pages")), pages_norm(rec.get("pages"))
     if not a or not b:
         add("pages", ref.get("pages"), rec.get("pages"), "n/a")
@@ -108,6 +111,9 @@ def compare(ref, rec):
             add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
     if name == "variant" and all(_r(out, f) != "major" for f in ("volume", "issue", "pages")) and "ok" in (_r(out, "volume"), _r(out, "pages")):
         out[slot]["result"] = "ok"  # same volume or pages as well: one journal under two spellings
+    if name == "different" and ref.get("in_event") and any(map(is_series, rc)) and not is_series(c) and _r(out, "pages") == "ok" and _r(out, "volume") != "major":
+        # The citation names the event, the record names the series that printed its papers: nothing to compare.
+        out[slot].update(result="n/a", note="the citation names the conference, the record the series that printed it")
     if ref.get("doi") and rec.get("doi"):
         add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
     k, t = ref.get("kind"), (rec.get("type") or "")

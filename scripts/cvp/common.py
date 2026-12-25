@@ -12,7 +12,7 @@ CLAIM_STATUS = ("SUPPORTED", "PARTIALLY_SUPPORTED", "CONTRADICTED", "NOT_SUPPORT
 
 _SPECIAL = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ß": "ss", "æ": "ae",
                           "œ": "oe", "ı": "i", "’": "'", "‘": "'", "`": "'"})
-_NOTICE_PREFIX = re.compile(r"^\s*(retracted(\s+article)?|withdrawn|expression of concern)\s*[:\-–]\s*", re.I)
+_NOTICE_PREFIX = re.compile(r"^\s*(?:(?:retracted(?:\s+article)?|withdrawn|expression of concern)\s*[:\-–]|\[(?:retracted(?:\s+article)?|withdrawn)\])\s*", re.I)
 
 
 def norm(text):
@@ -111,6 +111,17 @@ def number_norm(text):
     return re.sub(r"\b0+(?=\d)", "", re.sub(r"\bsuppl(?:ement)?\s*(?=\d)", "s", n))
 
 
+def number_match(a, b):
+    """Equal, or one side gives a double number ("7-8") and the other one of its two halves."""
+    if number_norm(a) == number_norm(b):
+        return True
+    for x, y in ((a, b), (b, a)):
+        m = re.fullmatch(r"\s*(\d+)\s*[-–/]\s*(\d+)\s*", str(x))
+        if m and int(m[2]) == int(m[1]) + 1 and number_norm(y) in (number_norm(m[1]), number_norm(m[2])):
+            return True
+    return False
+
+
 def pages_norm(text):
     p = re.sub(r"\s+", "", str(text or "")).replace("–", "-").replace("—", "-").replace("--", "-").lower()
     p = re.sub(r"\b0+(?=\d)", "", p)
@@ -168,6 +179,17 @@ def _without_subtitle(text):
 def _event_words(text):
     text = re.sub(r"\([^()]*\)|\b\d+(?:st|nd|rd|th)\b|['’]?\b\d{2,4}\b", " ", str(text or ""), flags=re.I)
     return {w for w in norm(text).split() if w not in _STOP | _EVENT and len(w) > 1}
+
+
+_SERIES = re.compile(r"\b(?:conference series|conference proceedings|web of conferences|lecture notes|procedia)\b", re.I)
+
+
+def is_series(text):
+    """A series that prints the papers of many conferences, such as "Journal of Physics: Conference Series"."""
+    return bool(_SERIES.search(str(text or "")))
+
+
+INSTITUTION = re.compile(r"\b(?:universit\w*|institut\w*|department|departemen|faculty|fakultas|jurusan|politeknik|polytechnic|sekolah tinggi)\b", re.I)
 
 
 def container_relation(cited, recorded, event=False):

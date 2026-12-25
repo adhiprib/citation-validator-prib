@@ -103,7 +103,7 @@ def read_text(path):
 # -- one reference ---------------------------------------------------------------
 _INI = r"(?:[A-Z]\.[ -]?)+"
 _SUR = r"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin|binti)[ -])*[^\W\d_a-z][\w'’\-]*(?: [^\W\d_a-z][\w'’\-]+){0,2}"
-_VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. ))+(?:et al\.?,? |dkk\.?,? )?)")
+_VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. )(?:[^\W\d_A-Z][\w'’\-]+ [A-Z]{{1,3}}(?:, |\. ))*)+(?:et al\.?,? |dkk\.?,? )?)")
 _NATURE = re.compile(rf"^((?:{_SUR}, {_INI}(?:, ?| ?& ?| and |; ?|(?=et al)| )?)+(?:et al\.? ?)?)")
 
 
@@ -127,6 +127,9 @@ def _authors(text, initials_first=False):
             if fam:
                 out.append({"family": fam.strip(), "given": giv.strip()})
         return out, trunc
+    m = re.fullmatch(r"([^\W\d_][\w'’\-]+) (?:&|and|dan) ([^\W\d_][\w'’\-]+)", text)
+    if m:  # "Sandra and Yusri": two people with one name each
+        return [{"family": m[1], "given": ""}, {"family": m[2], "given": ""}], trunc
     text = re.sub(r"\s*,?\s*(?:&|\band\b|\bdan\b)\s*", ", ", text)
     parts = [p.strip() for p in text.split(",") if p.strip()]
     is_ini = lambda s: bool(re.fullmatch(r"(?:[A-Z]\.?[ -]?){1,4}", s))
@@ -167,6 +170,7 @@ def _cut_title(s):
 
 
 _IEEE_HEAD = re.compile(rf"^((?:{_INI}{_SUR}(?:, (?:Jr|Sr|Eds?)\.?)?(?:,? (?:and|dan|&) |, ))+(?:et al\.?,? |dkk\.?,? )?|{_INI}{_SUR},? (?:et al|dkk)\.?,? )(?=[^\W\d_])")
+_PUBLISHER = re.compile(r"\b(?:publishing|publishers?|verlag|press|penerbit|publikasi)$|^(?:springer|elsevier|wiley|crc press)\b[^:]*$", re.I)
 _EDITION = re.compile(r",\s*(?=(?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth|edisi|ed\.|vol\.)(?:\s|$))", re.I)
 
 
@@ -279,12 +283,13 @@ def parse_reference(raw):
     f["volume"] = m[1] if m else None
     m = re.search(r"\b(?:no|issue|nomor)\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
-    m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
+    m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*(?:art(?:icle)?\.?\s*(?:no\.?\s*)?)?([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
          or re.search(r"\)\s?:\s?([A-Za-z]?\d+)", rest) or re.search(r"\d\(\w+\),\s([A-Za-z]?\d{2,})(?=\W|$)", rest))
     m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest) or re.search(r"\d ?\((?:1[6-9]|20)\d{2}\) ([A-Za-z]?\d+(?:[-–]\d+)?)", rest)
     f["pages"] = re.sub(r"\s", "", m[1]) if m else None
     c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*(?:\d|,|$)|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
+    f["in_event"] = f["kind"] == "proceedings" or bool(re.match(r"\W*(?:in|dalam)[:\s]", rest, re.I))
     c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)
     f["container"] = c if 1 < len(c) < 200 and re.search("[A-Za-z]", c) else None
     m = re.search(r"\s*\(([^()]*\b(?:ed\.|edition|edisi|ed)[^()]*)\)\s*$", f["title"] or "", re.I)
@@ -293,6 +298,8 @@ def parse_reference(raw):
         f["title"] = f["title"][:m.start()]
     if f["kind"] == "article" and re.match(r"^[A-Z][\w .]+:\s?[A-Z][\w &.]+$", rest.strip(" .")) and not f["volume"]:
         f["kind"] = "book"  # "City: Publisher"
+    if f["kind"] == "article" and not (f["volume"] or f["pages"] or f["in_event"]) and _PUBLISHER.search(f["container"] or ""):
+        f["kind"] = "book"
     if ieee and not f["edition"]:
         m = re.match(r"((?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth) ed(?:ition|\.)?|edisi (?:ke-?\s?)?\w+|ed\.\s?\d+)[.,]?\s*", rest, re.I)
         if m:
