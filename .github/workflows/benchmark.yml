@@ -3,21 +3,26 @@ on:
   workflow_dispatch:
   push:
     branches: [benchmark/accuracy]
-    paths: ["benchmark/answer_key.json"]
+    paths: [".github/workflows/benchmark.yml"]
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        list: [apa, ieee, vancouver]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      # Run 2 keeps the stored replies and asks again only where a service failed.
       - run: |
-          for f in apa ieee vancouver; do python scripts/cv.py audit benchmark/$f.md --list --lang id --out out/$f & done
-          wait
-          python benchmark/score.py out
+          for n in 1 2; do
+            python scripts/cv.py audit benchmark/${{ matrix.list }}.md --list --lang id --cache cache --out out$n/${{ matrix.list }}
+          done
       - name: Print the audits
         if: always()
-        run: echo BEGIN; tar cz --exclude cache out | base64 -w 4000; echo END
+        run: echo BEGIN; tar cz out1 out2 | base64 -w 4000; echo END
