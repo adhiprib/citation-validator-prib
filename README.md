@@ -189,7 +189,7 @@ python tests/live_check.py                            # real services
 All 224 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
-OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock
+OpenAlex refused part of the searches without a key, in some runs nearly all; Semantic Scholar refused all of them. PubMed has been tested with mock
 replies only. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
 projects and the design decisions.
 
