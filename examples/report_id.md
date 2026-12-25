@@ -82,7 +82,7 @@ Dukungan klaim belum dinilai.
 
 ## Batas cakupan
 
-- VERIFIED berarti karya itu ada dan metadata yang dibandingkan cocok. Status ini tidak menilai mutu atau isi karya.
+- VERIFIED berarti karya itu ada dan metadata yang dibandingkan cocok. Kolom perbedaan menyebut bagian yang tidak bisa diperiksa. Status ini tidak menilai mutu atau isi karya.
 - NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.
 - NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.
 - OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen.

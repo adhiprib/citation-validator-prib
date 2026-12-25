@@ -27,6 +27,39 @@ def norm_title(text):
     return norm(_NOTICE_PREFIX.sub("", html.unescape(re.sub(r"<[^>]+>", " ", str(text or "")))))
 
 
+_WORDS = {
+    "id": "dan pada dengan untuk analisis pengaruh terhadap studi di dari yang berbasis penerapan dalam sebagai oleh antara menggunakan sistem uji kajian "
+          "perbandingan hubungan tentang secara",
+    "en": "the of and in for on with by to from using analysis study effect based between under an at as its comparison evaluation",
+    "de": "der die das und von für mit eine einer zur zum im bei auf den des", "fr": "le la les des et une du pour dans sur avec par au aux",
+    "es": "el los las de del en para con por una y la", "pt": "o os as da do das dos em para com por uma e na no"}
+_WORDS = {k: set(v.split()) for k, v in _WORDS.items()}
+_AFFIX_ID = re.compile(r"(?:pe[nmrl]\w{3,}an|ke\w{4,}an|me\w{4,}kan|di\w{3,}kan|\w{4,}asi|\w{4,}nya)")
+_AFFIX_EN = re.compile(r"\w{3,}(?:tion|tions|ment|ing|ness|ity|ical)")
+
+
+def language(title):
+    """A rough guess (id, en, de, fr, es, pt, or 'other script'), or None when it is not clear. Used only for a hint."""
+    raw = unicodedata.normalize("NFC", str(title or "")).lower()
+    letters = [c for c in raw if c.isalpha()]
+    if letters and sum("LATIN" not in unicodedata.name(c, "") for c in letters) > len(letters) / 2:
+        return "other script"
+    words = re.findall(r"[^\W\d_]+", raw)
+    score = {k: sum(w in v for w in words) for k, v in _WORDS.items()}
+    score["id"] += sum(bool(_AFFIX_ID.fullmatch(w)) for w in words)
+    score["en"] += sum(bool(_AFFIX_EN.fullmatch(w)) for w in words)
+    top, second = sorted(score.values(), reverse=True)[:2]
+    return max(score, key=score.get) if top > second else None
+
+
+def title_parts(title):
+    """'Judul Indonesia = English title' -> both titles, only when they are in two languages."""
+    parts = [p.strip(" []()") for p in re.split(r"\s[=/|]\s|\s*[\[(](?=[^\])]{15,}[\])]\s*$)|(?<=[a-z?])\.\s", str(title or ""))]
+    parts = [p for p in parts if p]
+    langs = [language(p) for p in parts]
+    return parts if len(parts) == 2 and None not in langs and langs[0] != langs[1] and min(len(p.split()) for p in parts) >= 3 else []
+
+
 def similarity(a, b):
     a, b = norm_title(a), norm_title(b)
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0.0
@@ -35,7 +68,8 @@ def similarity(a, b):
 def title_relation(cited, recorded):
     """Only exact and subtitle (the citation omits a recorded subtitle) confirm a title.
     added_subtitle: the citation extends the title beyond the available record.
-    truncated: the cited title stops in the middle of the recorded one."""
+    truncated: the cited title stops in the middle of the recorded one.
+    cut_record: the recorded title stops in the middle of the cited one. Registries sometimes store half a title."""
     a, b = norm_title(cited), norm_title(recorded)
     if not a or not b:
         return "unknown"
@@ -50,6 +84,8 @@ def title_relation(cited, recorded):
                 return "subtitle" if short == a else "added_subtitle"
         if short == a and len(short.split()) >= 4:
             return "truncated"
+    if long_ == a and a.startswith(b) and len(b.split()) >= 4:  # may even stop inside a word
+        return "cut_record"
     return "similar" if similarity(a, b) >= 0.90 else "different"
 
 
@@ -70,8 +106,9 @@ def clean_doi(text):
 
 
 def number_norm(text):
-    """Volume or issue for comparison: "06" equals "6"."""
-    return re.sub(r"\b0+(?=\d)", "", norm(text))
+    """Volume or issue for comparison: "06", "Nr. 6" and "vol. 6" equal "6"; "Suppl 1" equals "S1"."""
+    n = re.sub(r"^(?:nr|no|vol|volume|issue|band|bd|jg|heft)\s+(?=\d)", "", norm(text))
+    return re.sub(r"\b0+(?=\d)", "", re.sub(r"\bsuppl(?:ement)?\s*(?=\d)", "s", n))
 
 
 def pages_norm(text):
@@ -106,6 +143,60 @@ def journal_match(a, b):
         i += 1
     # An abbreviation covers every significant word; dropping words makes another journal.
     return len(short) == len(long_)
+
+
+_PART = re.compile(r"\s*(?:section|series|part|seri|bagian|[a-z]\b)", re.I)  # "Acta X: Section B" is not "Acta X"
+_GENERIC = {"jurnal", "journal", "ilmiah", "majalah", "buletin", "berkala"}
+_EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "conferences", "conf", "konferensi", "international", "intl", "int", "annual", "expo",
+          "internasional", "its"}
+
+
+def _names_of(text):
+    """The name itself, plus its forms without a place in brackets or a parallel title."""
+    text = str(text or "")
+    out = {text}
+    for t in [text, *re.split(r"\s=\s", text)]:
+        out.add(re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
+    return {t for t in out if norm(t)}
+
+
+def _without_subtitle(text):
+    head, sep, tail = str(text or "").partition(":")
+    return head if sep and norm(head) and not _PART.match(tail) else None
+
+
+def _event_words(text):
+    text = re.sub(r"\([^()]*\)|\b\d+(?:st|nd|rd|th)\b|['’]?\b\d{2,4}\b", " ", str(text or ""), flags=re.I)
+    return {w for w in norm(text).split() if w not in _STOP | _EVENT and len(w) > 1}
+
+
+def container_relation(cited, recorded, event=False):
+    """same | variant | partial | different, or None when one side is missing.
+    variant: the names differ only in a generic word ("Jurnal Ilmiah X" and "X") or a subtitle. They may still be two
+    journals, as "Journal of Physics" and "Journal of Physics: Condensed Matter" are, so other fields have to agree.
+    partial: a long name that leaves out one or two words of the other."""
+    m = journal_match(cited, recorded)
+    if m is None:
+        return None
+    if m or any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)):
+        return "same"
+    if event:
+        a, b = _event_words(cited), _event_words(recorded)
+        if len(a & b) >= 2 and a == b:
+            return "same"
+        if len(a & b) >= 3 and (a <= b or b <= a):
+            return "partial"
+    bare = lambda t: [w for w in norm(t).split() if w not in _GENERIC | _STOP]
+    if bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
+        return "variant"
+    # One side against the other's short form, never short form against short form.
+    short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)
+    if short_c and journal_match(short_c, recorded) or short_r and journal_match(cited, short_r):
+        return "variant"
+    a, b = ({w for w in norm(t).split() if w not in _STOP | {"series"}} for t in (cited, recorded))
+    if min(len(a), len(b)) >= 5 and (a <= b or b <= a) and len(a ^ b) <= 2:
+        return "partial"
+    return "different"
 
 
 def _abbr(tok, word):

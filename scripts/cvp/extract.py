@@ -2,6 +2,7 @@
 import json
 import pathlib
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -159,7 +160,7 @@ def _cut_title(s):
     """Title up to the first sentence end that is not an abbreviation or an initial."""
     for m in re.finditer(r"[.?!](?=\s|$)", s):
         before = s[:m.start()]
-        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|approx|dll|dkk))$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
+        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|approx|dll|dkk))$|\bPT$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
             continue
         return (before + (m.group() if m.group() in "?!" else "")).strip(), s[m.end():].strip()
     return s.strip(), ""
@@ -194,7 +195,7 @@ def kind_of(raw):
         return "regulation"
     if re.search(r"arxiv|biorxiv|medrxiv|preprint|ssrn", r):
         return "preprint"
-    if re.search(r"\b(prosiding|proceedings|proc\.|conference|konferensi|symposium|seminar nasional)", r):
+    if re.search(r"\b(prosiding|proceedings|proc\.|conference|konferensi|symposium|congress|kongres|general assembly|seminar nasional)", r):
         return "proceedings"
     if re.search(r"\b(technical report|tech\. rep|laporan|report no|iaea-tecdoc|nureg|safety series|safety standards)", r):
         return "report"
@@ -208,7 +209,7 @@ def kind_of(raw):
 
 def parse_reference(raw):
     s = LABEL.sub("", raw.strip())
-    s = " ".join(s.split())
+    s = unicodedata.normalize("NFC", " ".join(s.split()))  # fields only: raw keeps separate accents as they are
     f = dict(authors=[], authors_truncated=False, year=None, year_suffix="", title=None, container=None, volume=None,
              issue=None, pages=None, doi=clean_doi(s), url=None, arxiv=None, pmid=None, isbn=None, kind=kind_of(s), parse_notes=[])
     m = re.search(r"https?://[^\s>\]]+", s)
@@ -235,6 +236,12 @@ def parse_reference(raw):
     rest, ieee = "", None
     q = re.search(r"[“\"„]([^”\"]{6,400})[”\"]", plain) or re.search(r"(?<=[\s,])[‘']([^’']{6,400})[’'](?=[\s,.])", plain)
     apa = re.match(r"^(.{2,900}?)[.,]?\s*\((?:[A-Za-z]+\.?\s+)?(?:1[6-9]|20)\d{2}[a-z]?(?:,[^)]*)?\)[.,:]?\s*(.+)$", plain)
+    # "Smith J. Origin of "acid spikes" in rain. J X.": quotation marks inside a title, not around it.
+    lead = q and (_VANC.match(plain) or re.match(r"^[^“\"„]{2,900}?\((?:1[6-9]|20)\d{2}[a-z]?\)", plain[:q.start()]))
+    if lead and lead.end() <= q.start():
+        between = re.sub(r"\b(?:and|dan|et al|dkk|eds?|in)\b|[^\W\d_][\w'’\-]* [A-Z]{1,3}\b", " ", plain[lead.end():q.start()])
+        if re.search(r"[^\W\d_]{2,}", between):
+            q = None
     if q:
         f["title"] = q[1].strip(" ,.")
         head, rest = plain[:q.start()], plain[q.end():]
@@ -266,11 +273,11 @@ def parse_reference(raw):
     f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
     f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
 
-    m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12}\)", rest)
+    m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12}\)", rest)
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
     f["volume"] = m[1] if m else None
-    m = re.search(r"\b(?:no|issue|nomor)\.?\s*(\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12})\)", rest)
+    m = re.search(r"\b(?:no|issue|nomor)\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
     m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
@@ -370,7 +377,6 @@ _TEX = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303
 
 
 def _untex(s):
-    import unicodedata
     s = re.sub(r"\\([\"'`^~=cv])\s*\{?\\?([A-Za-z])\}?", lambda m: unicodedata.normalize("NFC", m[2] + _TEX[m[1]]), s or "")
     return re.sub(r"[{}]", "", s.replace("\\&", "&").replace("\\o", "ø").replace("--", "–")).strip()
 

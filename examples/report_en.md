@@ -82,7 +82,7 @@ Claim support was not assessed.
 
 ## Limits of this audit
 
-- VERIFIED means that the work exists and the compared metadata agree. It does not rate the work's quality or content.
+- VERIFIED means that the work exists and the compared metadata agree. The differences column names what could not be checked. It does not rate the work's quality or content.
 - NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.
 - NO_NOTICE_FOUND does not guarantee that a work has never been retracted.
 - OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation.

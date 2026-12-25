@@ -83,7 +83,7 @@ def test_swapped_name_is_a_minor_mismatch(run):
 # -- titles, volume
 def test_cut_off_title_is_not_another_work(run):
     cut = "Heat transfer in packed beds using"
-    assert title_relation(cut, LONG) == "truncated" and title_relation(LONG, cut) == "different"
+    assert title_relation(cut, LONG) == "truncated" and title_relation(LONG, cut) == "cut_record"
     r = run(RAW.format(t=cut, v=12), Web([works()]))
     assert r["status"] == "METADATA_MISMATCH" and not r["findings"] and [(m["field"], m["result"]) for m in r["mismatches"]] == [("title", "minor")]
     r = run(RAW.format(t=cut, v=12).replace("W. Tran and A. Jones", "B. Other"), Web([works()]))

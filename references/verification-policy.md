@@ -23,6 +23,11 @@ five fields were compared and agree.
 - **Title**: A citation may omit a recorded subtitle. Check the full title and alternate titles first.
   If the citation adds a subtitle absent from the matched record, report a minor mismatch
   (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
+  The same holds when the recorded title stops inside the cited one while authors and year agree (`RECORD_TITLE_CUT`).
+  A record with a title in two languages matches a citation with either one. A second title in the citation that the record lacks is
+  treated like an added subtitle. If the identifier leads to a title in another language while
+  authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
+  title in the same language still counts as another work.
   A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.
   For other wording differences, 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
   A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
@@ -30,12 +35,16 @@ five fields were compared and agree.
   Family and given name in swapped places, or other initials with the same family name, is a minor mismatch. Many Indonesian,
   Vietnamese and Chinese names are split differently by indexes, so look at the paper before changing the entry.
   An Open Library record with fewer authors is minor too, because library catalogues are often incomplete.
-- **Volume and issue**: leading zeros are ignored, so `06` equals `6`.
+- **Volume and issue**: leading zeros and labels are ignored, so `06` and `Nr. 6` equal `6`, and `Suppl 1` equals `S1`.
 - **Year**: any of the record's print, online and issue years. One year apart is minor.
-- **Journal**: equal, or an abbreviation that covers every significant word.
-- **Pages**: `637-41` equals `637-641`. A first page alone is accepted.
+- **Journal**: equal, or an abbreviation that covers every significant word. A place in brackets and a parallel title after "="
+  are ignored. A name that differs only in a generic word or a subtitle ("Jurnal Ilmiah X" and "X") counts as the same when the volume
+  or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. For conferences, years, ordinals and words such as
+  "International Conference on" are ignored.
+- **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`.
 - **Type**: a preprint and its journal version are separate records.
-- A field missing on either side is not compared and never counts as agreement.
+- A field missing on either side is not compared and never counts as agreement. If the citation gives it and the record does not,
+  it is listed under `unchecked` and in the report. Without journal, volume or pages the confidence is at most `medium`. Tell the user.
 
 ## Sources
 
@@ -56,7 +65,10 @@ Google Scholar has no public API and is not queried. GARUDA has no adapter; see 
 only through an official connector.
 
 Replies are cached for 30 days in the output folder. Each request has a timeout, at most two retries and a minimum gap
-per host. A host that keeps failing is left alone for the rest of the run.
+per host. A host that fails for three requests in a
+row, or for its first one, is left alone for a minute. Then one quick request checks it, and each failed check doubles the pause.
+A host that a proxy refuses is left alone for the rest of the run. After HTTP 429 the gap grows. References that
+ended as ACCESS_ERROR are asked once more at the end.
 
 ## SciSpace
 
@@ -91,7 +103,8 @@ What was not fetched stays ACCESS_ERROR.
 ## Integrity
 
 Notices come from Crossref `updated-by` (publishers and Retraction Watch), PubMed and Europe PMC publication types, the
-OpenAlex flag, and a title that starts with "RETRACTED". Order: RETRACTED, EXPRESSION_OF_CONCERN, CORRECTED. A partial
+OpenAlex flag, and a title that starts with "RETRACTED". For an AMBIGUOUS entry, a notice on a possible match is shown as
+`CANDIDATE_HAS_NOTICE`; the entry's own integrity stays UNKNOWN because the match is not confirmed. Order: RETRACTED, EXPRESSION_OF_CONCERN, CORRECTED. A partial
 retraction is listed as CORRECTED with its notice, so read it. NO_NOTICE_FOUND means the named sources had none on the
 access date. For an important source, open the publisher page as well.
 
