@@ -1,6 +1,7 @@
 # Files and formats
 
 `audit` writes `report.md`, `audit.csv`, `audit.json`, `cache/` and, if something could not be fetched, `pending_urls.json`.
+`web_search.json` lists the open entries whose titles the assistant should search on the web.
 The cache holds only service replies. Do not publish the output of a confidential manuscript.
 
 ## audit.json
@@ -45,6 +46,17 @@ RECORD_TITLE_CUT, RECORD_IS_A_SET, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE
 ```json
 [{"ref_id": "R2", "accessed": "2026-12-25T06:00:00Z",
   "paper": {"title": "...", "url": "https://scispace.com/papers/...", "metadata": {"authors": ["..."], "year": 2015, "doi": "..."}}}]
+```
+
+## --web: pages found by the assistant's web search
+
+`page_kind` is journal, index, repository, publisher, library or official. See "Web search" in `verification-policy.md`.
+
+```json
+[{"ref_id": "R3", "evidence_url": "https://...", "accessed": "2026-12-25T06:00:00Z", "page_kind": "index",
+  "page_text": "text of the page, starting at the title", "title": "...", "authors": [{"family": "Santoso", "given": "Budi"}],
+  "years": [2019], "container": ["Jurnal ..."], "volume": "2", "issue": "1", "pages": "5-9", "doi": null},
+ {"ref_id": "R7", "accessed": "2026-12-25T06:00:00Z", "result": "none"}]
 ```
 
 ## --claims: claim verdicts to check

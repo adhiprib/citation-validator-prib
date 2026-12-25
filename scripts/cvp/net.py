@@ -17,7 +17,7 @@ from . import __version__
 # host -> minimum seconds between requests
 HOSTS = {"api.crossref.org": 0.35, "api.datacite.org": 0.25, "doi.org": 0.25, "api.openalex.org": 0.2,
          "eutils.ncbi.nlm.nih.gov": 0.4, "www.ebi.ac.uk": 0.25, "api.semanticscholar.org": 1.1,
-         "export.arxiv.org": 3.0, "openlibrary.org": 0.5}
+         "export.arxiv.org": 3.0, "openlibrary.org": 0.5, "doaj.org": 0.55}
 MAX_BYTES = 8_000_000
 STRIKES, PAUSE = 3, 60  # failed requests in a row before a host is left alone, and for how many seconds
 

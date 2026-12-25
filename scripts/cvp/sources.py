@@ -10,7 +10,7 @@ from .net import AccessError
 # Aggregators re-use Crossref data, so agreement between them is not independent confirmation.
 FAMILY = {"crossref": "crossref", "openalex": "crossref-derived", "semanticscholar": "crossref-derived",
           "datacite": "datacite", "pubmed": "nlm", "europepmc": "nlm", "arxiv": "arxiv",
-          "openlibrary": "library-catalogue", "scispace": "crossref-derived"}
+          "openlibrary": "library-catalogue", "scispace": "crossref-derived", "doaj": "doaj", "web": "web"}
 
 
 def rec(source, entry, **kw):
@@ -194,6 +194,27 @@ def s2_search(c, ref):
                        years=[p["year"]] if p.get("year") else [], container=list(filter(None, [j.get("name"), p.get("venue")])),
                        volume=(j.get("volume") or "").strip() or None, pages=(j.get("pages") or "").strip() or None,
                        evidence_url=p.get("url") or e["url"]))
+    return out
+
+
+# -- DOAJ: open-access journals, many of them Indonesian and without DOIs. Metadata come from the publishers. -----------
+def doaj_search(c, ref):
+    # Plain words, all required. Words with an apostrophe are left out because indexes split them differently.
+    words = [w for w in re.findall(r"[\w'’`]+", ref["title"][:300].lower()) if not re.search(r"['’`_]", w)]
+    if not words:
+        return []
+    e = c.get("https://doaj.org/api/search/articles/" + quote("bibjson.title:(" + " ".join(words) + ")", safe="") + "?pageSize=5")
+    out = []
+    for a in (_json(e).get("results") or []) if e["status"] == 200 else []:
+        b = a["bibjson"]
+        j = b.get("journal") or {}
+        pages = "-".join(str(p).strip() for p in (b.get("start_page"), b.get("end_page")) if str(p or "").strip())
+        out.append(rec("doaj", e, title=b.get("title"), doi=clean_doi(next((i.get("id") for i in b.get("identifier") or [] if str(i.get("type")).lower() == "doi"), None)),
+                       authors=[_person(p.get("name")) for p in b.get("author") or []],
+                       years=[int(b["year"])] if str(b.get("year") or "").isdigit() else [], container=[j["title"]] if j.get("title") else [],
+                       volume=j.get("volume"), issue=j.get("number"), pages=pages or None, publisher=j.get("publisher"), type="journal-article",
+                       evidence_url="https://doaj.org/article/" + a["id"]))
+        out[-1]["retrieved_from"] = e["url"]
     return out
 
 

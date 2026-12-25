@@ -5,9 +5,9 @@ from . import sources as S
 from .common import (INSTITUTION, container_relation, is_series, language, norm, number_match, number_norm, pages_norm, same_person, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
-SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
+SEARCH = {"crossref": S.crossref_search, "doaj": S.doaj_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
           "semanticscholar": S.s2_search, "openlibrary": S.openlibrary_search}
-DEFAULT_SOURCES = ("crossref", "openalex", "europepmc", "semanticscholar", "openlibrary")
+DEFAULT_SOURCES = ("crossref", "doaj", "openalex", "europepmc", "semanticscholar", "openlibrary")
 HARD_TO_INDEX = {"thesis", "regulation", "report", "webpage"}
 
 
@@ -174,9 +174,10 @@ def integrity(records, checked):
     return {"status": status, "notices": notices, "checked": checked, "note": note}
 
 
-def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
+def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None):
     """manual: records the assistant read elsewhere (publisher page, GARUDA, a library catalogue, Scite).
-    leads: records from a search the assistant ran (SciSpace). They are candidates like any other search result."""
+    leads: records from a search the assistant ran (SciSpace, the web). They are candidates like any other search result.
+    web_note: {"outcome", "detail"} of the assistant's web search for this entry, if it ran one."""
     log, resolved, findings = [], [], []
 
     def ask(name, fn, *a):
@@ -239,22 +240,27 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         for name in use:
             if name == "europepmc" and ref.get("kind") not in ("article", "preprint"):
                 continue
+            if name == "doaj" and ref.get("kind") not in ("article", "proceedings"):
+                continue
             if name == "openlibrary" and ref.get("kind") != "book":
                 continue
             for r in ask(name + " (search)", SEARCH[name], ref) or []:
                 cands.append((r, compare(ref, r)))
             if any(is_match(c) and all(x["result"] != "major" for x in c if x["field"] != "doi") for _, c in cands):
                 break
-    if leads:
+    if any(r["source"] == "scispace" for r in leads):
         log.append({"source": "scispace (search by the assistant)", "outcome": "found"})
+    if web_note:
+        log.append({"source": "web (search by the assistant)", **web_note})
     if leads and not good and not any(is_match(c) for _, c in cands):
         for r in leads:
             cands.append((r, compare(ref, r)))
             # The index has no volume, pages or notices. Its DOI leads to the registry record, which does.
-            full = ask("crossref (DOI from scispace)", S.crossref_doi, r["doi"]) if r["doi"] and is_match(cands[-1][1]) else None
+            full = ask(f"crossref (DOI from {r['source']})", S.crossref_doi, r["doi"]) if r["doi"] and is_match(cands[-1][1]) else None
             if full:
                 cands.append((full, compare(ref, full)))
-    strong = [x for x in cands if is_match(x[1])]
+    # A web page can be about another work with the same title, so there the authors have to be on the page and agree.
+    strong = [x for x in cands if is_match(x[1]) and (x[0]["source"] != "web" or _r(x[1], "authors") in ("ok", "minor"))]
 
     def rank(x):
         return (sum(c["result"] == "ok" for c in x[1]) - 2 * sum(c["result"] == "major" for c in x[1] if c["field"] != "doi")
@@ -300,7 +306,9 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
                        f"The work exists ({via}), but these fields differ: " + ", ".join(c["field"] for c in bad))
         gaps = _unchecked(chosen[1])
         compared = [c["field"] for c in chosen[1] if c["result"] == "ok"]
-        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and not set(gaps) & {"container", "volume", "pages"} else "medium",
+        if chosen[0]["source"] == "web":
+            via = "on a web page that the assistant opened"
+        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and chosen[0]["source"] != "web" and not set(gaps) & {"container", "volume", "pages"} else "medium",
                    f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not checked, because the record has nothing to compare: " + ", ".join(gaps) if gaps else ""))
 
     if good:
@@ -356,7 +364,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         return r
 
     # 3. nothing certain
-    near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and not is_match(x[1]))]
+    near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and x not in strong)]
     if near:
         return out("AMBIGUOUS", None, "low", "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand")
     asked = [x for x in log if x["source"] in {name + " (search)" for name in use}]
@@ -371,6 +379,8 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
                        + ". NOT_FOUND needs Crossref and one other index")
         return out("ACCESS_ERROR", None, "low", "Too few sources could be reached to decide. This says nothing about the reference itself")
     if _indonesian(ref):
+        if web_note:
+            return out("UNVERIFIABLE", None, "low", "Not in the indexes, and the assistant's web search found no page of this work. Older Indonesian journals are often not online")
         return out("UNVERIFIABLE", None, "low", "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site")
     return out("NOT_FOUND", None, "medium" if not failed() else "low", "No match in: " + ", ".join(x["source"] for x in answered)
                + ". Not found is not the same as fabricated" + ("; the printed DOI is not registered either" if doi_dead else ""))

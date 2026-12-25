@@ -158,6 +158,10 @@ Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar ya
 Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
 Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) terhubung, asisten juga mencari di sana untuk entri yang
 belum terselesaikan oleh layanan lain. Konektor ini opsional.
+Untuk entri yang masih belum ketemu, terutama artikel tanpa DOI, asisten mencari judulnya di web dengan alat pencariannya sendiri,
+membuka laman jurnal, GARUDA, atau repositorinya, lalu skrip mencocokkan isi laman itu dengan sitasi. Anda tidak perlu membuka
+tautan satu per satu. Langkah ini membutuhkan asisten yang punya pencarian web, dan artikel yang tidak ada di internet tetap tidak
+ketemu. Google Scholar tidak dipakai karena tidak menyediakan API.
 Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
 
 Skrip tidak mengunggah naskah. Yang dikirim ke layanan di atas adalah judul, penulis pertama, tahun, dan pengenal seperti DOI. Entri
@@ -169,18 +173,18 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 
 - NOT_FOUND tidak membuktikan referensi itu karangan, dan NO_NOTICE_FOUND tidak membuktikan artikel bebas dari retraksi.
 - Daftar pustaka dari PDF atau gaya yang tidak umum bisa salah terbaca. Periksa hasil pembacaannya.
-- Kami tidak menemukan API publik GARUDA, jadi entri tersebut perlu diperiksa manual.
+- Kami tidak menemukan API publik GARUDA. Laman GARUDA hanya terjangkau lewat pencarian web oleh asisten.
 - Untuk klaim, alat ini hanya membuktikan bahwa kutipannya ada di sumber. Apakah kutipan itu mendukung klaim tetap dinilai manusia.
 - Berkas Word hanya dibaca, tidak pernah diubah, sehingga field Zotero atau Mendeley aman.
 
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 239 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 257 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 239 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 257 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
@@ -202,7 +206,7 @@ Lima proyek lain dibaca sebagai pembanding: [CiteCheck](https://github.com/color
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references), dan
 [refchecker](https://github.com/markrussinovich/refchecker). Terima kasih kepada para pembuatnya, juga kepada layanan terbuka
-yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, dan SciSpace.
+yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, DOAJ, dan SciSpace.
 
 ## Lisensi
 
