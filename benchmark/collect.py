@@ -87,7 +87,7 @@ def hal(q, n):
 
 def dnb(topic, n):
     r = get("https://services.dnb.de/sru/dnb", version="1.1", operation="searchRetrieve", recordSchema="MARC21-xml", maximumRecords=100,
-            query=f'tit="{topic}" and spr=eng')
+            query=f'{topic} and spr=eng and jhr<2024')
     if not r:
         return []
     ns, out = {"m": "http://www.loc.gov/MARC21/slim"}, []
@@ -125,7 +125,7 @@ JOBS = {"pubmed": [(pubmed, f'"{t}"[tiab] AND 2008:2023[dp] AND journal article[
         "retracted": [(pubmed, '"retracted publication"[pt] AND 2006:2022[dp] AND english[la]', 30)],
         "doaj": [(doaj, f'bibjson.title:"{t}" AND NOT bibjson.journal.country:ID', 5) for t in TOPICS],
         "doaj_id": [(doaj, f"bibjson.title:{t} AND bibjson.journal.country:ID", 8) for t in ID_TOPICS],
-        "hal": [(hal, t, 3) for t in TOPICS], "books": [(dnb, t, 4) for t in TOPICS], "arxiv": [(arxiv, t, 3) for t in TOPICS[:8]]}
+        "hal": [(hal, t, 3) for t in TOPICS], "books": [(dnb, f'tit="{t}" and vlg={p}', 3) for t in ("heat transfer", "corrosion", "nuclear", "solar", "thermodynamics", "nursing", "hydrology", "vibration") for p in ("Wiley", "Springer")], "arxiv": [(arxiv, t, 3) for t in TOPICS[:8]]}
 
 
 def run(key):
@@ -141,5 +141,5 @@ def run(key):
 
 
 with ThreadPoolExecutor(len(JOBS)) as ex:
-    pool = dict(ex.map(run, JOBS))
+    pool = dict(ex.map(run, sys.argv[2:] or JOBS))
 json.dump(pool, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
