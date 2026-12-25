@@ -184,13 +184,14 @@ _EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "confe
           "internasional", "its"}
 
 
-_SERIES_MARK = re.compile(r"\b(?:sect(?:ion)?|sec|series?|ser|part|pt|seri|bagian)\s+([a-z]|[ivx]{2,4})\b")
+_SERIES_MARK = re.compile(r"\b(?:sect(?:ion)?|sec|series?|ser|part|pt|seri|bagian)\s+([a-z]|[ivx]{2,4}|\d{1,2})\b")
+_SERIES_WORD = re.compile(r"\b(?:section|sect|sec|series|ser|part|pt|seri|bagian)\b\.?\s+(?=(?:[A-Z]|[IVX]{2,4}|\d{1,2})\b)", re.I)
 
 
 def _series_mark(text):
-    """The letter in "Series B", "(New Ser. B)" or "Part II"."""
-    m = _SERIES_MARK.search(norm(text))
-    return m[1] if m else None
+    """The letter or number in "Series B", "(New Ser. B)", "Part II" or "Journal of Physics B: Atomic Physics"."""
+    m = _SERIES_MARK.search(norm(text)) or re.search(r"(?<=[\s(])([A-Z])\)?\s*(?:$|[:,])", str(text or ""))
+    return m[1].lower() if m else None
 
 
 def _names_of(text, keep_series=False):
@@ -232,11 +233,13 @@ def container_relation(cited, recorded, event=False):
     m = journal_match(cited, recorded)
     if m is None:
         return None
+    bare_mark = lambda t: _SERIES_WORD.sub("", str(t or ""))  # "Acta Cryst. B" is "Acta Crystallographica Section B"
+    m = m or journal_match(bare_mark(cited), bare_mark(recorded))
     marks = _series_mark(cited), _series_mark(recorded)
     if None not in marks and marks[0] != marks[1]:
         return "different"  # Series A and Series B are two journals
     if m or any(journal_match(cited, b) for b in _names_of(recorded)):
-        return "same" if m or marks[0] == marks[1] else "variant"  # the citation leaves out the series
+        return "same" if marks[0] == marks[1] else "variant"  # one side leaves out the series
     if event:
         a, b = _event_words(cited), _event_words(recorded)
         if len(a & b) >= 2 and a == b:
@@ -249,7 +252,7 @@ def container_relation(cited, recorded, event=False):
         return "variant"
     # One side against the other's short form, never short form against short form.
     short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)
-    if short_c and journal_match(short_c, recorded) or short_r and journal_match(cited, short_r):
+    if short_c and journal_match(bare_mark(short_c), bare_mark(recorded)) or short_r and journal_match(bare_mark(cited), bare_mark(short_r)):
         return "variant"
     a, b = ({w for w in norm(t).split() if w not in _STOP | {"series"}} for t in (cited, recorded))
     if min(len(a), len(b)) >= 5 and (a <= b or b <= a) and len(a ^ b) <= 2:

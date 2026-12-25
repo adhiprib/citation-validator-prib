@@ -50,7 +50,7 @@ five fields were compared and agree.
   that only the record has is ignored. When the printed name differs in a generic word ("Jurnal Ilmiah X" and "X"), a subtitle, words in
   brackets or a parallel title that is not on record, it is listed under `unchecked` and the confidence is at most `medium`, provided the
   volume or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. A series or section that
-  only the citation has, or two different ones ("Series B" and "Series A"), means another journal. A series that only the record has leaves the name unconfirmed. For conferences, years, ordinals and words such as
+  only the citation has, or two different ones ("Series B" and "Series A"), means another journal. A series that only the record has leaves the name unconfirmed. "Acta Cryst. B" and "Acta Crystallographica Section B" are equal. For conferences, years, ordinals and words such as
   "International Conference on" are ignored.
 - **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`; any other single number against `1-8` is a minor difference.
 - **Type**: a preprint and its journal version are separate records.

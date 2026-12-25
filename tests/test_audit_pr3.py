@@ -106,7 +106,8 @@ def test_journal_name_that_is_not_on_record_is_named(run, journal):
 
 @pytest.mark.parametrize("cited,recorded,want", [
     ("X Journal (New Series B)", "X Journal (New Series A)", "different"), ("X Journal (Ser. B)", "X Journal (Ser. A)", "different"),
-    ("X Journal, Part II", "X Journal, Part I", "different"), ("X Journal (Ser. B)", "X Journal (Series B)", "same"),
+    ("X Journal, Part II", "X Journal, Part I", "different"), ("X Journal (New Series 2)", "X Journal (New Series 1)", "different"),
+    ("Acta Fict. B", "Acta Fictiva Section B", "same"), ("Acta Fict. A", "Acta Fictiva Section B", "different"), ("Acta Fictiva", "Acta Fictiva A", "variant"), ("Acta Fict. A", "Acta Fictiva A: Models", "variant"), ("Acta Fict. B", "Acta Fictiva Section B: Models and Data", "variant"), ("X Journal (Ser. B)", "X Journal (Series B)", "same"),
     ("X Journal", "X Journal (New Series A)", "variant"), ("X Journal", "X Journal (Series A)", "variant"), ("X Journal (New Series B)", "X Journal", "different"),
     ("X Journal", "X Journal (New Series)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
 def test_series_marks(cited, recorded, want):
