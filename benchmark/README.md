@@ -4,9 +4,9 @@ Measures the automatic audit (`cv.py audit`, no hand follow-up, no SciSpace, no 
 
 - `collect.py` draws real works at random, with a fixed seed, from catalogues other than the validator's main source, Crossref: PubMed, DOAJ,
   HAL (conference papers), the German National Library (books) and arXiv.
-- `build.py` writes them in APA, IEEE and Vancouver style, changes one field in some of them, and adds references invented by Claude.
+- `build.py setN` writes them in APA, IEEE and Vancouver style, changes one field in some of them, and adds references invented by Claude.
 - `answer_key.json` is the answer key. It was committed before the validator was run on these references.
-- `score.py` compares.
+- `score.py setN AUDIT_FOLDER` compares.
 
 Rules, fixed before the first run:
 
@@ -21,10 +21,35 @@ Retraction detection is counted separately. For genuine works a reported mismatc
 
 The references under "fabricated" do not exist. Journal names in them are real; the articles, authors and results are invented for this test.
 
-## Result, 2026-12-25
+## Second set (`set2/`), 2026-12-25: the current figures
+
+145 new references, no overlap with the first set, new invented references and a new seed. Ten altered references carry the name of a similar real
+journal. Frozen before the first run. Version 6e1d197 was sent to the live services; 8fbe59e and 2a0bcd1 were judged on the same replies.
+
+| | 8fbe59e | 6e1d197 and 2a0bcd1 |
+|---|---|---|
+| Invented or altered references that came out VERIFIED | 1 of 75 | 1 of 75 (1%, CI 0-7%) |
+| VERIFIED references that were genuine and unaltered | 41 of 42 | 45 of 46 (98%, CI 89-100%) |
+| Invented references caught | 25 of 30 | 25 of 30 (83%, CI 66-93%) |
+| Altered field named | 36 of 45 | 36 of 45 (80%, CI 66-89%) |
+| Similar journal name reported | 10 of 10 | 10 of 10 |
+| Retractions reported | 10 of 10 | 10 of 10 |
+| Genuine references VERIFIED | 34 of 60 | 37 of 60 (62%, CI 49-73%) |
+| Genuine references with a false alarm | 11 of 60 | 7 of 60 (12%) |
+| Genuine references NOT_FOUND | 6 of 60 | 6 of 60 |
+
+- The one that passed has a wrong volume (vancouver R16). The registry record has no volume, so nothing was compared. From 6e1d197 on, the report lists
+  such fields as `unchecked`; 3 of the 46 VERIFIED references carry that note.
+- On the first set, which the fixes were written against, 6e1d197 passes 1 of 60 for the same reason (vancouver R40, wrong pages, none on record) and
+  verifies 36 of 60 genuine references instead of 29. The earlier version stopped R40 only by chance, over "463" and "Nr. 463".
+- 2a0bcd1 gives the same status as 6e1d197 for all 275 references. It changes titles in two languages and cut registry titles, which are hardly present
+  here, so this shows no harm but does not measure its benefit.
+- A list of about 48 references took 9 to 16 minutes without API keys.
+
+## First set (`set1/`), 2026-12-25
 
 Version 8fbe59e, 130 references, sent to the live services from GitHub Actions. The row totals are the same for 1cb4b79, except that one
-genuine book moved from "wrong" to "undecided". Files: `results/`.
+genuine book moved from "wrong" to "undecided". Files: `set1/results/`.
 
 | Group | n | Right | Minor note | Undecided | Wrong |
 |---|---|---|---|---|---|

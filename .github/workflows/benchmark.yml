@@ -1,9 +1,6 @@
 name: benchmark
 on:
   workflow_dispatch:
-  push:
-    branches: [benchmark/accuracy]
-    paths: ["benchmark/set*/answer_key.json", ".github/workflows/benchmark.yml"]
 permissions:
   contents: read
 jobs:
