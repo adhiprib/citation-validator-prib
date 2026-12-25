@@ -52,7 +52,17 @@ Salin foldernya ke `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-Pakai `skill.zip`. Isinya sama, ditambah `agents/openai.yaml`. Pengunggahan ke ChatGPT belum diuji.
+OpenAI menyediakan skill untuk akun Business, Enterprise, Healthcare, dan Edu yang memenuhi syarat; admin dapat mematikan fitur unggah.
+
+1. Unduh `skill.zip` dari halaman rilis. Isinya sama dengan paket Claude, ditambah `agents/openai.yaml`.
+2. Di ChatGPT, buka **Plugins** di bilah sisi, lalu pilih tab **Skills**.
+3. Klik **Add**, lalu **Upload from your computer**, dan pilih berkas ZIP-nya.
+4. Tunggu pemindaian. **Needs Review** berarti ada informasi yang perlu dibaca dulu. Skill berstatus **Blocked** tidak dapat dipakai.
+5. Buka percakapan baru dan coba contoh bawaan: "Pakai Citation Validator PRIB secara luring untuk mengekstrak referensi di
+   `tests/fixtures/manuscript_ieee.md` dan memeriksa gayanya." Hasilnya seharusnya 3 referensi, 7 kelompok sitasi, dan gaya IEEE.
+
+Langkah ini mengikuti [halaman bantuan OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), dibaca pada 25 Desember 2026.
+Kami belum menguji sendiri pengunggahan ini. Jika lingkungan ChatGPT tidak punya akses internet, pemeriksaan DOI memerlukan jawaban dari peramban.
 
 ### Baris perintah
 
@@ -102,7 +112,10 @@ Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) ter
 belum terselesaikan oleh layanan lain. Konektor ini opsional.
 Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
 
-Naskah tetap berada di komputer. Yang dikirim hanya judul, penulis pertama, tahun, dan pengenal seperti DOI.
+Skrip tidak mengunggah naskah. Yang dikirim ke layanan di atas adalah judul, penulis pertama, tahun, dan pengenal seperti DOI. Jika
+judul suatu entri tidak terbaca, hingga 300 karakter pertama entri itu dikirim ke Crossref, jadi periksa dulu hasil ekstraksinya
+(`cv.py extract`) sebelum mengaudit naskah rahasia. Dengan `--offline`, skrip tidak mengirim apa pun. Jika Anda memakai asisten daring
+seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asisten tersebut.
 
 ## Keterbatasan
 

@@ -52,7 +52,17 @@ Copy the folder to `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-Use `skill.zip`. It has the same content plus `agents/openai.yaml`. The upload to ChatGPT has not been tested.
+OpenAI offers skills to eligible Business, Enterprise, Healthcare and Edu accounts; an administrator can turn uploads off.
+
+1. Download `skill.zip` from the releases page. It has the same content as the Claude package plus `agents/openai.yaml`.
+2. In ChatGPT, open **Plugins** in the sidebar and choose the **Skills** tab.
+3. Click **Add**, then **Upload from your computer**, and choose the ZIP file.
+4. Wait for the scan. **Needs Review** means there is information to read first. A **Blocked** skill cannot be used.
+5. Start a new chat and try the bundled sample: "Use Citation Validator PRIB offline to extract the references in
+   `tests/fixtures/manuscript_ieee.md` and check their style." It should find 3 references, 7 citation groups and IEEE style.
+
+The steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
+We have not tested this upload ourselves. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
 
 ### Command line
 
@@ -103,7 +113,10 @@ entries that the other services could not settle. It is optional.
 Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
 `api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
 
-Your manuscript stays on the machine. Only titles, first authors, years and identifiers are sent.
+The script does not upload your manuscript. It sends titles, first authors, years and identifiers to the services above. If no
+title can be read from an entry, it sends up to the first 300 characters of that entry to Crossref, so check the parsed references
+(`cv.py extract`) before you audit confidential work. With `--offline` the script sends nothing. If you use an online assistant such
+as Claude or ChatGPT, the file you attach is processed by that assistant's provider.
 
 ## Limits
 
