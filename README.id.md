@@ -9,6 +9,17 @@ untuk ChatGPT Skills, dan bisa dipakai sebagai program baris perintah biasa.
 Model bahasa bisa menulis referensi yang tampak nyata padahal tidak ada. Karena itu alat ini tidak pernah menyatakan
 referensi terverifikasi dari ingatan. Setiap hasil positif disertai tautan ke catatan sumber dan tanggal aksesnya.
 
+## Untuk siapa
+
+Ini alat validasi, bukan pencari literatur. Yang diperiksa adalah referensi yang sudah ada di dalam naskah. Alat ini tidak mencari
+artikel baru dan tidak menyarankan apa yang perlu disitasi. Alat ini berguna untuk:
+
+- **Dosen, pembimbing, dan reviewer** yang memeriksa referensi pada tesis, artikel, atau proposal orang lain.
+- **Siapa pun yang ragu dengan sumber pada teks buatan AI** dan ingin tahu apakah sumbernya ada dan benar mendukung isinya.
+
+Kami belum mengukur persentase akurasinya. Perlakukan hasilnya sebagai bukti yang perlu dilihat, dan buka tautan catatannya sebelum
+menuduh seseorang mengarang referensi. Lihat [Keterbatasan](#keterbatasan).
+
 ## Contoh
 
 `examples/demo_references.md` berisi sebelas referensi, tiga di antaranya sengaja dibuat salah. Hasil berikut memakai

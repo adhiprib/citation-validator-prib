@@ -9,6 +9,17 @@ is prepared for ChatGPT Skills, and also runs as a plain command-line tool.
 Language models can write references that look real and are not. This tool never marks a reference as verified from memory.
 Every positive result carries a link to the record and the date it was read.
 
+## Who it is for
+
+This is a validator, not a literature search tool. It checks references that are already in a text. It does not look for new papers
+or recommend what to cite. It is useful for:
+
+- **Lecturers, supervisors and reviewers** who check the references in someone else's thesis, paper or proposal.
+- **Anyone who doubts the sources in AI-generated text** and wants to know whether they exist and say what is claimed.
+
+We have not measured an accuracy percentage. Treat the results as evidence to look at, and open the linked records before you
+accuse anyone of inventing a reference. See [Limits](#limits).
+
 ## Example
 
 `examples/demo_references.md` holds eleven references. Three contain deliberate errors. The result, from replies recorded
