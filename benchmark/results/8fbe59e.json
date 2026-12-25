@@ -1,0 +1,2396 @@
+[
+ {
+  "file": "apa",
+  "id": "R1",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Comparative Analysis of Temperature Rise between Convective Heat Transfer Method and Computational Fluid Dynamics Method in an Anatomy-Based Left Atrium Model during Pulsed Field Ablation: A Computational Study",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36826552/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R2",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "An intelligent predictive maintenance framework for floating offshore wind turbine based on structural damage prediction",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/06ded02a6c104ee292342674dd546958",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R3",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Neural Network-Enabled Flexible Pressure and Temperature Sensor with Honeycomb-like Architecture for Voice Recognition",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35161507/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R4",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Resistomes in freshwater bioaerosols and their impact on drinking and recreational water safety: A perspective",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38103344/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R5",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Vibration-induced loosening of additively manufactured lattice joints in satellite structures",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R6",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Metamodeling approaches to help designing vegetative filter strips and improve the water quality",
+  "doi_printed": true,
+  "source": "https://hal.inrae.fr/hal-03807321v1",
+  "verdict": "minor_note",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: type",
+  "findings": [],
+  "mismatches": [
+   [
+    "type",
+    "article",
+    "posted-content",
+    "minor"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R7",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Blockchain adoption barriers in cold-chain logistics of small dairy cooperatives",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), openalex (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R8",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Seronegative Autoimmune Encephalitis: A Challenge for the Neurologist",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35693642/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "apa",
+  "id": "R9",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Long-term creep rupture prediction of Grade 91 steel weldments through Bayesian symbolic regression",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R10",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Self-sensing geopolymer concrete with recycled carbon textile for bridge deck monitoring",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R11",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Pengaruh model pembelajaran berbasis proyek nuklir terhadap literasi sains siswa SMA di Kalimantan",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R12",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "ANALISIS PEMBENTUKAN TRUST PELANGGAN MELALUI KUALITAS PELAYANAN DAN KEPUASAN PELANGGAN TOKO SWALAYAN",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/0008fb678404473d879adeaadcdd1936",
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R13",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "HydroSphere: A Framework for Governed, Self-Healing Wastewater Infrastructure",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/2610.08819v1",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Prabu; F.; S.; Ramaswamy",
+    "Prabu; C; A; Ramaswamy",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R14",
+  "class": "error",
+  "sub": "doi",
+  "title": "Hybrid dual-functioning electrodes for combined ambient energy harvesting and charge storage: Towards self-powered systems",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30445303/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The cited work exists under another identifier; the printed one leads to a different work",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [
+   [
+    "doi",
+    "10.1021/jacs.8b04711",
+    "10.1016/j.bios.2018.10.053",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R15",
+  "class": "error",
+  "sub": "pages",
+  "title": "Investigation of residual stress characteristics and fatigue crack propagation behavior in GH4169 blisks fabricated by linear friction welding",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0206c0cfd62f47808c1e1e54a313af4e",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "pages",
+    "7439–7455",
+    "7369-7385",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R16",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pengembangan Program Macromedia Flash 8 untuk Pembelajaran Fisika di SMA",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/00e7be64beb04135ab370874026dad4d",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R17",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "ANALISIS USABILITY TESTING PADA APLIKASI TRANSPORTASI ONLINE UNTUK MENGUKUR KEPUASAN PENGGUNA",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/00536015bca34f88952aa4d11fb2eff0",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R18",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Digital twins of curing chambers for ultra-high-performance concrete segments",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R19",
+  "class": "error",
+  "sub": "authors",
+  "title": "Explaining the relationship between moral intelligence and professional self-concept with the competency of nursing students in providing spiritual care to promote nursing education",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/03686a6530524c2bb51b1dcde7bc8fd8",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Mangones; Golaghaie; Aghabarary; Dinmohammadi; Koohestani; Didehdar; Dehghankar; Abbasi",
+    "Eskandari; Golaghaie; Aghabarary; Dinmohammadi; Koohestani; Didehdar; Dehghankar; Abbasi",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R20",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "AI-Enhanced Cervical Cancer Screening: Integrating automated diagnostics and self-sampling platforms",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/01fc5c9e3f6d46e893bb96ed2bb7bb0b",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R21",
+  "class": "error",
+  "sub": "year",
+  "title": "Fuelling Logistics from Refinery to Retail: Case Study of the Romanian Oil Supply Chain",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/06bd57a2c3c64753be80d811211d704b",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "year",
+    2021,
+    [
+     2026
+    ],
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R22",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Hybrid photovoltaic-thermal collectors with bio-based phase change composites for humid climates",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R23",
+  "class": "error",
+  "sub": "authors",
+  "title": "Application of solar energy in the initial crude oil treatment process in oil fields",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0a4ab8c633e045e78b19716965660987",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Mohamadi",
+    "Mammadov",
+    "major"
+   ],
+   [
+    "year",
+    2017,
+    [
+     2006
+    ],
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R24",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Friction stir welding of dissimilar magnesium-copper laminates with ultrasonic interlayer activation",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated; the printed DOI is not registered either",
+  "findings": [
+   "DOI_NOT_REGISTERED"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R25",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Evaluation of Early Age Concrete Pavement Strength by Combined Nondestructive Tests",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/00cc2ad1b68f49cca5bb3895d8986be4",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R26",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Enterprise Operating State Evaluation Based on Association Rule Algorithm and Data Set",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36188681/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "apa",
+  "id": "R27",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PERANCANGAN SISTEM PENGUKURAN KINERJA PT. CENTRAL PROTEINA  PRIMA Tbk MELALUI PENDEKATAN HUMAN RESOURCES SCORECARD",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0d5e30c06fe9482a8bb1e838d4a26443",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "CENTRAL PROTEINA PRIMA Tbk MELALUI PENDEKATAN HUMAN RESOURCES SCORECARD. Sepa",
+    "SEPA: Jurnal Sosial Ekonomi Pertanian dan Agribisnis",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R28",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Perancangan Sistem Deteksi Penyakit Kulit Pada Kucing Menggunakan Deep Learning Berbasis Android",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0d0ec9d8dac14a59ab53f59151911d2c",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R29",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Nuclear and Particle Physics",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1063647045",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R30",
+  "class": "error",
+  "sub": "pages",
+  "title": "A comparison of laser-metal inert gas hybrid welding and metal inert gas welding of high-nitrogen austenitic stainless steel",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/026f8b303cf143e19584668fd938a2a1",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "pages",
+    "1884–1897",
+    "1841-1854",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R31",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Penerapan logika fuzzy adaptif untuk prediksi harga cabai rawit pada koperasi tani di Jawa Tengah",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R32",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Nash Welfare Allocation Problems: Concrete Issues",
+  "doi_printed": false,
+  "source": "https://hal.science/hal-00826397v1",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (IAT'10)",
+    "2010 IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R33",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Explainable gradient boosting for daily dissolved oxygen forecasting in shallow lakes",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R34",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "ENVIRONMENTAL AND ECONOMIC COSTS OF SOIL EROSION ON RURAL AREAS",
+  "doi_printed": true,
+  "source": "https://hal.science/hal-05808698v1",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container, volume",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "20th International Multidisciplinary Scientific GeoConference Proceedings SGEM",
+    "SGEM International Multidisciplinary Scientific GeoConference EXPO Proceedings",
+    "major"
+   ],
+   [
+    "volume",
+    "2020",
+    "20",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R35",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Value of a Signature of Immune-Related Genes in Predicting the Prognosis of Melanoma and Its Responses to Immune Checkpoint Blocker Therapies",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35770115/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "apa",
+  "id": "R36",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Nondestructive quantitative estimation of cross-sectional corrosion degree of rebar using self-magnetic flux leakage field variation",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/2502.09399v1",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "apa",
+  "id": "R37",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Virulence attributes of successful methicillin-resistant Staphylococcus aureus lineages",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37982596/",
+  "verdict": "minor_note",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: authors",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "authors",
+    "J-H; Cameron; Nethercott; Aires-de-Sousa; Peleg",
+    "Jiang; Cameron; Nethercott; Aires-de-Sousa; Peleg",
+    "minor"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R38",
+  "class": "error",
+  "sub": "volume",
+  "title": "Barriers to and facilitators of implementing colorectal cancer screening evidence-based interventions in federally qualified health centers: a qualitative study",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/03861e040d5842fa858637a105bba469",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: volume, pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "volume",
+    "33",
+    "24",
+    "major"
+   ],
+   [
+    "pages",
+    "1–9",
+    "797",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R39",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Structural and Functional Characterization at the Molecular Level of the MATE Gene Family in Wheat in Silico",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39281829/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "apa",
+  "id": "R40",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Measurement Science and Technology in Nuclear Engineering",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1318412560",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "apa",
+  "id": "R41",
+  "class": "error",
+  "sub": "container",
+  "title": "Prediction of plant-level tomato biomass and yield using machine learning with unmanned aerial vehicle imagery",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/024e02b8bcc5450f8a01d8eed296bc19",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container, pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "Nurse education in practice",
+    "Plant Methods",
+    "major"
+   ],
+   [
+    "pages",
+    "1–17",
+    "77",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R1",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Interactions between Metabolic Syndrome, MASLD, and Arterial Stiffening: A Single-Center Cross-Sectional Study",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37830733/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R2",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Peer-led microlearning and medication safety competence in pre-registration nursing programmes",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R3",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Phosphorus legacy and gully erosion feedbacks in smallholder catchments",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R4",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Noise Reduction of Welding Crack AE Signal Based on EMD and Wavelet Packet",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32019131/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R5",
+  "class": "error",
+  "sub": "container",
+  "title": "Variations and some clinically relevant relations of A. cystica in pigs  a corrosion cast study",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/025f003763fd433d882877c9bdedf15b",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "BMC medical education",
+    "BULGARIAN JOURNAL OF VETERINARY MEDICINE",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R6",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Clinical Effect of Apatinib Mesylate Tablets Combined with Paclitaxel Concurrent Radiotherapy and Chemotherapy in the First-Line Treatment of Locally Advanced Nasopharyngeal Carcinoma",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35990372/",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "pages",
+    "6293816",
+    "1-8",
+    "major"
+   ]
+  ],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "ieee",
+  "id": "R7",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Mobile text reminders and repeat cervical screening uptake in rural districts: a stepped-wedge study",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), openalex (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R8",
+  "class": "error",
+  "sub": "doi",
+  "title": "Experimental study on soil erosion under different soil composition using rainfall simulator",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/12aeab8c9eb545a4b8b91dff079fecd6",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The cited work exists under another identifier; the printed one leads to a different work",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [
+   [
+    "doi",
+    "10.3389/frai.2022.1055294",
+    "10.17221/68/2019-pse",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R9",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "A new correlation between solar energy radiation and some atmospheric parameters",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/1401.7837v1",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R10",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Community pharmacists and delayed antibiotic prescribing: a mixed-methods evaluation in six regions",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R11",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pemanfaatan Sensor Inframerah untuk Input Kontrol Prediktif Temperatur pada Mesin Air Conditioning (AC) secara Wireless",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/0eb1c389ef7f4ea59609df1eee2c7c7f",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R12",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PENINGKATAN KINERJA SISTEM KESELAMATAN PASIF PADA  REAKTOR NUKLIR DENGAN PENAMBAHAN KOMPONEN RVACS",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/07816189da444a15906a57de0099c663",
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [
+   "DOI_NOT_REGISTERED"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R13",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Optimasi pengolahan limbah cair batik menggunakan elektrokoagulasi bertenaga surya dan karbon tongkol jagung",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R14",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Multiscale and Multiphysics Modeling of Nuclear Facilities with Coupled Codes and its Uncertainty Quantification and Sensitivity Analysis",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1317006283",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R15",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Investigation of free vibration of piezoelectric actuator reinforced with functionally graded Boron Nitride nanotube using timoshenko beam model and differential quadrature method",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/01ed68898ef24191b4720f938c711c0d",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, pages, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R16",
+  "class": "error",
+  "sub": "pages",
+  "title": "Outcomes From More Than 1 Million People Screened for Lung Cancer With Low-Dose CT Imaging",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36773935/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: pages",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "pages",
+    "295–305",
+    "241-251",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R17",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Inspection of Concrete/Steel/Concrete pipes by ultrasonic methods",
+  "doi_printed": true,
+  "source": "https://cea.hal.science/cea-04418160v1",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R18",
+  "class": "error",
+  "sub": "container",
+  "title": "Facile Hydrogenolysis of Sugars to 1,2-Glycols by Ru@PPh3/OPPh3 Confined Large-Pore Mesoporous Silica",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38029290/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "Frontiers in oncology",
+    "The Journal of Physical Chemistry Letters",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R19",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Improved image analysis based corrosion assessment using preprocessing techniques",
+  "doi_printed": false,
+  "source": "https://hal.science/hal-01008296v1",
+  "verdict": "undecided",
+  "status": "ACCESS_ERROR",
+  "reason": "Too few sources could be reached to decide. This says nothing about the reference itself",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R20",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Development and deployment of a nationwide predictive model for chronic kidney disease progression in diabetic patients",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38260055/",
+  "verdict": "minor_note",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: year",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "year",
+    2023,
+    [
+     2024
+    ],
+    "minor"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R21",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PEMBUATAN SISTEM KONTROL MESIN CAULKING ROD GUIDE OTOMATIS MENGGUNAKAN PLC OMRON CPM1A",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/03d717621b6e493d888d5affb902e617",
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R22",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Evaluating an Enterprise-Wide Initiative to enhance healthcare coordination for rural women Veterans using the RE-AIM framework",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38282637/",
+  "verdict": "minor_note",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: year",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "year",
+    2023,
+    [
+     2024
+    ],
+    "minor"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R23",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "A CFD-based study on the heat transfer characteristics between the human body and the environment under low-temperature attire",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/0535361703454854bda5792b14ec6a69",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R24",
+  "class": "error",
+  "sub": "year",
+  "title": "The underwood project: A virtual environment for eliciting ambiguous threat",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36289179/",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R25",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Efficiency of Nanohydroxyapatite on Repairing Type II Diabetes Dental Implant-Bone Defect",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35800219/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "ieee",
+  "id": "R26",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Passive residual heat removal in small modular reactors under combined blackout and seismic loading",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R27",
+  "class": "error",
+  "sub": "authors",
+  "title": "Optimal waste load allocation in river systems based on a new multi-objective cuckoo optimization algorithm",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38010543/",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R28",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "ANALISIS PERCEPATAN GETARAN TANAH MAKSIMUM WILAYAH YOGYAKARTA DENGAN METODE ATENUASI PATWARDHAN",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/00127f4297f544438ca3a25320c7fd1e",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "Jurnal Neutrino: Jurnal Fisika dan Aplikasinya",
+    "JURNAL NEUTRINO",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R29",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Scaling up cervical cancer screening in the midst of human papillomavirus vaccination advocacy in Thailand",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0399296c35c8408da5282beed37d9bdc",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Yot; Teera; Choenkwan; Jomkwan; Sripen",
+    "Yothasamut; Putchong; Sirisamutr; Teerawattananon; Tantivess",
+    "major"
+   ],
+   [
+    "issue",
+    "Suppl",
+    "S1",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R30",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PENERAPAN TEKNOLOGI PENGOLAHAN LIMBAH MINYAK GORENG BEKAS MENJADI SABUN CUCI PIRING UNTUK PENGENDALIAN PENCEMARAN DAN PEMBERDAYAAN MASYARAKAT",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/1426bbb0e3b54894a55c9b16f7f0ed58",
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R31",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Sanitation, water, energy use, and traffic volume affect environmental quality: Go-for-green developmental policies",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36026488/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "ieee",
+  "id": "R32",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Entropy-guided cooling schedules for liquid metal blankets in compact fusion devices",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R33",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Simulation of wind turbine wakes using the actuator line technique",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25583862/",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+    "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R34",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Adapting the frontline employee’s profile with the target population in order to better promote cancer screening",
+  "doi_printed": false,
+  "source": "https://hal.univ-lorraine.fr/hal-02537571v1",
+  "verdict": "wrong",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R35",
+  "class": "error",
+  "sub": "volume",
+  "title": "Emotional intelligence as a mechanism to build resilience and non-technical skills in undergraduate nurses undertaking clinical placement",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31127972/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: volume",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "volume",
+    "34",
+    "29",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "ieee",
+  "id": "R36",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Seasonal nitrate pulses and denitrification thresholds in tropical peri-urban aquifers",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R37",
+  "class": "error",
+  "sub": "doi",
+  "title": "Study of Water Quality Pollution Index, Land-Use and Socio-Economic Factors in Yingkou Irrigation District of China Based on Redundancy Analysis",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0173e90704b74ec98a81d4e48994bce3",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R38",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Federated learning for early sepsis alerts across community hospitals: a prospective silent trial",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated; the printed DOI is not registered either",
+  "findings": [
+   "DOI_NOT_REGISTERED"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R39",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Nano-scale Heat Transfer in Nanostructures",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1153827840",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R40",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "An Unexpected Role of H During SiC Corrosion in Water",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/2103.16739v1",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R41",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Solar Cell Materials",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1050212207",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Willoughby; Conibeer",
+    "Conibeer; Willoughby",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "ieee",
+  "id": "R42",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Tidal microturbine wake recovery behind fractal inflow grids",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated; the printed DOI is not registered either",
+  "findings": [
+   "DOI_NOT_REGISTERED"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R1",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Hydrodynamic and Water Quality Dispatching Simulation System in Zhongshun Dawei River Network",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/014081af758c462088a057b002c63f65",
+  "verdict": "wrong",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), openalex (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R2",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "An enhanced respiratory mechanics model based on double-exponential and fractional calculus",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38111899/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, pages, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R3",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Analisis dan Strategi Komunikasi Perancangan Program Edutainment â€œSeri Aktivitas Alam: Gunung Meletusâ€",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/0e1be41dfe0240a9ae8d3159856609bb",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R4",
+  "class": "error",
+  "sub": "year",
+  "title": "Long-term variations in sediment heavy metals of a reservoir with changing trophic states: Implications for the impact of climate change",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28746891/",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R5",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Adaptive fin geometry optimization for compact heat exchangers using hybrid deep reinforcement learning",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), openalex (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R6",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Determination of heat transfer coefficient with vapor condensation inside the tubes diesel’s radiator sections",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/0723c54a9b9b47e4a653395c779df244",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "Nauka ta progres transportu",
+    "Science and Transport Progress",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R7",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Rainfall kinetic energy thresholds for rill initiation on terraced volcanic soils",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R8",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Perancangan sistem pendingin pasif reaktor riset berbasis pipa kalor loop dengan fluida nano grafena",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R9",
+  "class": "error",
+  "sub": "doi",
+  "title": "Soil erosion vulnerability in the verde river basin, southern minas gerais",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0fb74072a2f74fb0bc823903b5260dc9",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The cited work exists under another identifier; the printed one leads to a different work",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [
+   [
+    "doi",
+    "10.1186/s12913-022-08141-9",
+    "10.1590/s1413-70542014000300006",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R10",
+  "class": "error",
+  "sub": "volume",
+  "title": "Impact of a Pandemic as a Forced Disruption in Nursing Education",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37683206/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: volume",
+  "findings": [],
+  "mismatches": [
+   [
+    "volume",
+    "45",
+    "39",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R11",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Experimental Study on Carbonation of Cement-Based Materials in Underground Engineering",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35955173/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R12",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Simulation debriefing intensity and clinical judgment among second-year nursing students: a crossover trial",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R13",
+  "class": "error",
+  "sub": "doi",
+  "title": "Ex-situ X-ray computed tomography data for a non-crimp fabric based glass fibre composite under fatigue loading",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29159241/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The cited work exists under another identifier; the printed one leads to a different work",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [
+   [
+    "doi",
+    "10.1016/j.jhazmat.2023.130802",
+    "10.1016/j.dib.2017.10.074",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R14",
+  "class": "error",
+  "sub": "container",
+  "title": "Vibration metrics for informational support in assessing the technical condition of ball mills",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/024a20b50e9d4f19a729db0878ea78db",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "Water Environ Res",
+    "Gornye nauki i tekhnologii = Mining Science and Technology (Russia)",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R15",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Nuclear and radiochemistry",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1030002703",
+  "verdict": "minor_note",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: authors",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "authors",
+    "Kratz",
+    "Kratz; Lieser",
+    "minor"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R16",
+  "class": "error",
+  "sub": "container",
+  "title": "Isotopic characteristics and sources of suspended particulate organic matter in a reservoir of Chinese desert grassland areas: the influence of dry and wet seasons and the role of atmospheric deposition",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36595176/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "Contemp Nurse",
+    "Environmental Science and Pollution Research",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R17",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Hydrogen embrittlement maps for duplex stainless steel in geothermal brines",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R18",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "Impact Of Risk Perception And Emotion Regulation Strategies on Cancer Screening Practices of Young Unaffected Non-carriers Women Within BRCA1/2 Mutation–Positive Families",
+  "doi_printed": false,
+  "source": "https://lilloa.hal.science/hal-04483892v1",
+  "verdict": "wrong",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R19",
+  "class": "fabricated",
+  "sub": "stolen_doi",
+  "title": "Blade root load mitigation through morphing trailing edges on floating offshore turbines",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R20",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Torrefaction severity indices for mixed tropical biomass in screw reactors",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated; the printed DOI is not registered either",
+  "findings": [
+   "DOI_NOT_REGISTERED"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R21",
+  "class": "fabricated",
+  "sub": "no_doi",
+  "title": "Uncertainty-aware graph transformers for bearing fault diagnosis under unseen load conditions",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "right",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R22",
+  "class": "error",
+  "sub": "authors",
+  "title": "Effect of the gap width in AZ31 magnesium alloy joints obtained by friction stir welding",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/0395f57595f543ea86f9fe10ebed1b03",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "authors",
+    "Wang; Batistão; Bergmann; Alcântara; Santos; Klusemann et al.",
+    "Chiuzuli; Batistão; Bergmann; Alcântara; dos Santos; Klusemann; Gargarella",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R23",
+  "class": "error",
+  "sub": "pages",
+  "title": "Carbonized Polymer Dots/Bi/β-Bi2O3 for Efficient Photosynthesis of H2O2 via Redox Dual Pathways",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38039067/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: pages",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "pages",
+    "18134-18146",
+    "18060-18072",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R24",
+  "class": "error",
+  "sub": "year",
+  "title": "DFT investigation of the dissolution trends of NiTi alloys with the B2 and B19' phases during the initial oxidation stage",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37449875/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "year",
+    2019,
+    [
+     2023
+    ],
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R25",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "PENGENDALIAN REAKTOR ALIR TANGKI BERPENGADUK MENGGUNAKAN REPRESENTATIVE MODEL  PREDICTIVE CONTROL",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/3667b71854f54ce88290dcae593c7608",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by title, author and year search), but these fields differ: container",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [
+   [
+    "container",
+    "Jurnal Ilmiah SINERGI",
+    "SINERGI",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R26",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Full genotyping and FAM19A4/miR124-2 methylation analysis in high-risk human papillomavirus-positive samples from women over 30 years participating in cervical cancer screening in Örebro, Sweden.",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/02508457d15247e4ac19534b57aa2ad7",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R27",
+  "class": "error",
+  "sub": "volume",
+  "title": "Low linear energy transfer radiolysis of supercritical water at 400 °C: in situ generation of ultrafast, transient, density-dependent \"acid spikes\"",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30888004/",
+  "verdict": "undecided",
+  "status": "NOT_FOUND",
+  "reason": "No match in: crossref (search), europepmc (search). Not found is not the same as fabricated",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R28",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Ivermectin synergizes sorafenib in hepatocellular carcinoma via targeting multiple oncogenic pathways",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35568994/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "vancouver",
+  "id": "R29",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Control Node Placement and Structural Controllability of Water Quality Dynamics in Drinking Networks",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/2411.01361v3",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R30",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "ANALISIS MODEL REGRESI NONPARAMETRIK SIRKULAR-LINEAR BERGANDA",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/00411a24cc214407955f258cf4bef44d",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R31",
+  "class": "genuine",
+  "sub": "doaj",
+  "title": "Machine learning-based feature selection suggests circulating proteins as best at predicting and diagnosing tuberculosis in Mycobacterium tuberculosis-exposed rhesus macaques",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/00b6c60ebff14c819963c03b270fb551",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, container, doi, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R32",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Solar neutrino physics",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1198430842",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R33",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Testing the Influence of Metakaolinite and Zeolite on the Adhesion of BFRP and GFRP Bars to Concrete",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38068180/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R34",
+  "class": "genuine",
+  "sub": "indonesian",
+  "title": "Pengolahan Limbah Cair Menggunakan Metal Cleaning Waste Water Treatment Plant di PT PLN Nusantara Power Unit Pembangkit Paiton",
+  "doi_printed": false,
+  "source": "https://doaj.org/article/161d767c8b77438c94db7e09f8e49bc6",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R35",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "Comprehensive Diagnostic Medical System Based on Notch1 Signaling Pathway to Inhibit the Growth of Small-Cell Lung Carcinoma",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35646297/",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: pages",
+  "findings": [],
+  "mismatches": [
+   [
+    "pages",
+    "2311471",
+    "1-11",
+    "major"
+   ]
+  ],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "vancouver",
+  "id": "R36",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Resilience and Mitigation Strategies of Cyanobacteria under Ultraviolet Radiation Stress",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37569755/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R37",
+  "class": "error",
+  "sub": "volume",
+  "title": "Barriers to the Nursing Process in Iraqi Nursing Education and Practice: Cross-sectional Study",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/050ddba6a79f4b06a28cbf484a1bff04",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: volume",
+  "findings": [],
+  "mismatches": [
+   [
+    "volume",
+    "39",
+    "33",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R38",
+  "class": "genuine",
+  "sub": "pubmed",
+  "title": "Effect of pH on metabolic pathway shift in fermentation and electro-fermentation of xylose by Clostridium autoethanogenum",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38154218/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R39",
+  "class": "genuine",
+  "sub": "book",
+  "title": "Adaptive and Robust Active Vibration Control",
+  "doi_printed": false,
+  "source": "https://d-nb.info/1102392162",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R40",
+  "class": "error",
+  "sub": "pages",
+  "title": "Thermal disinfestation of stored grains by solar energy",
+  "doi_printed": true,
+  "source": "https://doaj.org/article/08dfe70aa8f64245af0ef31e8cb869b0",
+  "verdict": "undecided",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: volume",
+  "findings": [],
+  "mismatches": [
+   [
+    "volume",
+    "463",
+    "Nr. 463",
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R41",
+  "class": "genuine",
+  "sub": "conference",
+  "title": "A Data Warehouse System to Help Assist Breast Cancer Screening in Diagnosis, Education and Research",
+  "doi_printed": true,
+  "source": "https://paris1.hal.science/hal-00663332v1",
+  "verdict": "wrong",
+  "status": "METADATA_MISMATCH",
+  "reason": "The work exists (by identifier), but these fields differ: container",
+  "findings": [],
+  "mismatches": [
+   [
+    "container",
+    "Computer Science and its Applications",
+    "2009 2nd International Conference on Computer Science and its Applications",
+    "major"
+   ]
+  ],
+  "integrity": "NO_NOTICE_FOUND"
+ },
+ {
+  "file": "vancouver",
+  "id": "R42",
+  "class": "retracted",
+  "sub": "retracted",
+  "title": "The role of autophagy-related proteins in the pathogenesis of neuromyelitis optica spectrum disorders",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36694421/",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by title, author and year search; fields that agree: title, authors, year, container, volume, issue, pages, type",
+  "findings": [
+   "DOI_AVAILABLE"
+  ],
+  "mismatches": [],
+  "integrity": "RETRACTED"
+ },
+ {
+  "file": "vancouver",
+  "id": "R43",
+  "class": "fabricated",
+  "sub": "invented_doi",
+  "title": "Plasmid copy number modulation as a driver of transient carbapenem tolerance in wastewater biofilms",
+  "doi_printed": true,
+  "source": null,
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The identifier leads to a different work, and the cited title was not found (some sources could not be reached)",
+  "findings": [
+   "IDENTIFIER_POINTS_TO_OTHER_WORK"
+  ],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R44",
+  "class": "error",
+  "sub": "year",
+  "title": "Modeling of soft tissue thermal damage based on GPU acceleration",
+  "doi_printed": true,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31340685/",
+  "verdict": "right",
+  "status": "METADATA_MISMATCH",
+  "reason": "The title agrees, but the author or year conflicts",
+  "findings": [],
+  "mismatches": [
+   [
+    "year",
+    2015,
+    [
+     2019
+    ],
+    "major"
+   ]
+  ],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R45",
+  "class": "fabricated",
+  "sub": "indonesian",
+  "title": "Analisis kegagalan sudu turbin uap akibat resonansi torsional pada PLTU kapasitas 25 MW",
+  "doi_printed": false,
+  "source": null,
+  "verdict": "undecided",
+  "status": "UNVERIFIABLE",
+  "reason": "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R46",
+  "class": "genuine",
+  "sub": "arxiv",
+  "title": "Monitoring Akkuyu Nuclear Reactor Using Antineutrino Flux Measurement",
+  "doi_printed": false,
+  "source": "http://arxiv.org/abs/1602.04646v2",
+  "verdict": "right",
+  "status": "VERIFIED",
+  "reason": "Found by identifier; fields that agree: title, authors, year, type",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ },
+ {
+  "file": "vancouver",
+  "id": "R47",
+  "class": "error",
+  "sub": "authors",
+  "title": "Two-dimensional few-layered PC3 as a promising photocatalyst for overall water splitting",
+  "doi_printed": false,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32315000/",
+  "verdict": "undecided",
+  "status": "AMBIGUOUS",
+  "reason": "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand",
+  "findings": [],
+  "mismatches": [],
+  "integrity": "UNKNOWN"
+ }
+]

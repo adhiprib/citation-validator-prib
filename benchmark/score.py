@@ -34,7 +34,7 @@ def wilson(x, n, z=1.96):
         return "-"
     p, d = x / n, 1 + z * z / n
     m, h = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return f"{100 * (m - h) / d:.0f}-{100 * (m + h) / d:.0f}%"
+    return f"{max(0, 100 * (m - h) / d):.0f}-{100 * (m + h) / d:.0f}%"
 
 
 if __name__ == "__main__":
