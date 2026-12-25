@@ -357,15 +357,20 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         same = ([rec] if rec and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
+        # A notice of a record that may be the cited work is named, though it does not count as the integrity of this entry.
+        translated = any(f["code"] == "TITLE_IN_OTHER_LANGUAGE" for f in findings)
+        maybe = []
         if status == "AMBIGUOUS" and not rec:
-            seen = set()
-            for r, c in near:
-                mark = integrity([r], [])
-                key = r.get("doi") or r["evidence_url"]
-                if mark["status"] in ("RETRACTED", "EXPRESSION_OF_CONCERN") and key not in seen and _r(c, "title") in ("ok", "minor") and _r(c, "authors") != "major":
-                    seen.add(key)
-                    findings.append({"code": "CANDIDATE_HAS_NOTICE", "severity": "critical", "evidence_url": r["evidence_url"], "accessed": r["accessed"],
-                                     "detail": f"a possible match is marked {mark['status']}: {r['title']}. It is not certain that this is the cited work"})
+            maybe = [r for r, c in near if _r(c, "title") in ("ok", "minor") and _r(c, "authors") != "major"]
+        elif rec and not any(r is rec for r in same) and (translated or _r(cmp_, "title") in ("ok", "minor")):
+            maybe = [rec]
+        seen = set()
+        for r in maybe:
+            mark, key = integrity([r], []), r.get("doi") or r["evidence_url"]
+            if mark["status"] in ("RETRACTED", "EXPRESSION_OF_CONCERN") and key not in seen:
+                seen.add(key)
+                findings.append({"code": "CANDIDATE_HAS_NOTICE", "severity": "critical", "evidence_url": r["evidence_url"], "accessed": r["accessed"],
+                                 "detail": f"a possible match is marked {mark['status']}: {r['title']}. It is not certain that this is the cited work"})
         return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"],
                 "cited": {"title": ref.get("title"), "first_author": (ref.get("authors") or [{}])[0].get("family"), "doi": ref.get("doi")}, "status": status, "confidence": conf, "reason": why,
                 "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "unread": _unread(ref, cmp_), "findings": findings + list(extra), "evidence": ev,

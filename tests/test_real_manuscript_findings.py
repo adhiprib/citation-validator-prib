@@ -216,3 +216,11 @@ def test_word_that_starts_with_no_is_not_an_issue(journal):
     r = parse_reference(f"Smith, A. (2020). {LONG}. {journal}, 45, 150.")
     assert (r["container"], r["volume"], r["issue"], r["pages"]) == (journal, "45", None, "150")
     assert parse_reference(f"A. Smith, “{LONG},” {journal}, vol. 4, no.3, 2020.")["issue"] == "3"
+
+
+def test_notice_of_a_record_in_another_script_is_named(run):
+    rec = cr(title="Теплообмен в плотных слоях с медными шарами", authors=("Кузнецов", "Орлов"))
+    rec["updated-by"] = [{"type": "retraction", "DOI": "10.1000/r", "source": "publisher"}]
+    r = run(f"Smith, A., & Jones, A. (2020). {LONG}. Journal of Heat Transfer, 12(3), 1–9." + DOI, Web([rec]))
+    assert codes(r) == ["TITLE_IN_OTHER_LANGUAGE", "CANDIDATE_HAS_NOTICE"] and r["integrity"]["status"] == "UNKNOWN"
+    assert "CANDIDATE_HAS_NOTICE" in [p["kind"] for p in problems({"results": [r], "citations": [], "issues": []}, "id")["refs"]["R1"]]
