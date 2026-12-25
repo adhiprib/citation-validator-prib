@@ -116,6 +116,8 @@ def compare(ref, rec):
             add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
     if name == "variant" and all(_r(out, f) != "major" for f in ("volume", "issue", "pages")) and "ok" in (_r(out, "volume"), _r(out, "pages")):
         out[slot]["result"] = "ok"  # same volume or pages as well: one journal under two spellings
+    if name == "different" and other_script(c) and not all(map(other_script, rc)):
+        out[slot].update(result="minor", note="the record also has the name in Latin letters, so this may be the same journal in another language")
     if name == "different" and ref.get("in_event") and any(map(is_series, rc)) and not is_series(c) and _r(out, "pages") == "ok" and _r(out, "volume") != "major":
         # The citation names the event, the record names the series that printed its papers: nothing to compare.
         out[slot].update(result="n/a", note="the citation names the conference, the record the series that printed it")
@@ -124,6 +126,8 @@ def compare(ref, rec):
         fits = [f for f in ("pages", "volume", "year") if _r(out, f) == "ok" or f == "year" and _r(out, f) == "minor"]
         if fits if known else "pages" in fits and len(fits) > 1:
             out[0]["result"] = "minor"
+    if rel in ("different", "similar") and _same_doi(ref, rec) and _r(out, "authors") == "ok" and _r(out, "year") in ("ok", "minor") and _most_words(ref, rec):
+        out[0].update(result="minor", note="the recorded title has other or more words; the DOI, authors and year agree")
     if ref.get("doi") and rec.get("doi"):
         add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
     k, t = ref.get("kind"), (rec.get("type") or "")
@@ -133,6 +137,12 @@ def compare(ref, rec):
             or (k == "book" and t == "journal-article") or (k == "thesis" and t in ("journal-article", "book"))
         add("type", k, t, "minor" if clash else "ok", "document type differs (preprint and journal versions are separate records)" if clash else "")
     return out
+
+
+def _most_words(ref, rec):
+    """At least four fifths of the cited title's words are in the recorded title, and there are enough of them to mean something."""
+    a, b = set(norm(ref.get("title")).split()), set(norm(rec.get("title")).split())
+    return len(a) >= 6 and len(a & b) >= 0.8 * len(a)
 
 
 def _same_doi(ref, rec):

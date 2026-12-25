@@ -202,6 +202,8 @@ _ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6
                          r"(?:(?:art(?:icle)?\b\.?\s*(?:id\b|no\b\.?|number\b)?\s*)(?P<a>[a-z]{0,2}\d{1,9})|(?P<b>[a-z]?(?!(?:1[6-9]|20)\d{2}\b)\d{3,9})))"
                          r"(?=[.,;\s]*(?:$|\(?(?:1[6-9]|20)\d{2}\b|(?-i:[A-Z])))", re.I)
 
+_YEARLIKE_NO = re.compile(r"(?<![\w(–-])(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})(?P<art>, ?(?P<a>(?!))?(?P<b>(?:1[6-9]|20)\d{2}))[.\s]*$")
+
 
 def kind_of(raw):
     r = raw.lower()
@@ -292,6 +294,9 @@ def parse_reference(raw):
 
     # "25, 101058", "25, Article 101058", "vol. 25, Art. no. 101058": an article number after the volume, no issue, no page range.
     number = _ARTICLE_NO.search(rest)
+    if not number and f["year"]:  # "13, 1864" in an entry of 2023: a number like a year, but too early or too late to be one
+        m = _YEARLIKE_NO.search(rest)
+        number = m if m and (int(m["b"]) < 1900 or int(m["b"]) > f["year"] + 1) else None
     printed, rest = rest, rest[:number.start("art")] + rest[number.end("art"):] if number else rest
     m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12}\)", rest)
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)

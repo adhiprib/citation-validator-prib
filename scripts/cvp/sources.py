@@ -119,11 +119,12 @@ def datacite_doi(c, doi):
 # -- OpenAlex ---------------------------------------------------------------
 def _openalex_record(w, e):
     b, loc = w.get("biblio") or {}, ((w.get("primary_location") or {}).get("source") or {})
+    # HAL or arXiv as source holds a copy. It is not the journal, so there is no container to compare.
     pages = "-".join(dict.fromkeys(filter(None, (b.get("first_page"), b.get("last_page"))))) or None
     return rec("openalex", e, doi=clean_doi(w.get("doi")), title=w.get("title") or w.get("display_name"),
                authors=[_person((a.get("author") or {}).get("display_name")) for a in w.get("authorships") or []],
                years=[w["publication_year"]] if w.get("publication_year") else [],
-               container=[loc["display_name"]] if loc.get("display_name") else [], volume=b.get("volume"),
+               container=[loc["display_name"]] if loc.get("display_name") and loc.get("type") != "repository" else [], volume=b.get("volume"),
                issue=b.get("issue"), pages=pages, type=w.get("type"), retracted=w.get("is_retracted"),
                evidence_url=w.get("id") or e["url"])
 

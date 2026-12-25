@@ -224,3 +224,31 @@ def test_notice_of_a_record_in_another_script_is_named(run):
     r = run(f"Smith, A., & Jones, A. (2020). {LONG}. Journal of Heat Transfer, 12(3), 1–9." + DOI, Web([rec]))
     assert codes(r) == ["TITLE_IN_OTHER_LANGUAGE", "CANDIDATE_HAS_NOTICE"] and r["integrity"]["status"] == "UNKNOWN"
     assert "CANDIDATE_HAS_NOTICE" in [p["kind"] for p in problems({"results": [r], "citations": [], "issues": []}, "id")["refs"]["R1"]]
+
+
+def test_archive_in_openalex_is_not_the_journal():
+    w = lambda kind: {"title": LONG, "primary_location": {"source": {"display_name": "HAL", "type": kind}}}
+    e = {"url": "https://api.openalex.org/works", "accessed": "2026-12-25T00:00:00Z"}
+    assert sources._openalex_record(w("repository"), e)["container"] == [] and sources._openalex_record(w("journal"), e)["container"] == ["HAL"]
+
+
+@pytest.mark.parametrize("tail,want", [("13, 1864.", ("13", "1864")), ("13, 2098.", ("13", "2098")), ("13, 2019.", (None, None)), ("13, 1998.", (None, None))])
+def test_article_number_that_looks_like_a_year(tail, want):
+    r = parse_reference(f"Smith, A., & Jones, B. (2023). {LONG}. J. Heat, {tail}")
+    assert (r["year"], r["volume"], r["pages"]) == (2023, *want)
+
+
+def test_reworded_title_under_the_same_doi(run):
+    raw = "Smith, A., & Jones, A. (2020). Heat transfer in packed beds with copper spheres and steam. Journal of Heat Transfer, 12(3), 1–9." + DOI
+    r = run(raw, Web([cr(title=LONG + " – a proof of concept")]))
+    assert not codes(r) and [(m["field"], m["result"]) for m in r["mismatches"]] == [("title", "minor")]
+    for bad in (raw.replace("Smith, A., & Jones, A.", "Tanaka, C."), raw.replace("Heat transfer in packed beds", "Noise of pumps and long pipes")):
+        assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(run(bad, Web([cr(title=LONG + " – a proof of concept")])))
+
+
+def test_journal_in_another_script_beside_a_latin_name(run):
+    raw = f"Smith, A., & Jones, A. (2020). {LONG}. Литьё и металлургия, 12(3), 1–9." + DOI
+    rec = cr(title=LONG)
+    rec["container-title"] = ["Foundry and Metallurgy", "Ливарне виробництво"]
+    assert [(m["field"], m["result"]) for m in run(raw, Web([rec]))["mismatches"]] == [("container", "minor")]
+    assert [m["result"] for m in run(raw.replace("Литьё и металлургия", "Journal of Steam"), Web([rec]))["mismatches"]] == ["major"]

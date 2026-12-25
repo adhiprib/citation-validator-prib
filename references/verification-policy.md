@@ -27,6 +27,7 @@ five fields were compared and agree.
   When the DOI leads to a record whose title starts with the cut-off one, it is the cited work when one author and the
   year, volume or pages agree, or without any agreeing author the pages and the year or volume. The rest is then the conflict, and
   notices of that record count. Otherwise the DOI belongs to another work.
+  Under the same DOI, with agreeing authors and year, a title that shares at least four fifths of its words with the record is a minor mismatch.
   A record with a title in two languages matches a citation with either one. A second title in the citation that the record lacks is
   treated like an added subtitle. If the identifier leads to a title in another language while
   authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
