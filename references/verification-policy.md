@@ -28,12 +28,12 @@ five fields were compared and agree.
   treated like an added subtitle. If the identifier leads to a title in another language while
   authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
   title in the same language still counts as another work.
-- A conference name against the series that printed the papers (such as "Journal of Physics: Conference Series") is not compared when
-  the pages agree; the container is then listed as unchecked. A double number ("7-8") agrees with either half. Affiliations that a
-  journal registered as authors are ignored.
   A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.
   For other wording differences, 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
   A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
+- **Container and numbers**: a conference name against the series that printed the papers (such as "Journal of Physics: Conference Series") is not compared when
+  the pages agree; the container is then listed as unchecked. A double number ("7-8") agrees with either half. Affiliations that a
+  journal registered as authors are ignored.
 - **Authors**: first author, unknown names, and the count when there is no "et al.". Accents and ä/ae spellings are equal.
   Family and given name in swapped places, or other initials with the same family name, is a minor mismatch. Many Indonesian,
   Vietnamese and Chinese names are split differently by indexes, so look at the paper before changing the entry.
