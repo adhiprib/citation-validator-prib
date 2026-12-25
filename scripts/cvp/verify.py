@@ -10,7 +10,7 @@ HARD_TO_INDEX = {"thesis", "regulation", "report", "webpage"}
 
 
 def best_title(ref, rec):
-    order = {"exact": 0, "subtitle": 1, "truncated": 2, "similar": 3, "different": 4, "unknown": 5}
+    order = {"exact": 0, "subtitle": 1, "added_subtitle": 2, "truncated": 3, "similar": 4, "different": 5, "unknown": 6}
     titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
     rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
     if rel in ("different", "unknown", "similar", "truncated") and not ref.get("structured"):
@@ -30,8 +30,10 @@ def compare(ref, rec):
         out.append({"field": field, "cited": cited, "recorded": found, "result": result, "note": note})
 
     rel = best_title(ref, rec)
-    add("title", ref.get("title"), rec.get("title"), {"exact": "ok", "subtitle": "ok", "truncated": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
-        {"subtitle": "one side omits the subtitle", "similar": "wording differs slightly",
+    add("title", ref.get("title"), rec.get("title"),
+        {"exact": "ok", "subtitle": "ok", "added_subtitle": "minor", "truncated": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
+        {"subtitle": "the citation omits a recorded subtitle", "similar": "wording differs slightly",
+         "added_subtitle": "extra subtitle absent from this record. Check the publisher's full title before editing",
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
@@ -184,6 +186,12 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
 
     scored = [(r, compare(ref, r)) for r in resolved]
     good = [x for x in scored if is_match(x[1])]
+    # A matching DOI, authors and year still identify the work for notices.
+    # Keep the title mismatch for judge(). Search hits alone never get this exception.
+    if not good:
+        good = [(r, c) for r, c in scored if _r(c, "title") == "minor"
+                and all(_r(c, k) == "ok" for k in ("doi", "authors", "year"))
+                and best_title(ref, r) == "added_subtitle"]
     other = [x for x in scored if _r(x[1], "title") == "major"]
 
     # 2. search, when no identifier led to the cited work
@@ -220,6 +228,9 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         if status == "VERIFIED" and not (rec and ev and all(e["url"] and e["accessed"] for e in ev)):
             raise AssertionError("VERIFIED without evidence")  # invariant, covered by tests
         mism = [c for c in cmp_ if c["result"] in ("minor", "major")]
+        if _r(cmp_, "title") == "minor" and best_title(ref, rec) == "added_subtitle":
+            detail = next(c["note"] for c in mism if c["field"] == "title")
+            findings.append({"code": "UNCONFIRMED_SUBTITLE", "severity": "warning", "detail": detail})
         same = [r for r, c in good + strong if rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
@@ -310,7 +321,8 @@ def _same_work(a, b):
     if a.get("doi") and b.get("doi"):
         return a["doi"] == b["doi"]
     ya, yb = set(a.get("years") or []), set(b.get("years") or [])
-    return title_relation(a.get("title"), b.get("title")) in ("exact", "subtitle") and (not ya or not yb or bool(ya & yb)) \
+    # Comparing two records is symmetric. Neither is the citation under review.
+    return title_relation(a.get("title"), b.get("title")) in ("exact", "subtitle", "added_subtitle") and (not ya or not yb or bool(ya & yb)) \
         and ("preprint" in (a.get("type") or "")) == ("preprint" in (b.get("type") or ""))
 
 

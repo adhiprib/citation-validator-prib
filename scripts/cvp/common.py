@@ -33,7 +33,8 @@ def similarity(a, b):
 
 
 def title_relation(cited, recorded):
-    """exact | subtitle | truncated | similar | different. Only exact and subtitle count as the same title.
+    """Only exact and subtitle (the citation omits a recorded subtitle) confirm a title.
+    added_subtitle: the citation extends the title beyond the available record.
     truncated: the cited title stops in the middle of the recorded one."""
     a, b = norm_title(cited), norm_title(recorded)
     if not a or not b:
@@ -46,7 +47,7 @@ def title_relation(cited, recorded):
         long_raw = _NOTICE_PREFIX.sub("", str(long_raw))
         for m in re.finditer(r"[:.?!—–]|\s-\s", long_raw):
             if norm_title(long_raw[:m.start()]) == short:
-                return "subtitle"
+                return "subtitle" if short == a else "added_subtitle"
         if short == a and len(short.split()) >= 4:
             return "truncated"
     return "similar" if similarity(a, b) >= 0.90 else "different"
