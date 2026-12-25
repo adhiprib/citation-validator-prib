@@ -17,4 +17,6 @@ for r in json.loads((out / "audit.json").read_text(encoding="utf-8"))["results"]
     state = "seen" if not want else "ok" if r["status"] == want else "network" if r["status"] == "ACCESS_ERROR" else "DIFFERENT"
     bad += state == "DIFFERENT"
     print(f"{r['id']:4} {state:9} {r['status']:18} {r['integrity']['status']:16} {'; '.join(s['source'] + '=' + s['outcome'] for s in r['search_log'])}")
+    for m in r["mismatches"]:
+        print(f"     {m['field']}: cited {m['cited']!r}, recorded {m['recorded']!r}")
 sys.exit(bool(bad))

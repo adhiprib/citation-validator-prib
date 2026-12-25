@@ -123,6 +123,24 @@ replies used in the example were read in a browser instead. These adapters have 
 PubMed, arXiv, Semantic Scholar and Open Library. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
 projects and the design decisions.
 
+## Credits
+
+No code was copied from the projects reviewed in [`docs/AUDIT.md`](docs/AUDIT.md). This project does build on other people's work:
+
+| Work | How it is used | Licence |
+|---|---|---|
+| [CSL styles](https://github.com/citation-style-language/styles), Citation Style Language project and the authors named in each file | twelve style files bundled unmodified in `assets/csl` | CC BY-SA 3.0 |
+| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | optional dependency that formats references; not bundled | BSD-2-Clause |
+| [pypdf](https://github.com/py-pdf/pypdf) | optional dependency that reads PDF files; not bundled | BSD-3-Clause |
+| [ref-verify](https://github.com/Moonweave-Research/ref-verify), Moonweave-Research | idea: keep "not confirmed" apart from "wrong" | MIT |
+| [citation_verification](https://github.com/Agents4Academia-AI/citation_verification), Agents4Academia-AI | idea: quoted evidence for each claim | MIT |
+
+Five more projects were read for comparison: [CiteCheck](https://github.com/color4-alt/CiteCheck),
+[citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
+[skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references) and
+[refchecker](https://github.com/markrussinovich/refchecker). Thanks to their authors, and to the open services that answer the
+queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv and Open Library.
+
 ## Licence
 
 Code and text: MIT. CSL styles in `assets/csl`: CC BY-SA 3.0, from the [Citation Style Language project](https://citationstyles.org/).

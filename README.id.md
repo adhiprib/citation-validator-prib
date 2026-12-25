@@ -122,6 +122,24 @@ tersebut; jawaban pada contoh dibaca lewat peramban. Adapter PubMed, arXiv, Sema
 dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
 [`docs/AUDIT.md`](docs/AUDIT.md) (bahasa Inggris).
 
+## Kredit
+
+Tidak ada kode yang disalin dari proyek yang diulas di [`docs/AUDIT.md`](docs/AUDIT.md). Meski begitu, proyek ini memakai karya orang lain:
+
+| Karya | Cara dipakai | Lisensi |
+|---|---|---|
+| [Gaya CSL](https://github.com/citation-style-language/styles), proyek Citation Style Language dan para penulis yang tercantum di tiap berkas | dua belas berkas gaya disertakan tanpa perubahan di `assets/csl` | CC BY-SA 3.0 |
+| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | dependensi opsional untuk menyusun format referensi; tidak disertakan | BSD-2-Clause |
+| [pypdf](https://github.com/py-pdf/pypdf) | dependensi opsional untuk membaca PDF; tidak disertakan | BSD-3-Clause |
+| [ref-verify](https://github.com/Moonweave-Research/ref-verify), Moonweave-Research | gagasan: "belum terkonfirmasi" dipisahkan dari "salah" | MIT |
+| [citation_verification](https://github.com/Agents4Academia-AI/citation_verification), Agents4Academia-AI | gagasan: kutipan bukti untuk setiap klaim | MIT |
+
+Lima proyek lain dibaca sebagai pembanding: [CiteCheck](https://github.com/color4-alt/CiteCheck),
+[citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
+[skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references), dan
+[refchecker](https://github.com/markrussinovich/refchecker). Terima kasih kepada para pembuatnya, juga kepada layanan terbuka
+yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, dan Open Library.
+
 ## Lisensi
 
 Kode dan teks: MIT. Gaya CSL di `assets/csl`: CC BY-SA 3.0, dari [proyek Citation Style Language](https://citationstyles.org/).
