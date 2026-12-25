@@ -1,0 +1,129 @@
+"""Collect real works from catalogues that the validator does not search: PubMed, DOAJ, DBLP, the K10plus union catalogue
+and the arXiv listing. Writes a pool; build.py turns it into the test set. Seeded, no manual picking."""
+import json
+import random
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+rnd = random.Random(20261225)
+TOPICS = ["heat transfer", "corrosion", "nuclear reactor", "solar energy", "machine learning", "concrete", "nursing education", "water quality",
+          "biomass", "vibration", "supply chain", "cancer screening", "soil erosion", "antibiotic resistance", "welding", "wind turbine"]
+ID_TOPICS = ["analisis", "pengaruh", "pembelajaran", "perancangan", "turbin", "reaktor", "kesehatan", "pertanian", "ekonomi", "mesin", "siswa", "limbah"]
+
+
+def get(url, **q):
+    url += ("?" + urllib.parse.urlencode(q)) if q else ""
+    for i in range(4):
+        try:
+            time.sleep(1)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "citation-benchmark/1.0"}), timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            print("retry", url[:120], e, file=sys.stderr)
+            time.sleep(5 * (i + 1))
+    return None
+
+
+def pubmed(term, n):
+    base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+    r = get(base + "esearch.fcgi", db="pubmed", term=term, retmode="json", retmax=5000)
+    if not r:
+        return []
+    ids = json.loads(r)["esearchresult"]["idlist"]
+    ids = rnd.sample(ids, min(n, len(ids)))
+    out = []
+    for x in json.loads(get(base + "esummary.fcgi", db="pubmed", id=",".join(ids), retmode="json"))["result"].values():
+        if not isinstance(x, dict) or not x.get("authors"):
+            continue
+        out.append({"src": "pubmed", "title": re.sub("<[^>]+>", "", x["title"]).rstrip("."), "authors": [a["name"] for a in x["authors"] if a.get("authtype") == "Author"],
+                    "year": x["pubdate"][:4], "journal": x["fulljournalname"], "abbr": x["source"], "volume": x["volume"], "issue": x["issue"], "pages": x["pages"],
+                    "doi": next((i["value"] for i in x["articleids"] if i["idtype"] == "doi"), None), "types": x["pubtype"],
+                    "url": f"https://pubmed.ncbi.nlm.nih.gov/{x['uid']}/"})
+    return out
+
+
+def doaj(query, n):
+    r = get("https://doaj.org/api/search/articles/" + urllib.parse.quote(query), page=rnd.randint(1, 5), pageSize=60)
+    if not r:
+        return []
+    rows = json.loads(r).get("results", [])
+    out = []
+    for x in rnd.sample(rows, min(n, len(rows))):
+        b = x["bibjson"]
+        j = b.get("journal") or {}
+        out.append({"src": "doaj", "title": re.sub("<[^>]+>", "", b.get("title") or "").strip(), "authors": [a["name"] for a in b.get("author") or [] if a.get("name")], "year": b.get("year"),
+                    "journal": j.get("title"), "country": j.get("country"), "language": j.get("language"), "volume": j.get("volume"), "issue": j.get("number"),
+                    "pages": "-".join(filter(None, (b.get("start_page"), b.get("end_page")))),
+                    "doi": next((i.get("id") for i in b.get("identifier") or [] if (i.get("type") or "").lower() == "doi"), None),
+                    "url": "https://doaj.org/article/" + x["id"]})
+    return out
+
+
+def dblp(q, n):
+    r = get("https://dblp.org/search/publ/api", q=q, format="json", h=200)
+    if not r:
+        return []
+    out = []
+    for h in json.loads(r)["result"]["hits"].get("hit", []):
+        i = h["info"]
+        a = (i.get("authors") or {}).get("author") or []
+        a = [a] if isinstance(a, dict) else a
+        if i.get("type") in ("Journal Articles", "Conference and Workshop Papers") and a and i.get("pages") and i.get("venue") != "CoRR":
+            out.append({"src": "dblp", "kind": i["type"], "title": i["title"].rstrip("."), "authors": [re.sub(r" \d{4}$", "", x["text"]) for x in a], "year": i["year"],
+                        "journal": i["venue"] if isinstance(i["venue"], str) else i["venue"][0], "volume": i.get("volume"), "issue": i.get("number"), "pages": i["pages"], "doi": i.get("doi"), "url": i["url"]})
+    return rnd.sample(out, min(n, len(out)))
+
+
+def k10(topic, n):
+    r = get("https://sru.k10plus.de/opac-de-627", version="1.1", operation="searchRetrieve", recordSchema="marcxml", maximumRecords=100,
+            query=f'pica.tit="{topic}" and pica.spr=eng and pica.bbg=Aa*')
+    if not r:
+        return []
+    ns, out = {"m": "http://www.loc.gov/MARC21/slim"}, []
+    for rec in ET.fromstring(r).iter("{http://www.loc.gov/MARC21/slim}record"):
+        def f(tag, codes):
+            for d in rec.findall(f"m:datafield[@tag='{tag}']", ns):
+                v = [s.text for c in codes for s in d.findall(f"m:subfield[@code='{c}']", ns) if s.text]
+                if v:
+                    return v
+            return []
+        yr = re.search(r"(19|20)\d\d", " ".join(f("264", "c") + f("260", "c")))
+        author, title, pub = f("100", "a"), f("245", "a"), f("264", "b") + f("260", "b")
+        if author and title and yr and pub and int(yr[0]) >= 1980:
+            others = [s.text for d in rec.findall("m:datafield[@tag='700']", ns) for s in d.findall("m:subfield[@code='a']", ns)]
+            out.append({"src": "k10plus", "title": title[0].strip(" /:"), "subtitle": (f("245", "b") or [""])[0].strip(" /:"), "authors": author + others, "resp": f("245", "c"),
+                        "year": yr[0], "publisher": pub[0].strip(" ,:"), "edition": (f("250", "a") or [""])[0], "isbn": (f("020", "a") or [None])[0],
+                        "url": "https://kxp.k10plus.de/DB=2.1/PPNSET?PPN=" + rec.find("m:controlfield[@tag='001']", ns).text})
+    return rnd.sample(out, min(n, len(out)))
+
+
+def arxiv(q, n):
+    r = get("https://export.arxiv.org/api/query", search_query=f'all:"{q}"', start=rnd.randint(0, 100), max_results=30)
+    if not r:
+        return []
+    a = {"a": "http://www.w3.org/2005/Atom"}
+    out = [{"src": "arxiv", "title": " ".join(e.findtext("a:title", "", a).split()), "authors": [x.findtext("a:name", "", a) for x in e.findall("a:author", a)],
+            "year": e.findtext("a:published", "", a)[:4], "arxiv": re.sub(r"v\d+$", "", e.findtext("a:id", "", a).split("/abs/")[-1]), "url": e.findtext("a:id", "", a)}
+           for e in ET.fromstring(r).findall("a:entry", a)]
+    return rnd.sample(out, min(n, len(out)))
+
+
+pool = {k: [] for k in ("pubmed", "retracted", "doaj", "doaj_id", "dblp", "books", "arxiv")}
+for t in TOPICS:
+    for key, fn, arg, n in (("pubmed", pubmed, f'"{t}"[tiab] AND 2008:2023[dp] AND journal article[pt] AND english[la] NOT retracted publication[pt]', 5),
+                            ("doaj", doaj, f'bibjson.title:"{t}" AND NOT bibjson.journal.country:ID', 5), ("dblp", dblp, t, 6), ("books", k10, t, 4)):
+        try:
+            pool[key] += fn(arg, n)
+        except Exception as e:
+            print("FAILED", key, t, repr(e), file=sys.stderr)
+for t in TOPICS[:8]:
+    pool["arxiv"] += arxiv(t, 3)
+for t in ID_TOPICS:
+    pool["doaj_id"] += doaj(f"bibjson.title:{t} AND bibjson.journal.country:ID", 8)
+pool["retracted"] = pubmed('"retracted publication"[pt] AND 2006:2022[dp] AND english[la]', 30)
+print({k: len(v) for k, v in pool.items()}, file=sys.stderr)
+json.dump(pool, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
