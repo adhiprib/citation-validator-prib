@@ -46,7 +46,39 @@ journal. Frozen before the first run. Version 6e1d197 was sent to the live servi
   here, so this shows no harm but does not measure its benefit.
 - A list of about 48 references took 9 to 16 minutes without API keys.
 
-## Fifth set (`set5/`), 2026-12-25: the current figures
+## Sixth set (`set6/`), 2026-12-25: the current figures, version 1.1.0
+
+The released version 1.1.0 (tag `v1.1.0`, commit 5a6b1e3), new draw (seed 20261230), new invented references, no overlap with the earlier sets, answer keys
+committed before the run. 145 references put together like the fifth set, and 63 for single rules.
+
+| | set6, v1.1.0 | set5, 11456c6 |
+|---|---|---|
+| Invented or altered references that came out VERIFIED | 0 of 73 (CI 0-5%) | 0 of 75 |
+| VERIFIED references that were genuine and unaltered | 57 of 57 (CI 94-100%) | 56 of 56 |
+| Invented references caught | 25 of 30 (83%, CI 66-93%) | 25 of 30 |
+| Altered field named | 36 of 43 (84%, CI 70-92%) | 40 of 45 |
+| Retractions reported | 10 of 10 | 10 of 10 |
+| Genuine references VERIFIED | 49 of 60 (82%, CI 70-89%) | 46 of 60 |
+| Genuine references with a major mismatch | 2 of 60 | 6 of 60 |
+| Genuine references NOT_FOUND | 3 of 60 | 2 of 60 |
+
+**Two references were left out after the run.** vancouver R4 and R38 came out VERIFIED and were listed as altered, which would have made it 2 of 75. On reading them, both
+turned out to be unaltered: `build.py` drew a donor without a DOI for one and a donor from the same journal for the other. The reasons are in
+`set6/corrections.json`; the answer key is unchanged. The altered references of the sets 1, 2 and 5 were checked for the same fault and have none. `build.py` now
+prevents it for later sets.
+
+- The 5 invented references that were not caught are again the 5 Indonesian ones; they stay UNVERIFIABLE.
+- The 7 altered references whose field was not named are AMBIGUOUS.
+- All 10 retractions are reported; two of these papers also carry a major mismatch.
+- Replayed on the replies stored for set5, v1.1.0 verifies 50 of 60 genuine references and passes 0 of 75 bad ones.
+- The lists took about 3 to 4 minutes each this time.
+
+Rules for single cases: **9 of the 35 faulty references came out VERIFIED**, the same number as for 11456c6, again all with medium confidence and the wrong field named as
+not checked. They are 6 of 8 wrong journal names whose record has the journal in another script, and 3 of 9 wrong event names in a proceedings series. Wrong
+article numbers are now all reported (8 of 8; 11456c6: 6 of 8). Mixed titles 5 of 5 not VERIFIED; cut title with a wrong DOI 3 of 5 reported and 2 AMBIGUOUS, as those DOIs are not at Crossref or
+DataCite. Genuine papers from a proceedings series do worse: 5 of 9 get a major mismatch.
+
+## Fifth set (`set5/`), 2026-12-25
 
 Version 11456c6 (feature/word-output), new draw (seed 20261229), new invented references, no overlap with the earlier sets, answer keys committed before the run.
 145 references put together like the second set, and 62 for single rules.

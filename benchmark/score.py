@@ -39,12 +39,18 @@ def wilson(x, n, z=1.96):
 
 if __name__ == "__main__":
     key = json.loads((HERE / "answer_key.json").read_text(encoding="utf-8"))
+    fix = HERE / "corrections.json"  # entries that build.py failed to alter; the answer key itself stays as it was before the run
+    dropped = {(c["file"], c["id"]): c["reason"] for c in json.loads(fix.read_text(encoding="utf-8"))} if fix.exists() else {}
+    for (f, i), why in dropped.items():
+        print("left out:", f, i, why)
     res = {f: {r["id"]: r for r in json.loads((out / f / "audit.json").read_text(encoding="utf-8"))["results"]} for f in {k["file"] for k in key}}
     table, rows, integ = collections.defaultdict(collections.Counter), [], collections.defaultdict(collections.Counter)
     for k in key:
         r = res[k["file"]].get(k["id"])
         if not r or "".join(r["raw"].split()) != "".join(k["raw"].split()):
             sys.exit(f"{k['file']} {k['id']}: the extracted list does not line up with the answer key")
+        if (k["file"], k["id"]) in dropped:
+            continue
         v = verdict(k, r)
         table[k["class"], "all"][v] += 1
         table[k["class"], k["sub"]][v] += 1

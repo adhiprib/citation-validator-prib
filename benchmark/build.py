@@ -168,6 +168,8 @@ others = P["pubmed"][:]
 for i, kind in enumerate(KINDS):
     x, o = dict(base[i]), others[-1 - i]
     x["print_doi"] = kind == "doi" or i // 6 < 3
+    if HERE.name > "set6":  # in set6 two donors had no DOI or the same journal, so nothing was altered
+        o = next(d for d in others[::-1][i:] + others[::-1][:i] if d["doi"] and d["doi"] != x["doi"] and d["journal"].lower() != x["journal"].lower())
     true = {k: x.get(k) for k in ("year", "journal", "volume", "pages", "doi")} | {"first_author": x["people"][0][0]}
     if kind == "year":
         x["year"] = str(int(x["year"]) - rnd.choice([3, 4, 5]))
