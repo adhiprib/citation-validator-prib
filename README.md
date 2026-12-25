@@ -43,34 +43,36 @@ on 25 December 2026 (full report in [`examples/report_en.md`](examples/report_en
 
 **VERIFIED can be trusted fairly well. Any other status means "check this by hand", not "this is fake".**
 
-We tested the automatic audit on 145 references with known answers on 25 December 2026 (version 1.0.1). None of them had been used
-to improve the code:
+We tested the automatic audit on 145 references with known answers on 25 December 2026, with commit `11456c6`, shortly before
+version 1.1.0. None of the references had been used to improve the code:
 
 | What was tested | Result | 95% confidence interval |
 |---|---|---|
-| Invented or altered references that passed as VERIFIED | 1 of 75 | 0-7% |
-| VERIFIED results that were correct | 45 of 46 (98%) | 89-100% |
+| Invented or altered references that passed as VERIFIED | 0 of 75 | 0-5% |
+| VERIFIED results that were correct | 56 of 56 | 94-100% |
 | Invented references that were caught | 25 of 30 (83%) | 66-93% |
-| Altered references where the changed field was named | 36 of 45 (80%) | 66-89% |
+| Altered references where the changed field was named | 40 of 45 (89%) | 77-95% |
 | Retracted papers that were reported | 10 of 10 | 72-100% |
-| Genuine references that came out VERIFIED | 37 of 60 (62%) | 49-73% |
+| Genuine references that came out VERIFIED | 46 of 60 (77%) | 65-86% |
 
-The one that passed had a wrong volume. The official record has no volume, so there was nothing to compare. The report lists such fields as
-"not checked".
+**The 0 of 75 is not a guarantee.** In a second test with 35 faulty references that we made hard on purpose, 9 came out VERIFIED: wrong
+article numbers, conference names, and journals that the record names in another script. In all 9 the report named the wrong field as
+"not checked", so read that note as well as the status.
 
 What each status means for you:
 
 | Status | What to do |
 |---|---|
 | VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not checked"; look at it yourself. Whether it supports the claim is a separate check. |
-| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 7 of the 60 genuine references were flagged by mistake, often because a conference or book series is recorded under another name. |
-| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 6 of the 60 genuine references were. |
+| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 6 of the 60 genuine references were flagged by mistake. Five had the same cause, which has since been fixed. |
+| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 2 of the 60 genuine references were. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |
 
-- **Indonesian articles without a DOI:** the tool could not tell real ones from invented ones. All five invented Indonesian
-  references came out UNVERIFIABLE, as did five genuine ones. Look these up in GARUDA.
+- **Indonesian articles without a DOI:** the indexes alone often cannot settle these. In a separate test of 60, 7 of 22 genuine
+  references came out VERIFIED from the indexes, and 15 of 22 after the assistant had also searched the web. None of the 30 invented
+  ones and none of the 8 altered ones did. Without web search most of them stay UNVERIFIABLE; look those up in GARUDA.
 - **Limits of the test:** the groups are small, and one model (Claude) wrote all the invented references. Claim checking, SciSpace
-  and follow-up by hand were not tested, and OpenAlex and Semantic Scholar refused every request. Your field may give other figures.
+  and follow-up by hand were not part of the main test, and without a key OpenAlex and Semantic Scholar refused many requests. Your field may give other figures.
 - **Time:** a list of about 48 references took 9 to 16 minutes without API keys.
 
 Method, reference lists and answer key: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark).
