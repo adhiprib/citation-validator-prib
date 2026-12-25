@@ -1,0 +1,4336 @@
+[
+ {
+  "type": "article-journal",
+  "title": "Slip-corrected thermal transport in tapered submicron combustors",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2014.04.012",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U001"
+ },
+ {
+  "type": "article-journal",
+  "title": "Moment method for unsteady flows with heterogeneous condensation",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "Xisheng"
+   },
+   {
+    "family": "Cao",
+    "given": "Yun"
+   },
+   {
+    "family": "Xie",
+    "given": "Huyue"
+   },
+   {
+    "family": "Qin",
+    "given": "Fenghua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.01.006",
+  "volume": "146",
+  "page": "51-58",
+  "id": "U002"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pembobotan kebutuhan pelanggan untuk desain turbin mikrohidro menggunakan model Kano adaptif",
+  "author": [
+   {
+    "family": "Sutapa",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Wullur",
+    "given": "Magdalena"
+   },
+   {
+    "family": "Mustapa",
+    "given": "Mohammad Sukri Bin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.22.1.19-29",
+  "volume": "22",
+  "issue": "1",
+  "page": "19-29",
+  "id": "U003"
+ },
+ {
+  "type": "article-journal",
+  "title": "Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions",
+  "author": [
+   {
+    "family": "Seta",
+    "given": "Takeshi"
+   },
+   {
+    "family": "Uchiyama",
+    "given": "Tomomi"
+   },
+   {
+    "family": "Takano",
+    "given": "Noboru"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.09.012",
+  "volume": "159",
+  "page": "64-80",
+  "id": "U004"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump",
+  "author": [
+   {
+    "family": "Anggono",
+    "given": "Willyanto"
+   },
+   {
+    "family": "Febrian",
+    "given": "Ronaldo"
+   },
+   {
+    "family": "Hernando",
+    "given": "Ivan Christian"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.20.2.64-69",
+  "volume": "20",
+  "issue": "2",
+  "page": "64-69",
+  "id": "U005"
+ },
+ {
+  "type": "article-journal",
+  "title": "Inflow stabilization for hemodynamic simulations using Stokesian regions",
+  "author": [
+   {
+    "family": "Mansilla Alvarez",
+    "given": "L.A."
+   },
+   {
+    "family": "Feijóo",
+    "given": "R.A."
+   },
+   {
+    "family": "Blanco",
+    "given": "P.J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2024.113096",
+  "volume": "510",
+  "page": "113096",
+  "id": "U006"
+ },
+ {
+  "type": "article-journal",
+  "title": "An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2021.104999",
+  "volume": "226",
+  "page": "104999",
+  "id": "U007"
+ },
+ {
+  "type": "article-journal",
+  "title": "Slip-corrected thermal transport in tapered submicron combustors",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U008"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP: Hasil uji rendam selama 36 bulan di Laut Jawa",
+  "author": [
+   {
+    "family": "Fatmawati",
+    "given": "Sekar Alin"
+   },
+   {
+    "family": "Setiawan",
+    "given": "Ferry"
+   },
+   {
+    "family": "Wicaksono",
+    "given": "Dhimas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.2.51-63",
+  "volume": "21",
+  "issue": "2",
+  "page": "51-63",
+  "id": "U009"
+ },
+ {
+  "type": "article-journal",
+  "title": "Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies: Experimental verification in three acoustically stratified vessels",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112660",
+  "volume": "498",
+  "page": "112660",
+  "id": "U010"
+ },
+ {
+  "type": "article-journal",
+  "title": "Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan",
+  "author": [
+   {
+    "family": "Dewanto",
+    "given": "Joni"
+   },
+   {
+    "family": "Andreas Wijaya",
+    "given": "Andreas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.97-101",
+  "volume": "12",
+  "issue": "2",
+  "id": "U011"
+ },
+ {
+  "type": "article-journal",
+  "title": "Simulasi keretakan sambungan las pada poros penggerak traktor perkebunan",
+  "author": [
+   {
+    "family": "Harun",
+    "given": "Suryadiwansa"
+   },
+   {
+    "family": "Burhanuddin",
+    "given": "Yanuar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.109-118",
+  "volume": "12",
+  "issue": "2",
+  "id": "U012"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan",
+  "author": [
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Vincent",
+    "given": "Kresna"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   },
+   {
+    "family": "Jonoadji",
+    "given": "Ninuk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.39-43",
+  "volume": "18",
+  "issue": "2",
+  "page": "39-43",
+  "id": "U013"
+ },
+ {
+  "type": "article-journal",
+  "title": "An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints: Results from an offshore field campaign in the Java Sea",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2021.104999",
+  "volume": "226",
+  "page": "104999",
+  "id": "U014"
+ },
+ {
+  "type": "article-journal",
+  "title": "An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.111949",
+  "volume": "478",
+  "page": "111949",
+  "id": "U015"
+ },
+ {
+  "type": "article-journal",
+  "title": "Developing code-friendly variant of V2F turbulence model",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104346",
+  "volume": "196",
+  "page": "104346",
+  "id": "U016"
+ },
+ {
+  "type": "article-journal",
+  "title": "Kekuatan geser sambungan aluminium tembaga dengan penguat karbon dari tempurung kelapa",
+  "author": [
+   {
+    "family": "Fatmawati",
+    "given": "Sekar Alin"
+   },
+   {
+    "family": "Setiawan",
+    "given": "Ferry"
+   },
+   {
+    "family": "Wicaksono",
+    "given": "Dhimas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.2.51-63",
+  "volume": "21",
+  "issue": "2",
+  "page": "51-63",
+  "id": "U017"
+ },
+ {
+  "type": "article-journal",
+  "title": "Stokes buffer layers for pulse-wave reconstruction in branching arterial phantoms",
+  "author": [
+   {
+    "family": "Mansilla Alvarez",
+    "given": "L.A."
+   },
+   {
+    "family": "Feijóo",
+    "given": "R.A."
+   },
+   {
+    "family": "Blanco",
+    "given": "P.J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2024.113096",
+  "volume": "510",
+  "page": "113096",
+  "id": "U018"
+ },
+ {
+  "type": "article-journal",
+  "title": "Lattice wetting conditions for oblique contact lines on moving fins",
+  "author": [
+   {
+    "family": "Seta",
+    "given": "Takeshi"
+   },
+   {
+    "family": "Uchiyama",
+    "given": "Tomomi"
+   },
+   {
+    "family": "Takano",
+    "given": "Noboru"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.09.012",
+  "volume": "159",
+  "page": "64-80",
+  "id": "U019"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik",
+  "author": [
+   {
+    "family": "Alimin",
+    "given": "Roche"
+   },
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Saputra",
+    "given": "Andre"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.44-50",
+  "volume": "18",
+  "issue": "2",
+  "page": "44-50",
+  "id": "U020"
+ },
+ {
+  "type": "article-journal",
+  "title": "Curvilinear flood-wave transport over terraced channel beds with partial wetting",
+  "author": [
+   {
+    "family": "Borkor",
+    "given": "Reindorf Nartey"
+   },
+   {
+    "family": "Svärd",
+    "given": "Magnus"
+   },
+   {
+    "family": "Amoako-Yirenkyi",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2023.106136",
+  "volume": "269",
+  "page": "106136",
+  "id": "U021"
+ },
+ {
+  "type": "article-journal",
+  "title": "Developing code-friendly variant of V2F turbulence model: Experimental validation in offshore wind farms across Southeast Asia",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104346",
+  "volume": "196",
+  "page": "104346",
+  "id": "U022"
+ },
+ {
+  "type": "article-journal",
+  "title": "Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112660",
+  "volume": "498",
+  "page": "112660",
+  "id": "U023"
+ },
+ {
+  "type": "article-journal",
+  "title": "Inverse calibration of flexible baffles under vortex-induced thermal loading",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2021.104999",
+  "volume": "226",
+  "page": "104999",
+  "id": "U024"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan",
+  "author": [
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Vincent",
+    "given": "Kresna"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   },
+   {
+    "family": "Jonoadji",
+    "given": "Ninuk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.39-43",
+  "volume": "18",
+  "issue": "2",
+  "page": "39-43",
+  "id": "U025"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria",
+  "author": [
+   {
+    "family": "Sutapa",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Wullur",
+    "given": "Magdalena"
+   },
+   {
+    "family": "Mustapa",
+    "given": "Mohammad Sukri Bin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.22.1.19-29",
+  "volume": "22",
+  "issue": "1",
+  "page": "19-29",
+  "id": "U026"
+ },
+ {
+  "type": "article-journal",
+  "title": "An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "226",
+  "page": "104999",
+  "id": "U027"
+ },
+ {
+  "type": "article-journal",
+  "title": "An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio: Direct comparison with microgravity droplet experiments",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.111949",
+  "volume": "478",
+  "page": "111949",
+  "id": "U028"
+ },
+ {
+  "type": "article-journal",
+  "title": "Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model",
+  "author": [
+   {
+    "family": "Min",
+    "given": "Li"
+   },
+   {
+    "family": "Jingcong",
+    "given": "Huang"
+   },
+   {
+    "family": "Yang",
+    "given": "Zhang"
+   },
+   {
+    "family": "Yuan",
+    "given": "Wang"
+   },
+   {
+    "family": "Changsong",
+    "given": "Wu"
+   },
+   {
+    "family": "Lefeng",
+    "given": "Qu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104422",
+  "volume": "199",
+  "page": "104422",
+  "id": "U029"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik",
+  "author": [
+   {
+    "family": "Alimin",
+    "given": "Roche"
+   },
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Saputra",
+    "given": "Andre"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.44-50",
+  "volume": "18",
+  "issue": "2",
+  "page": "44-50",
+  "id": "U030"
+ },
+ {
+  "type": "article-journal",
+  "title": "An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112505",
+  "volume": "493",
+  "page": "112505",
+  "id": "U031"
+ },
+ {
+  "type": "article-journal",
+  "title": "Momentum-consistent drop tracking with compact interfacial difference stencils",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "478",
+  "page": "111949",
+  "id": "U032"
+ },
+ {
+  "type": "article-journal",
+  "title": "An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112505",
+  "volume": "493",
+  "page": "112505",
+  "id": "U033"
+ },
+ {
+  "type": "article-journal",
+  "title": "A reduced elliptic relaxation closure for inclined turbulent diffuser flows",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "196",
+  "page": "104346",
+  "id": "U034"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang: Penurunan emisi sebesar 75 persen pada mesin kapal",
+  "author": [
+   {
+    "family": "Sunoko",
+    "given": "Akka"
+   },
+   {
+    "family": "Witono",
+    "given": "Kris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.1.1-10",
+  "volume": "21",
+  "issue": "1",
+  "page": "1-10",
+  "id": "U035"
+ },
+ {
+  "type": "article-journal",
+  "title": "Inflow stabilization for hemodynamic simulations using Stokesian regions",
+  "author": [
+   {
+    "family": "Mansilla Alvarez",
+    "given": "L.A."
+   },
+   {
+    "family": "Feijóo",
+    "given": "R.A."
+   },
+   {
+    "family": "Blanco",
+    "given": "P.J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2024.113096",
+  "volume": "510",
+  "page": "113096",
+  "id": "U036"
+ },
+ {
+  "type": "article-journal",
+  "title": "Volume-constrained phase tracking in numerical models of evaporating films",
+  "author": [
+   {
+    "family": "Tavakoli",
+    "given": "Rouhollah"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2015.04.020",
+  "volume": "295",
+  "page": "355-378",
+  "id": "U037"
+ },
+ {
+  "type": "article-journal",
+  "title": "A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions: A 25 year river gauge validation in the Brantas basin",
+  "author": [
+   {
+    "family": "Borkor",
+    "given": "Reindorf Nartey"
+   },
+   {
+    "family": "Svärd",
+    "given": "Magnus"
+   },
+   {
+    "family": "Amoako-Yirenkyi",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2023.106136",
+  "volume": "269",
+  "page": "106136",
+  "id": "U038"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature rule based discovery of dynamics by data-driven denoising",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "486",
+  "page": "112102",
+  "id": "U039"
+ },
+ {
+  "type": "article-journal",
+  "title": "Jump–slip simulation technique for combustion in submicron tubes and submicron pores: A laboratory study of hydrogen enriched porous ceramic burners",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2014.04.012",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U040"
+ },
+ {
+  "type": "article-journal",
+  "title": "A reduced elliptic relaxation closure for inclined turbulent diffuser flows",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104346",
+  "volume": "196",
+  "page": "104346",
+  "id": "U041"
+ },
+ {
+  "type": "article-journal",
+  "title": "A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels: Clinical validation using 180 phase contrast MRI scans",
+  "author": [
+   {
+    "family": "Lucca",
+    "given": "A."
+   },
+   {
+    "family": "Busto",
+    "given": "S."
+   },
+   {
+    "family": "Müller",
+    "given": "L.O."
+   },
+   {
+    "family": "Toro",
+    "given": "E.F."
+   },
+   {
+    "family": "Dumbser",
+    "given": "M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112530",
+  "volume": "495",
+  "page": "112530",
+  "id": "U042"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang",
+  "author": [
+   {
+    "family": "Sunoko",
+    "given": "Akka"
+   },
+   {
+    "family": "Witono",
+    "given": "Kris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.1.1-10",
+  "volume": "21",
+  "issue": "1",
+  "page": "1-10",
+  "id": "U043"
+ },
+ {
+  "type": "article-journal",
+  "title": "Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "208",
+  "page": "104603",
+  "id": "U044"
+ },
+ {
+  "type": "article-journal",
+  "title": "Optimasi sudut difuser terhadap rasio entrainment ejektor air pada beban berubah",
+  "author": [
+   {
+    "family": "Anggono",
+    "given": "Willyanto"
+   },
+   {
+    "family": "Febrian",
+    "given": "Ronaldo"
+   },
+   {
+    "family": "Hernando",
+    "given": "Ivan Christian"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.20.2.64-69",
+  "volume": "20",
+  "issue": "2",
+  "page": "64-69",
+  "id": "U045"
+ },
+ {
+  "type": "article-journal",
+  "title": "Diagnosis getaran bantalan tirus pada kompresor udara berbasis transformasi wavelet diskret",
+  "author": [
+   {
+    "family": "Abidin",
+    "given": "Zainal"
+   },
+   {
+    "family": "Heryadi",
+    "given": "Budi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.13.1.43-48",
+  "volume": "13",
+  "issue": "1",
+  "id": "U046"
+ },
+ {
+  "type": "article-journal",
+  "title": "Kinerja generator hidrogen dengan pelat berlubang pada sepeda motor injeksi",
+  "author": [
+   {
+    "family": "Sunoko",
+    "given": "Akka"
+   },
+   {
+    "family": "Witono",
+    "given": "Kris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.1.1-10",
+  "volume": "21",
+  "issue": "1",
+  "page": "1-10",
+  "id": "U047"
+ },
+ {
+  "type": "article-journal",
+  "title": "Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting",
+  "author": [
+   {
+    "family": "Zulfia",
+    "given": "Anne"
+   },
+   {
+    "family": "Juwita",
+    "given": "Ratna"
+   },
+   {
+    "family": "Uliana",
+    "given": "Ari"
+   },
+   {
+    "family": "Jujur",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Raharjo",
+    "given": "Jarot"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.1.13-20",
+  "volume": "12",
+  "issue": "1",
+  "id": "U048"
+ },
+ {
+  "type": "article-journal",
+  "title": "A compact third-order gas dynamics scheme for rotating shock structures",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "281",
+  "page": "106370",
+  "id": "U049"
+ },
+ {
+  "type": "article-journal",
+  "title": "Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan",
+  "author": [
+   {
+    "family": "Dewanto",
+    "given": "Joni"
+   },
+   {
+    "family": "Andreas Wijaya",
+    "given": "Andreas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.97-101",
+  "volume": "12",
+  "issue": "2",
+  "id": "U050"
+ },
+ {
+  "type": "article-journal",
+  "title": "Wave reflection correction for tapered viscoelastic venous networks",
+  "author": [
+   {
+    "family": "Lucca",
+    "given": "A."
+   },
+   {
+    "family": "Busto",
+    "given": "S."
+   },
+   {
+    "family": "Müller",
+    "given": "L.O."
+   },
+   {
+    "family": "Toro",
+    "given": "E.F."
+   },
+   {
+    "family": "Dumbser",
+    "given": "M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112530",
+  "volume": "495",
+  "page": "112530",
+  "id": "U051"
+ },
+ {
+  "type": "article-journal",
+  "title": "Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2020.104603",
+  "volume": "208",
+  "page": "104603",
+  "id": "U052"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump: Konfirmasi eksperimental pada 24 fasilitas desalinasi",
+  "author": [
+   {
+    "family": "Anggono",
+    "given": "Willyanto"
+   },
+   {
+    "family": "Febrian",
+    "given": "Ronaldo"
+   },
+   {
+    "family": "Hernando",
+    "given": "Ivan Christian"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.20.2.64-69",
+  "volume": "20",
+  "issue": "2",
+  "page": "64-69",
+  "id": "U053"
+ },
+ {
+  "type": "article-journal",
+  "title": "Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model",
+  "author": [
+   {
+    "family": "Min",
+    "given": "Li"
+   },
+   {
+    "family": "Jingcong",
+    "given": "Huang"
+   },
+   {
+    "family": "Yang",
+    "given": "Zhang"
+   },
+   {
+    "family": "Yuan",
+    "given": "Wang"
+   },
+   {
+    "family": "Changsong",
+    "given": "Wu"
+   },
+   {
+    "family": "Lefeng",
+    "given": "Qu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104422",
+  "volume": "199",
+  "page": "104422",
+  "id": "U054"
+ },
+ {
+  "type": "article-journal",
+  "title": "Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system: A decade of groundwater observations in coastal aquifers",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "P."
+   },
+   {
+    "family": "Rodrigo",
+    "given": "C."
+   },
+   {
+    "family": "Gaspar",
+    "given": "F.J."
+   },
+   {
+    "family": "Oosterlee",
+    "given": "C.W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2017.09.062",
+  "volume": "353",
+  "page": "148-168",
+  "id": "U055"
+ },
+ {
+  "type": "article-journal",
+  "title": "Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan",
+  "author": [
+   {
+    "family": "Abidin",
+    "given": "Zainal"
+   },
+   {
+    "family": "Heryadi",
+    "given": "Budi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.13.1.43-48",
+  "volume": "13",
+  "issue": "1",
+  "id": "U056"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature rule based discovery of dynamics by data-driven denoising",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112102",
+  "volume": "486",
+  "page": "112102",
+  "id": "U057"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang",
+  "author": [
+   {
+    "family": "Sunoko",
+    "given": "Akka"
+   },
+   {
+    "family": "Witono",
+    "given": "Kris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.1.1-10",
+  "volume": "21",
+  "issue": "1",
+  "page": "1-10",
+  "id": "U058"
+ },
+ {
+  "type": "article-journal",
+  "title": "A finite volume algorithm for the dynamics of filaments, rods, and beams",
+  "author": [
+   {
+    "family": "Ryan",
+    "given": "Paul M."
+   },
+   {
+    "family": "Wolgemuth",
+    "given": "Charles W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2022.111375",
+  "volume": "466",
+  "page": "111375",
+  "id": "U059"
+ },
+ {
+  "type": "article-journal",
+  "title": "Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional: Validation against industrial casting measurements at twelve facilities",
+  "author": [
+   {
+    "family": "Tavakoli",
+    "given": "Rouhollah"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2015.04.020",
+  "volume": "295",
+  "page": "355-378",
+  "id": "U060"
+ },
+ {
+  "type": "article-journal",
+  "title": "A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels",
+  "author": [
+   {
+    "family": "Lucca",
+    "given": "A."
+   },
+   {
+    "family": "Busto",
+    "given": "S."
+   },
+   {
+    "family": "Müller",
+    "given": "L.O."
+   },
+   {
+    "family": "Toro",
+    "given": "E.F."
+   },
+   {
+    "family": "Dumbser",
+    "given": "M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112530",
+  "volume": "495",
+  "page": "112530",
+  "id": "U061"
+ },
+ {
+  "type": "article-journal",
+  "title": "A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions",
+  "author": [
+   {
+    "family": "Borkor",
+    "given": "Reindorf Nartey"
+   },
+   {
+    "family": "Svärd",
+    "given": "Magnus"
+   },
+   {
+    "family": "Amoako-Yirenkyi",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2023.106136",
+  "volume": "269",
+  "page": "106136",
+  "id": "U062"
+ },
+ {
+  "type": "article-journal",
+  "title": "Particle splitting for low-variance transport in rotating annular cavities",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U063"
+ },
+ {
+  "type": "article-journal",
+  "title": "Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional",
+  "author": [
+   {
+    "family": "Tavakoli",
+    "given": "Rouhollah"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2015.04.020",
+  "volume": "295",
+  "page": "355-378",
+  "id": "U064"
+ },
+ {
+  "type": "article-journal",
+  "title": "The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations: A comparison with industrial steam turbine measurements",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Qingsheng"
+   },
+   {
+    "family": "Liu",
+    "given": "Youqiong"
+   },
+   {
+    "family": "Feng",
+    "given": "Jianhu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104266",
+  "volume": "192",
+  "page": "104266",
+  "id": "U065"
+ },
+ {
+  "type": "article-journal",
+  "title": "Transient growth of thermally triggered interface instabilities in soft laminates",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2020.104603",
+  "volume": "208",
+  "page": "104603",
+  "id": "U066"
+ },
+ {
+  "type": "article-journal",
+  "title": "Adaptive pressure splitting for transonic jets over coated plates",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "493",
+  "page": "112505",
+  "id": "U067"
+ },
+ {
+  "type": "article-journal",
+  "title": "Transient growth of thermally triggered interface instabilities in soft laminates",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "208",
+  "page": "104603",
+  "id": "U068"
+ },
+ {
+  "type": "article-journal",
+  "title": "A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels",
+  "author": [
+   {
+    "family": "Lucca",
+    "given": "A."
+   },
+   {
+    "family": "Busto",
+    "given": "S."
+   },
+   {
+    "family": "Müller",
+    "given": "L.O."
+   },
+   {
+    "family": "Toro",
+    "given": "E.F."
+   },
+   {
+    "family": "Dumbser",
+    "given": "M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112530",
+  "volume": "495",
+  "page": "112530",
+  "id": "U069"
+ },
+ {
+  "type": "article-journal",
+  "title": "Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids: Validation against high speed impact tests in copper foils",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2020.104603",
+  "volume": "208",
+  "page": "104603",
+  "id": "U070"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature rule based discovery of dynamics by data-driven denoising",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112102",
+  "volume": "486",
+  "page": "112102",
+  "id": "U071"
+ },
+ {
+  "type": "article-journal",
+  "title": "Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "P."
+   },
+   {
+    "family": "Rodrigo",
+    "given": "C."
+   },
+   {
+    "family": "Gaspar",
+    "given": "F.J."
+   },
+   {
+    "family": "Oosterlee",
+    "given": "C.W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2017.09.062",
+  "volume": "353",
+  "page": "148-168",
+  "id": "U072"
+ },
+ {
+  "type": "article-journal",
+  "title": "A finite volume algorithm for the dynamics of filaments, rods, and beams",
+  "author": [
+   {
+    "family": "Ryan",
+    "given": "Paul M."
+   },
+   {
+    "family": "Wolgemuth",
+    "given": "Charles W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2022.111375",
+  "volume": "466",
+  "page": "111375",
+  "id": "U073"
+ },
+ {
+  "type": "article-journal",
+  "title": "Jump–slip simulation technique for combustion in submicron tubes and submicron pores",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2014.04.012",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U074"
+ },
+ {
+  "type": "article-journal",
+  "title": "An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "478",
+  "page": "111949",
+  "id": "U075"
+ },
+ {
+  "type": "article-journal",
+  "title": "Variance reduction method for particle transport equation in spherical geometry: A benchmark involving eight independent particle tracking codes",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2018.02.015",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U076"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump",
+  "author": [
+   {
+    "family": "Anggono",
+    "given": "Willyanto"
+   },
+   {
+    "family": "Febrian",
+    "given": "Ronaldo"
+   },
+   {
+    "family": "Hernando",
+    "given": "Ivan Christian"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.20.2.64-69",
+  "volume": "20",
+  "issue": "2",
+  "page": "64-69",
+  "id": "U077"
+ },
+ {
+  "type": "article-journal",
+  "title": "Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional",
+  "author": [
+   {
+    "family": "Tavakoli",
+    "given": "Rouhollah"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2015.04.020",
+  "volume": "295",
+  "page": "355-378",
+  "id": "U078"
+ },
+ {
+  "type": "article-journal",
+  "title": "Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model: Clinical measurements from 250 coronary artery reconstructions",
+  "author": [
+   {
+    "family": "Min",
+    "given": "Li"
+   },
+   {
+    "family": "Jingcong",
+    "given": "Huang"
+   },
+   {
+    "family": "Yang",
+    "given": "Zhang"
+   },
+   {
+    "family": "Yuan",
+    "given": "Wang"
+   },
+   {
+    "family": "Changsong",
+    "given": "Wu"
+   },
+   {
+    "family": "Lefeng",
+    "given": "Qu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104422",
+  "volume": "199",
+  "page": "104422",
+  "id": "U079"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP",
+  "author": [
+   {
+    "family": "Fatmawati",
+    "given": "Sekar Alin"
+   },
+   {
+    "family": "Setiawan",
+    "given": "Ferry"
+   },
+   {
+    "family": "Wicaksono",
+    "given": "Dhimas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.2.51-63",
+  "volume": "21",
+  "issue": "2",
+  "page": "51-63",
+  "id": "U080"
+ },
+ {
+  "type": "article-journal",
+  "title": "Optimasi sensor getaran untuk pengaktifan pintu belakang kendaraan di medan berat",
+  "author": [
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Vincent",
+    "given": "Kresna"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   },
+   {
+    "family": "Jonoadji",
+    "given": "Ninuk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.39-43",
+  "volume": "18",
+  "issue": "2",
+  "page": "39-43",
+  "id": "U081"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga: Pengujian umur lelah pada 90 traktor di Jawa Timur",
+  "author": [
+   {
+    "family": "Harun",
+    "given": "Suryadiwansa"
+   },
+   {
+    "family": "Burhanuddin",
+    "given": "Yanuar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.109-118",
+  "volume": "12",
+  "issue": "2",
+  "id": "U082"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria: Validasi pada 60 industri manufaktur nasional",
+  "author": [
+   {
+    "family": "Sutapa",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Wullur",
+    "given": "Magdalena"
+   },
+   {
+    "family": "Mustapa",
+    "given": "Mohammad Sukri Bin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.22.1.19-29",
+  "volume": "22",
+  "issue": "1",
+  "page": "19-29",
+  "id": "U083"
+ },
+ {
+  "type": "article-journal",
+  "title": "Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "P."
+   },
+   {
+    "family": "Rodrigo",
+    "given": "C."
+   },
+   {
+    "family": "Gaspar",
+    "given": "F.J."
+   },
+   {
+    "family": "Oosterlee",
+    "given": "C.W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2017.09.062",
+  "volume": "353",
+  "page": "148-168",
+  "id": "U084"
+ },
+ {
+  "type": "article-journal",
+  "title": "Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "498",
+  "page": "112660",
+  "id": "U085"
+ },
+ {
+  "type": "article-journal",
+  "title": "The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Qingsheng"
+   },
+   {
+    "family": "Liu",
+    "given": "Youqiong"
+   },
+   {
+    "family": "Feng",
+    "given": "Jianhu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104266",
+  "volume": "192",
+  "page": "104266",
+  "id": "U086"
+ },
+ {
+  "type": "article-journal",
+  "title": "Wall traction reconstruction on rough lattice surfaces using directional normals",
+  "author": [
+   {
+    "family": "Min",
+    "given": "Li"
+   },
+   {
+    "family": "Jingcong",
+    "given": "Huang"
+   },
+   {
+    "family": "Yang",
+    "given": "Zhang"
+   },
+   {
+    "family": "Yuan",
+    "given": "Wang"
+   },
+   {
+    "family": "Changsong",
+    "given": "Wu"
+   },
+   {
+    "family": "Lefeng",
+    "given": "Qu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104422",
+  "volume": "199",
+  "page": "104422",
+  "id": "U087"
+ },
+ {
+  "type": "article-journal",
+  "title": "Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting: Perbandingan hasil uji dari delapan pabrik pengecoran",
+  "author": [
+   {
+    "family": "Zulfia",
+    "given": "Anne"
+   },
+   {
+    "family": "Juwita",
+    "given": "Ratna"
+   },
+   {
+    "family": "Uliana",
+    "given": "Ari"
+   },
+   {
+    "family": "Jujur",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Raharjo",
+    "given": "Jarot"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.1.13-20",
+  "volume": "12",
+  "issue": "1",
+  "id": "U088"
+ },
+ {
+  "type": "article-journal",
+  "title": "Jump–slip simulation technique for combustion in submicron tubes and submicron pores",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2014.04.012",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U089"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik: Uji jalan pada 500 kendaraan di Surabaya",
+  "author": [
+   {
+    "family": "Alimin",
+    "given": "Roche"
+   },
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Saputra",
+    "given": "Andre"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.44-50",
+  "volume": "18",
+  "issue": "2",
+  "page": "44-50",
+  "id": "U090"
+ },
+ {
+  "type": "article-journal",
+  "title": "The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Qingsheng"
+   },
+   {
+    "family": "Liu",
+    "given": "Youqiong"
+   },
+   {
+    "family": "Feng",
+    "given": "Jianhu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104266",
+  "volume": "192",
+  "page": "104266",
+  "id": "U091"
+ },
+ {
+  "type": "article-journal",
+  "title": "Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids",
+  "author": [
+   {
+    "family": "Luttwak",
+    "given": "Gabi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2020.104603",
+  "volume": "208",
+  "page": "104603",
+  "id": "U092"
+ },
+ {
+  "type": "article-journal",
+  "title": "An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2021.104999",
+  "volume": "226",
+  "page": "104999",
+  "id": "U093"
+ },
+ {
+  "type": "article-journal",
+  "title": "Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan",
+  "author": [
+   {
+    "family": "Abidin",
+    "given": "Zainal"
+   },
+   {
+    "family": "Heryadi",
+    "given": "Budi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.13.1.43-48",
+  "volume": "13",
+  "issue": "1",
+  "id": "U094"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature rule based discovery of dynamics by data-driven denoising: An experimental validation across 26 independent wake datasets",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112102",
+  "volume": "486",
+  "page": "112102",
+  "id": "U095"
+ },
+ {
+  "type": "article-journal",
+  "title": "Karakterisasi porositas paduan aluminium daur ulang setelah pengecoran cetak miring",
+  "author": [
+   {
+    "family": "Zulfia",
+    "given": "Anne"
+   },
+   {
+    "family": "Juwita",
+    "given": "Ratna"
+   },
+   {
+    "family": "Uliana",
+    "given": "Ari"
+   },
+   {
+    "family": "Jujur",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Raharjo",
+    "given": "Jarot"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.1.13-20",
+  "volume": "12",
+  "issue": "1",
+  "id": "U096"
+ },
+ {
+  "type": "article-journal",
+  "title": "A conservative immersed filament solver for oscillatory cooling channels",
+  "author": [
+   {
+    "family": "Ryan",
+    "given": "Paul M."
+   },
+   {
+    "family": "Wolgemuth",
+    "given": "Charles W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2022.111375",
+  "volume": "466",
+  "page": "111375",
+  "id": "U097"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature-aware neural reconstruction of intermittent vortex wakes in ribbed ducts",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112102",
+  "volume": "486",
+  "page": "112102",
+  "id": "U098"
+ },
+ {
+  "type": "article-journal",
+  "title": "Condensation moment closure for unsteady flow through cooled microvalves",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "Xisheng"
+   },
+   {
+    "family": "Cao",
+    "given": "Yun"
+   },
+   {
+    "family": "Xie",
+    "given": "Huyue"
+   },
+   {
+    "family": "Qin",
+    "given": "Fenghua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.01.006",
+  "volume": "146",
+  "page": "51-58",
+  "id": "U099"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP",
+  "author": [
+   {
+    "family": "Fatmawati",
+    "given": "Sekar Alin"
+   },
+   {
+    "family": "Setiawan",
+    "given": "Ferry"
+   },
+   {
+    "family": "Wicaksono",
+    "given": "Dhimas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.21.2.51-63",
+  "volume": "21",
+  "issue": "2",
+  "page": "51-63",
+  "id": "U100"
+ },
+ {
+  "type": "article-journal",
+  "title": "Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting",
+  "author": [
+   {
+    "family": "Zulfia",
+    "given": "Anne"
+   },
+   {
+    "family": "Juwita",
+    "given": "Ratna"
+   },
+   {
+    "family": "Uliana",
+    "given": "Ari"
+   },
+   {
+    "family": "Jujur",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Raharjo",
+    "given": "Jarot"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.1.13-20",
+  "volume": "12",
+  "issue": "1",
+  "id": "U101"
+ },
+ {
+  "type": "article-journal",
+  "title": "Inverse calibration of flexible baffles under vortex-induced thermal loading",
+  "author": [
+   {
+    "family": "Chirco",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Manservisi",
+    "given": "Sandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "226",
+  "page": "104999",
+  "id": "U102"
+ },
+ {
+  "type": "article-journal",
+  "title": "Moment method for unsteady flows with heterogeneous condensation",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "Xisheng"
+   },
+   {
+    "family": "Cao",
+    "given": "Yun"
+   },
+   {
+    "family": "Xie",
+    "given": "Huyue"
+   },
+   {
+    "family": "Qin",
+    "given": "Fenghua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.01.006",
+  "volume": "146",
+  "page": "51-58",
+  "id": "U103"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga",
+  "author": [
+   {
+    "family": "Harun",
+    "given": "Suryadiwansa"
+   },
+   {
+    "family": "Burhanuddin",
+    "given": "Yanuar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.109-118",
+  "volume": "12",
+  "issue": "2",
+  "id": "U104"
+ },
+ {
+  "type": "article-journal",
+  "title": "Jump–slip simulation technique for combustion in submicron tubes and submicron pores",
+  "author": [
+   {
+    "family": "Markov",
+    "given": "A.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "99",
+  "page": "83-92",
+  "id": "U105"
+ },
+ {
+  "type": "article-journal",
+  "title": "An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "493",
+  "page": "112505",
+  "id": "U106"
+ },
+ {
+  "type": "article-journal",
+  "title": "Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan: Evaluasi 300 kendaraan pada jalur pegunungan",
+  "author": [
+   {
+    "family": "Dewanto",
+    "given": "Joni"
+   },
+   {
+    "family": "Andreas Wijaya",
+    "given": "Andreas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.97-101",
+  "volume": "12",
+  "issue": "2",
+  "id": "U107"
+ },
+ {
+  "type": "article-journal",
+  "title": "Developing code-friendly variant of V2F turbulence model",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104346",
+  "volume": "196",
+  "page": "104346",
+  "id": "U108"
+ },
+ {
+  "type": "article-journal",
+  "title": "Entropy-preserving interface reconstruction in collapsing vapour cavities",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Qingsheng"
+   },
+   {
+    "family": "Liu",
+    "given": "Youqiong"
+   },
+   {
+    "family": "Feng",
+    "given": "Jianhu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2019.104266",
+  "volume": "192",
+  "page": "104266",
+  "id": "U109"
+ },
+ {
+  "type": "article-journal",
+  "title": "A finite volume algorithm for the dynamics of filaments, rods, and beams: Wind tunnel measurements of flexible offshore cables",
+  "author": [
+   {
+    "family": "Ryan",
+    "given": "Paul M."
+   },
+   {
+    "family": "Wolgemuth",
+    "given": "Charles W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2022.111375",
+  "volume": "466",
+  "page": "111375",
+  "id": "U110"
+ },
+ {
+  "type": "article-journal",
+  "title": "Inflow stabilization for hemodynamic simulations using Stokesian regions: A multicentre study of 420 patient-specific arterial models",
+  "author": [
+   {
+    "family": "Mansilla Alvarez",
+    "given": "L.A."
+   },
+   {
+    "family": "Feijóo",
+    "given": "R.A."
+   },
+   {
+    "family": "Blanco",
+    "given": "P.J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2024.113096",
+  "volume": "510",
+  "page": "113096",
+  "id": "U111"
+ },
+ {
+  "type": "article-journal",
+  "title": "Partitioned multigrid coupling for seepage under pulsatile pressure loads",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "P."
+   },
+   {
+    "family": "Rodrigo",
+    "given": "C."
+   },
+   {
+    "family": "Gaspar",
+    "given": "F.J."
+   },
+   {
+    "family": "Oosterlee",
+    "given": "C.W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2017.09.062",
+  "volume": "353",
+  "page": "148-168",
+  "id": "U112"
+ },
+ {
+  "type": "article-journal",
+  "title": "Momentum-consistent drop tracking with compact interfacial difference stencils",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.111949",
+  "volume": "478",
+  "page": "111949",
+  "id": "U113"
+ },
+ {
+  "type": "article-journal",
+  "title": "Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions",
+  "author": [
+   {
+    "family": "Seta",
+    "given": "Takeshi"
+   },
+   {
+    "family": "Uchiyama",
+    "given": "Tomomi"
+   },
+   {
+    "family": "Takano",
+    "given": "Noboru"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.09.012",
+  "volume": "159",
+  "page": "64-80",
+  "id": "U114"
+ },
+ {
+  "type": "article-journal",
+  "title": "Performa termal rem cakram beralur spiral pada kendaraan listrik roda tiga",
+  "author": [
+   {
+    "family": "Dewanto",
+    "given": "Joni"
+   },
+   {
+    "family": "Andreas Wijaya",
+    "given": "Andreas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.97-101",
+  "volume": "12",
+  "issue": "2",
+  "id": "U115"
+ },
+ {
+  "type": "article-journal",
+  "title": "A compact third-order gas dynamics scheme for rotating shock structures",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2024.106370",
+  "volume": "281",
+  "page": "106370",
+  "id": "U116"
+ },
+ {
+  "type": "article-journal",
+  "title": "Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2024.106370",
+  "volume": "281",
+  "page": "106370",
+  "id": "U117"
+ },
+ {
+  "type": "article-journal",
+  "title": "Moment method for unsteady flows with heterogeneous condensation: A field study of seven Indonesian geothermal power plants",
+  "author": [
+   {
+    "family": "Luo",
+    "given": "Xisheng"
+   },
+   {
+    "family": "Cao",
+    "given": "Yun"
+   },
+   {
+    "family": "Xie",
+    "given": "Huyue"
+   },
+   {
+    "family": "Qin",
+    "given": "Fenghua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.01.006",
+  "volume": "146",
+  "page": "51-58",
+  "id": "U118"
+ },
+ {
+  "type": "article-journal",
+  "title": "An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows: A comparison with flight measurements from five supersonic aircraft",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112505",
+  "volume": "493",
+  "page": "112505",
+  "id": "U119"
+ },
+ {
+  "type": "article-journal",
+  "title": "Adaptive pressure splitting for transonic jets over coated plates",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Lijun"
+   },
+   {
+    "family": "Tan",
+    "given": "Shide"
+   },
+   {
+    "family": "Li",
+    "given": "Long"
+   },
+   {
+    "family": "Yuan",
+    "given": "Haizhuan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112505",
+  "volume": "493",
+  "page": "112505",
+  "id": "U120"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan: Validasi lapangan selama lima tahun",
+  "author": [
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Vincent",
+    "given": "Kresna"
+   },
+   {
+    "family": "Sutrisno",
+    "given": "Teng"
+   },
+   {
+    "family": "Jonoadji",
+    "given": "Ninuk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.39-43",
+  "volume": "18",
+  "issue": "2",
+  "page": "39-43",
+  "id": "U121"
+ },
+ {
+  "type": "article-journal",
+  "title": "Variance reduction method for particle transport equation in spherical geometry",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2018.02.015",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U122"
+ },
+ {
+  "type": "article-journal",
+  "title": "Developing code-friendly variant of V2F turbulence model",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "M.M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "196",
+  "page": "104346",
+  "id": "U123"
+ },
+ {
+  "type": "article-journal",
+  "title": "Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112660",
+  "volume": "498",
+  "page": "112660",
+  "id": "U124"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria",
+  "author": [
+   {
+    "family": "Sutapa",
+    "given": "I Nyoman"
+   },
+   {
+    "family": "Wullur",
+    "given": "Magdalena"
+   },
+   {
+    "family": "Mustapa",
+    "given": "Mohammad Sukri Bin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.22.1.19-29",
+  "volume": "22",
+  "issue": "1",
+  "page": "19-29",
+  "id": "U125"
+ },
+ {
+  "type": "article-journal",
+  "title": "Variance reduction method for particle transport equation in spherical geometry",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U126"
+ },
+ {
+  "type": "article-journal",
+  "title": "Far-field source localization inside thermally stratified spherical cavities",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.112660",
+  "volume": "498",
+  "page": "112660",
+  "id": "U127"
+ },
+ {
+  "type": "article-journal",
+  "title": "Far-field source localization inside thermally stratified spherical cavities",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jialei"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaodong"
+   },
+   {
+    "family": "Shi",
+    "given": "Qingxiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "498",
+  "page": "112660",
+  "id": "U128"
+ },
+ {
+  "type": "article-journal",
+  "title": "Particle splitting for low-variance transport in rotating annular cavities",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2018.02.015",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U129"
+ },
+ {
+  "type": "article-journal",
+  "title": "Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux: Shock tube validation for twelve refrigerant mixtures",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2024.106370",
+  "volume": "281",
+  "page": "106370",
+  "id": "U130"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga",
+  "author": [
+   {
+    "family": "Harun",
+    "given": "Suryadiwansa"
+   },
+   {
+    "family": "Burhanuddin",
+    "given": "Yanuar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.12.2.109-118",
+  "volume": "12",
+  "issue": "2",
+  "id": "U131"
+ },
+ {
+  "type": "article-journal",
+  "title": "An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Xin"
+   },
+   {
+    "family": "Luo",
+    "given": "Min"
+   },
+   {
+    "family": "Karunarathna",
+    "given": "Harshinie"
+   },
+   {
+    "family": "Reeve",
+    "given": "Dominic E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2023.111949",
+  "volume": "478",
+  "page": "111949",
+  "id": "U132"
+ },
+ {
+  "type": "article-journal",
+  "title": "Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions: Experimental contact angle data for six nanostructured coatings",
+  "author": [
+   {
+    "family": "Seta",
+    "given": "Takeshi"
+   },
+   {
+    "family": "Uchiyama",
+    "given": "Tomomi"
+   },
+   {
+    "family": "Takano",
+    "given": "Noboru"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2017.09.012",
+  "volume": "159",
+  "page": "64-80",
+  "id": "U133"
+ },
+ {
+  "type": "article-journal",
+  "title": "Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2024.106370",
+  "volume": "281",
+  "page": "106370",
+  "id": "U134"
+ },
+ {
+  "type": "article-journal",
+  "title": "Variance reduction method for particle transport equation in spherical geometry",
+  "author": [
+   {
+    "family": "Blanc",
+    "given": "X."
+   },
+   {
+    "family": "Bordin",
+    "given": "C."
+   },
+   {
+    "family": "Kluth",
+    "given": "G."
+   },
+   {
+    "family": "Samba",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "DOI": "10.1016/j.jcp.2018.02.015",
+  "volume": "364",
+  "page": "274-297",
+  "id": "U135"
+ },
+ {
+  "type": "article-journal",
+  "title": "Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Bao-Shan"
+   },
+   {
+    "family": "Garg",
+    "given": "Naveen Kumar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "volume": "281",
+  "page": "106370",
+  "id": "U136"
+ },
+ {
+  "type": "article-journal",
+  "title": "Pengaruh distribusi torsi adaptif terhadap efisiensi kendaraan listrik di jalan menanjak",
+  "author": [
+   {
+    "family": "Alimin",
+    "given": "Roche"
+   },
+   {
+    "family": "Siahaan",
+    "given": "Ian Hardianto"
+   },
+   {
+    "family": "Saputra",
+    "given": "Andre"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.18.2.44-50",
+  "volume": "18",
+  "issue": "2",
+  "page": "44-50",
+  "id": "U137"
+ },
+ {
+  "type": "article-journal",
+  "title": "A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions",
+  "author": [
+   {
+    "family": "Borkor",
+    "given": "Reindorf Nartey"
+   },
+   {
+    "family": "Svärd",
+    "given": "Magnus"
+   },
+   {
+    "family": "Amoako-Yirenkyi",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Computers & Fluids",
+  "DOI": "10.1016/j.compfluid.2023.106136",
+  "volume": "269",
+  "page": "106136",
+  "id": "U138"
+ },
+ {
+  "type": "article-journal",
+  "title": "Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan: Uji operasi pada 320 pompa sentrifugal",
+  "author": [
+   {
+    "family": "Abidin",
+    "given": "Zainal"
+   },
+   {
+    "family": "Heryadi",
+    "given": "Budi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Jurnal Teknik Mesin",
+  "DOI": "10.9744/jtm.13.1.43-48",
+  "volume": "13",
+  "issue": "1",
+  "id": "U139"
+ },
+ {
+  "type": "article-journal",
+  "title": "Quadrature-aware neural reconstruction of intermittent vortex wakes in ribbed ducts",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Yiqi"
+   },
+   {
+    "family": "Ng",
+    "given": "Michael K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Computational Physics",
+  "volume": "486",
+  "page": "112102",
+  "id": "U140"
+ },
+ {
+  "type": "article-journal",
+  "id": "U141",
+  "title": "Unsteady pressure recovery in petal shaped ejectors for floating desalination units",
+  "author": [
+   {
+    "family": "Terravik",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "International Journal of Thermal Circuit Experiments",
+  "volume": "3",
+  "page": "39-50"
+ },
+ {
+  "type": "article-journal",
+  "id": "U142",
+  "title": "Adaptive triangular fin spacing for phase change batteries in tropical delivery scooters",
+  "author": [
+   {
+    "family": "Miralston",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "International Journal of Thermal Circuit Experiments",
+  "volume": "4",
+  "page": "40-51"
+ },
+ {
+  "type": "article-journal",
+  "id": "U143",
+  "title": "Stratified vortex trapping for passive cooling of microchannel inverter housings",
+  "author": [
+   {
+    "family": "Rondesk",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "International Journal of Thermal Circuit Experiments",
+  "volume": "5",
+  "page": "41-52"
+ },
+ {
+  "type": "article-journal",
+  "id": "U144",
+  "title": "Pulsatile copper nanofluid transport through herringbone printed solar collectors",
+  "author": [
+   {
+    "family": "Mirevson",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "International Journal of Thermal Circuit Experiments",
+  "volume": "6",
+  "page": "42-53"
+ },
+ {
+  "type": "article-journal",
+  "id": "U145",
+  "title": "Acoustic slip boundary correction in liquid cooled radial turbomachinery seals",
+  "author": [
+   {
+    "family": "Veldorin",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "International Journal of Thermal Circuit Experiments",
+  "volume": "7",
+  "page": "43-54"
+ },
+ {
+  "type": "article-journal",
+  "id": "U146",
+  "title": "Pengaruh alur sisik kelor terhadap penurunan tekanan pada pendingin baterai sepeda listrik",
+  "author": [
+   {
+    "family": "Wiradanu",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Jurnal Rekayasa Konveksi dan Aliran Terapan",
+  "volume": "8",
+  "page": "44-55"
+ },
+ {
+  "type": "article-journal",
+  "id": "U147",
+  "title": "Analisis lonjakan suhu pada rumah bantalan turbin pikohidro dengan pelumas berbasis biji salak",
+  "author": [
+   {
+    "family": "Sindukarsa",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Jurnal Rekayasa Konveksi dan Aliran Terapan",
+  "volume": "9",
+  "page": "45-56"
+ },
+ {
+  "type": "article-journal",
+  "id": "U148",
+  "title": "Optimasi geometri sirip dimple terpilin untuk kolektor panas pada pengering porang",
+  "author": [
+   {
+    "family": "Kartayudha",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Jurnal Rekayasa Konveksi dan Aliran Terapan",
+  "volume": "10",
+  "page": "46-57"
+ },
+ {
+  "type": "article-journal",
+  "id": "U149",
+  "title": "Studi perpindahan panas pada pipa lengkung berselubung serat aren dengan aliran berdenyut",
+  "author": [
+   {
+    "family": "Prawinata",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Jurnal Rekayasa Konveksi dan Aliran Terapan",
+  "volume": "11",
+  "page": "47-58"
+ },
+ {
+  "type": "article-journal",
+  "id": "U150",
+  "title": "Validasi aliran dua fase pada ejektor bertingkat untuk pendingin ruang berbahan sekam",
+  "author": [
+   {
+    "family": "Bimantoro",
+    "given": "R. T."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Jurnal Rekayasa Konveksi dan Aliran Terapan",
+  "volume": "12",
+  "page": "48-59"
+ }
+]

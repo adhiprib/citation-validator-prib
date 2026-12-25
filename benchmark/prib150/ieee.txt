@@ -1,0 +1,299 @@
+[1] A. A. Markov, “Slip-corrected thermal transport in tapered submicron combustors,” *Computers & Fluids*, vol. 99, pp. 83–92, 2014, doi: 10.1016/j.compfluid.2014.04.012.
+
+[2] X. Luo, Y. Cao, H. Xie, and F. Qin, “Moment method for unsteady flows with heterogeneous condensation,” *Computers & Fluids*, vol. 146, pp. 51–58, 2017, doi: 10.1016/j.compfluid.2017.01.006.
+
+[3] I. N. Sutapa, M. Wullur, and M. S. B. Mustapa, “Pembobotan kebutuhan pelanggan untuk desain turbin mikrohidro menggunakan model Kano adaptif,” *Jurnal Teknik Mesin*, vol. 22, no. 1, pp. 19–29, 2025, doi: 10.9744/jtm.22.1.19-29.
+
+[4] T. Seta, T. Uchiyama, and N. Takano, “Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions,” *Computers & Fluids*, vol. 159, pp. 64–80, 2014, doi: 10.1016/j.compfluid.2017.09.012.
+
+[5] W. Anggono, R. Febrian, I. C. Hernando, and T. Sutrisno, “Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump,” *Jurnal Teknik Mesin*, vol. 20, no. 2, pp. 64–69, 2020, doi: 10.9744/jtm.20.2.64-69.
+
+[6] L. A. Mansilla Alvarez, R. A. Feijóo, and P. J. Blanco, “Inflow stabilization for hemodynamic simulations using Stokesian regions,” *Journal of Computational Physics*, vol. 510, p. 113096, 2024, doi: 10.1016/j.jcp.2024.113096.
+
+[7] L. Chirco and S. Manservisi, “An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints,” *Computers & Fluids*, vol. 226, p. 104999, 2021, doi: 10.1016/j.compfluid.2021.104999.
+
+[8] A. A. Markov, “Slip-corrected thermal transport in tapered submicron combustors,” *Computers & Fluids*, vol. 99, pp. 83–92, 2014.
+
+[9] S. A. Fatmawati, F. Setiawan, and D. Wicaksono, “Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP: Hasil uji rendam selama 36 bulan di Laut Jawa,” *Jurnal Teknik Mesin*, vol. 21, no. 2, pp. 51–63, 2024, doi: 10.9744/jtm.21.2.51-63.
+
+[10] J. Li, X. Liu, and Q. Shi, “Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies: Experimental verification in three acoustically stratified vessels,” *Journal of Computational Physics*, vol. 498, p. 112660, 2024, doi: 10.1016/j.jcp.2023.112660.
+
+[11] J. Dewanto and A. Andreas Wijaya, “Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2008, doi: 10.9744/jtm.12.2.97-101.
+
+[12] S. Harun and Y. Burhanuddin, “Simulasi keretakan sambungan las pada poros penggerak traktor perkebunan,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.109-118.
+
+[13] I. H. Siahaan, K. Vincent, T. Sutrisno, and N. Jonoadji, “Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 39–43, 2018, doi: 10.9744/jtm.18.2.39-43.
+
+[14] L. Chirco and S. Manservisi, “An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints: Results from an offshore field campaign in the Java Sea,” *Computers & Fluids*, vol. 226, p. 104999, 2021, doi: 10.1016/j.compfluid.2021.104999.
+
+[15] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio,” *Journal of Computational Physics*, vol. 478, p. 111949, 2023, doi: 10.1016/j.jcp.2023.111949.
+
+[16] M. M. Rahman, “Developing code-friendly variant of V2F turbulence model,” *Computers & Fluids*, vol. 196, p. 104346, 2017, doi: 10.1016/j.compfluid.2019.104346.
+
+[17] S. A. Fatmawati, F. Setiawan, and D. Wicaksono, “Kekuatan geser sambungan aluminium tembaga dengan penguat karbon dari tempurung kelapa,” *Jurnal Teknik Mesin*, vol. 21, no. 2, pp. 51–63, 2024, doi: 10.9744/jtm.21.2.51-63.
+
+[18] L. A. Mansilla Alvarez, R. A. Feijóo, and P. J. Blanco, “Stokes buffer layers for pulse-wave reconstruction in branching arterial phantoms,” *Journal of Computational Physics*, vol. 510, p. 113096, 2024, doi: 10.1016/j.jcp.2024.113096.
+
+[19] T. Seta, T. Uchiyama, and N. Takano, “Lattice wetting conditions for oblique contact lines on moving fins,” *Computers & Fluids*, vol. 159, pp. 64–80, 2017, doi: 10.1016/j.compfluid.2017.09.012.
+
+[20] R. Alimin, I. H. Siahaan, and A. Saputra, “Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 44–50, 2018, doi: 10.9744/jtm.18.2.44-50.
+
+[21] R. N. Borkor, M. Svärd, and P. Amoako-Yirenkyi, “Curvilinear flood-wave transport over terraced channel beds with partial wetting,” *Computers & Fluids*, vol. 269, p. 106136, 2024, doi: 10.1016/j.compfluid.2023.106136.
+
+[22] M. M. Rahman, “Developing code-friendly variant of V2F turbulence model: Experimental validation in offshore wind farms across Southeast Asia,” *Computers & Fluids*, vol. 196, p. 104346, 2020, doi: 10.1016/j.compfluid.2019.104346.
+
+[23] J. Li, X. Liu, and Q. Shi, “Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies,” *Journal of Computational Physics*, vol. 498, p. 112660, 2024, doi: 10.1016/j.jcp.2023.112660.
+
+[24] L. Chirco and S. Manservisi, “Inverse calibration of flexible baffles under vortex-induced thermal loading,” *Computers & Fluids*, vol. 226, p. 104999, 2021, doi: 10.1016/j.compfluid.2021.104999.
+
+[25] I. H. Siahaan, K. Vincent, T. Sutrisno, and N. Jonoadji, “Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 39–43, 2021, doi: 10.9744/jtm.18.2.39-43.
+
+[26] I. N. Sutapa, M. Wullur, and M. S. B. Mustapa, “Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria,” *Jurnal Teknik Mesin*, vol. 22, no. 1, pp. 19–29, 2022, doi: 10.9744/jtm.22.1.19-29.
+
+[27] L. Chirco and S. Manservisi, “An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints,” *Computers & Fluids*, vol. 226, p. 104999, 2021.
+
+[28] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio: Direct comparison with microgravity droplet experiments,” *Journal of Computational Physics*, vol. 478, p. 111949, 2023, doi: 10.1016/j.jcp.2023.111949.
+
+[29] L. Min, H. Jingcong, Z. Yang, W. Yuan, W. Changsong, and Q. Lefeng, “Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model,” *Computers & Fluids*, vol. 199, p. 104422, 2017, doi: 10.1016/j.compfluid.2019.104422.
+
+[30] R. Alimin, I. H. Siahaan, and A. Saputra, “Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 44–50, 2021, doi: 10.9744/jtm.18.2.44-50.
+
+[31] L. Hu, S. Tan, L. Li, and H. Yuan, “An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows,” *Journal of Computational Physics*, vol. 493, p. 112505, 2023, doi: 10.1016/j.jcp.2023.112505.
+
+[32] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “Momentum-consistent drop tracking with compact interfacial difference stencils,” *Journal of Computational Physics*, vol. 478, p. 111949, 2023.
+
+[33] L. Hu, S. Tan, L. Li, and H. Yuan, “An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows,” *Journal of Computational Physics*, vol. 493, p. 112505, 2020, doi: 10.1016/j.jcp.2023.112505.
+
+[34] M. M. Rahman, “A reduced elliptic relaxation closure for inclined turbulent diffuser flows,” *Computers & Fluids*, vol. 196, p. 104346, 2020.
+
+[35] A. Sunoko and K. Witono, “Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang: Penurunan emisi sebesar 75 persen pada mesin kapal,” *Jurnal Teknik Mesin*, vol. 21, no. 1, pp. 1–10, 2024, doi: 10.9744/jtm.21.1.1-10.
+
+[36] L. A. Mansilla Alvarez, R. A. Feijóo, and P. J. Blanco, “Inflow stabilization for hemodynamic simulations using Stokesian regions,” *Journal of Computational Physics*, vol. 510, p. 113096, 2021, doi: 10.1016/j.jcp.2024.113096.
+
+[37] R. Tavakoli, “Volume-constrained phase tracking in numerical models of evaporating films,” *Journal of Computational Physics*, vol. 295, pp. 355–378, 2015, doi: 10.1016/j.jcp.2015.04.020.
+
+[38] R. N. Borkor, M. Svärd, and P. Amoako-Yirenkyi, “A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions: A 25 year river gauge validation in the Brantas basin,” *Computers & Fluids*, vol. 269, p. 106136, 2024, doi: 10.1016/j.compfluid.2023.106136.
+
+[39] Y. Gu and M. K. Ng, “Quadrature rule based discovery of dynamics by data-driven denoising,” *Journal of Computational Physics*, vol. 486, p. 112102, 2023.
+
+[40] A. A. Markov, “Jump–slip simulation technique for combustion in submicron tubes and submicron pores: A laboratory study of hydrogen enriched porous ceramic burners,” *Computers & Fluids*, vol. 99, pp. 83–92, 2014, doi: 10.1016/j.compfluid.2014.04.012.
+
+[41] M. M. Rahman, “A reduced elliptic relaxation closure for inclined turbulent diffuser flows,” *Computers & Fluids*, vol. 196, p. 104346, 2020, doi: 10.1016/j.compfluid.2019.104346.
+
+[42] A. Lucca, S. Busto, L. O. Müller, E. F. Toro, and M. Dumbser, “A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels: Clinical validation using 180 phase contrast MRI scans,” *Journal of Computational Physics*, vol. 495, p. 112530, 2023, doi: 10.1016/j.jcp.2023.112530.
+
+[43] A. Sunoko and K. Witono, “Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang,” *Jurnal Teknik Mesin*, vol. 21, no. 1, pp. 1–10, 2021, doi: 10.9744/jtm.21.1.1-10.
+
+[44] G. Luttwak, “Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids,” *Computers & Fluids*, vol. 208, p. 104603, 2020.
+
+[45] W. Anggono, R. Febrian, I. C. Hernando, and T. Sutrisno, “Optimasi sudut difuser terhadap rasio entrainment ejektor air pada beban berubah,” *Jurnal Teknik Mesin*, vol. 20, no. 2, pp. 64–69, 2023, doi: 10.9744/jtm.20.2.64-69.
+
+[46] Z. Abidin and B. Heryadi, “Diagnosis getaran bantalan tirus pada kompresor udara berbasis transformasi wavelet diskret,” *Jurnal Teknik Mesin*, vol. 13, no. 1, 2011, doi: 10.9744/jtm.13.1.43-48.
+
+[47] A. Sunoko and K. Witono, “Kinerja generator hidrogen dengan pelat berlubang pada sepeda motor injeksi,” *Jurnal Teknik Mesin*, vol. 21, no. 1, pp. 1–10, 2024, doi: 10.9744/jtm.21.1.1-10.
+
+[48] A. Zulfia, R. Juwita, A. Uliana, I. N. Jujur, and J. Raharjo, “Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting,” *Jurnal Teknik Mesin*, vol. 12, no. 1, 2010, doi: 10.9744/jtm.12.1.13-20.
+
+[49] B.-S. Wang and N. K. Garg, “A compact third-order gas dynamics scheme for rotating shock structures,” *Computers & Fluids*, vol. 281, p. 106370, 2024.
+
+[50] J. Dewanto and A. Andreas Wijaya, “Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.97-101.
+
+[51] A. Lucca, S. Busto, L. O. Müller, E. F. Toro, and M. Dumbser, “Wave reflection correction for tapered viscoelastic venous networks,” *Journal of Computational Physics*, vol. 495, p. 112530, 2023, doi: 10.1016/j.jcp.2023.112530.
+
+[52] G. Luttwak, “Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids,” *Computers & Fluids*, vol. 208, p. 104603, 2020, doi: 10.1016/j.compfluid.2020.104603.
+
+[53] W. Anggono, R. Febrian, I. C. Hernando, and T. Sutrisno, “Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump: Konfirmasi eksperimental pada 24 fasilitas desalinasi,” *Jurnal Teknik Mesin*, vol. 20, no. 2, pp. 64–69, 2023, doi: 10.9744/jtm.20.2.64-69.
+
+[54] L. Min, H. Jingcong, Z. Yang, W. Yuan, W. Changsong, and Q. Lefeng, “Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model,” *Computers & Fluids*, vol. 199, p. 104422, 2020, doi: 10.1016/j.compfluid.2019.104422.
+
+[55] P. Luo, C. Rodrigo, F. J. Gaspar, and C. W. Oosterlee, “Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system: A decade of groundwater observations in coastal aquifers,” *Journal of Computational Physics*, vol. 353, pp. 148–168, 2018, doi: 10.1016/j.jcp.2017.09.062.
+
+[56] Z. Abidin and B. Heryadi, “Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan,” *Jurnal Teknik Mesin*, vol. 13, no. 1, 2011, doi: 10.9744/jtm.13.1.43-48.
+
+[57] Y. Gu and M. K. Ng, “Quadrature rule based discovery of dynamics by data-driven denoising,” *Journal of Computational Physics*, vol. 486, p. 112102, 2020, doi: 10.1016/j.jcp.2023.112102.
+
+[58] A. Sunoko and K. Witono, “Pengaruh Jumlah Pelat dan Berat Katalis pada HHO Generator Tipe Dry Cell terhadap Emisi Gas Buang,” *Jurnal Teknik Mesin*, vol. 21, no. 1, pp. 1–10, 2024, doi: 10.9744/jtm.21.1.1-10.
+
+[59] P. M. Ryan and C. W. Wolgemuth, “A finite volume algorithm for the dynamics of filaments, rods, and beams,” *Journal of Computational Physics*, vol. 466, p. 111375, 2019, doi: 10.1016/j.jcp.2022.111375.
+
+[60] R. Tavakoli, “Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional: Validation against industrial casting measurements at twelve facilities,” *Journal of Computational Physics*, vol. 295, pp. 355–378, 2015, doi: 10.1016/j.jcp.2015.04.020.
+
+[61] A. Lucca, S. Busto, L. O. Müller, E. F. Toro, and M. Dumbser, “A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels,” *Journal of Computational Physics*, vol. 495, p. 112530, 2020, doi: 10.1016/j.jcp.2023.112530.
+
+[62] R. N. Borkor, M. Svärd, and P. Amoako-Yirenkyi, “A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions,” *Computers & Fluids*, vol. 269, p. 106136, 2021, doi: 10.1016/j.compfluid.2023.106136.
+
+[63] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Particle splitting for low-variance transport in rotating annular cavities,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2018.
+
+[64] R. Tavakoli, “Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional,” *Journal of Computational Physics*, vol. 295, pp. 355–378, 2015, doi: 10.1016/j.jcp.2015.04.020.
+
+[65] Q. Liu, Y. Liu, and J. Feng, “The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations: A comparison with industrial steam turbine measurements,” *Computers & Fluids*, vol. 192, p. 104266, 2019, doi: 10.1016/j.compfluid.2019.104266.
+
+[66] G. Luttwak, “Transient growth of thermally triggered interface instabilities in soft laminates,” *Computers & Fluids*, vol. 208, p. 104603, 2020, doi: 10.1016/j.compfluid.2020.104603.
+
+[67] L. Hu, S. Tan, L. Li, and H. Yuan, “Adaptive pressure splitting for transonic jets over coated plates,” *Journal of Computational Physics*, vol. 493, p. 112505, 2023.
+
+[68] G. Luttwak, “Transient growth of thermally triggered interface instabilities in soft laminates,” *Computers & Fluids*, vol. 208, p. 104603, 2020.
+
+[69] A. Lucca, S. Busto, L. O. Müller, E. F. Toro, and M. Dumbser, “A semi-implicit finite volume scheme for blood flow in elastic and viscoelastic vessels,” *Journal of Computational Physics*, vol. 495, p. 112530, 2023, doi: 10.1016/j.jcp.2023.112530.
+
+[70] G. Luttwak, “Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids: Validation against high speed impact tests in copper foils,” *Computers & Fluids*, vol. 208, p. 104603, 2020, doi: 10.1016/j.compfluid.2020.104603.
+
+[71] Y. Gu and M. K. Ng, “Quadrature rule based discovery of dynamics by data-driven denoising,” *Journal of Computational Physics*, vol. 486, p. 112102, 2023, doi: 10.1016/j.jcp.2023.112102.
+
+[72] P. Luo, C. Rodrigo, F. J. Gaspar, and C. W. Oosterlee, “Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system,” *Journal of Computational Physics*, vol. 353, pp. 148–168, 2015, doi: 10.1016/j.jcp.2017.09.062.
+
+[73] P. M. Ryan and C. W. Wolgemuth, “A finite volume algorithm for the dynamics of filaments, rods, and beams,” *Journal of Computational Physics*, vol. 466, p. 111375, 2022, doi: 10.1016/j.jcp.2022.111375.
+
+[74] A. A. Markov, “Jump–slip simulation technique for combustion in submicron tubes and submicron pores,” *Computers & Fluids*, vol. 99, pp. 83–92, 2014, doi: 10.1016/j.compfluid.2014.04.012.
+
+[75] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio,” *Journal of Computational Physics*, vol. 478, p. 111949, 2023.
+
+[76] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Variance reduction method for particle transport equation in spherical geometry: A benchmark involving eight independent particle tracking codes,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2018, doi: 10.1016/j.jcp.2018.02.015.
+
+[77] W. Anggono, R. Febrian, I. C. Hernando, and T. Sutrisno, “Pengaruh Flowrate dan Diameter Exit Nozzle terhadap Kemampuan Vacuum Pada Ejector Pump,” *Jurnal Teknik Mesin*, vol. 20, no. 2, pp. 64–69, 2023, doi: 10.9744/jtm.20.2.64-69.
+
+[78] R. Tavakoli, “Computationally efficient approach for the minimization of volume constrained vector-valued Ginzburg–Landau energy functional,” *Journal of Computational Physics*, vol. 295, pp. 355–378, 2012, doi: 10.1016/j.jcp.2015.04.020.
+
+[79] L. Min, H. Jingcong, Z. Yang, W. Yuan, W. Changsong, and Q. Lefeng, “Calculation of the unit normal vector for wall shear stress in the lattice Boltzmann model: Clinical measurements from 250 coronary artery reconstructions,” *Computers & Fluids*, vol. 199, p. 104422, 2020, doi: 10.1016/j.compfluid.2019.104422.
+
+[80] S. A. Fatmawati, F. Setiawan, and D. Wicaksono, “Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP,” *Jurnal Teknik Mesin*, vol. 21, no. 2, pp. 51–63, 2024, doi: 10.9744/jtm.21.2.51-63.
+
+[81] I. H. Siahaan, K. Vincent, T. Sutrisno, and N. Jonoadji, “Optimasi sensor getaran untuk pengaktifan pintu belakang kendaraan di medan berat,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 39–43, 2021, doi: 10.9744/jtm.18.2.39-43.
+
+[82] S. Harun and Y. Burhanuddin, “Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga: Pengujian umur lelah pada 90 traktor di Jawa Timur,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.109-118.
+
+[83] I. N. Sutapa, M. Wullur, and M. S. B. Mustapa, “Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria: Validasi pada 60 industri manufaktur nasional,” *Jurnal Teknik Mesin*, vol. 22, no. 1, pp. 19–29, 2025, doi: 10.9744/jtm.22.1.19-29.
+
+[84] P. Luo, C. Rodrigo, F. J. Gaspar, and C. W. Oosterlee, “Monolithic multigrid method for the coupled Stokes flow and deformable porous medium system,” *Journal of Computational Physics*, vol. 353, pp. 148–168, 2018, doi: 10.1016/j.jcp.2017.09.062.
+
+[85] J. Li, X. Liu, and Q. Shi, “Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies,” *Journal of Computational Physics*, vol. 498, p. 112660, 2024.
+
+[86] Q. Liu, Y. Liu, and J. Feng, “The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations,” *Computers & Fluids*, vol. 192, p. 104266, 2016, doi: 10.1016/j.compfluid.2019.104266.
+
+[87] L. Min, H. Jingcong, Z. Yang, W. Yuan, W. Changsong, and Q. Lefeng, “Wall traction reconstruction on rough lattice surfaces using directional normals,” *Computers & Fluids*, vol. 199, p. 104422, 2020, doi: 10.1016/j.compfluid.2019.104422.
+
+[88] A. Zulfia, R. Juwita, A. Uliana, I. N. Jujur, and J. Raharjo, “Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting: Perbandingan hasil uji dari delapan pabrik pengecoran,” *Jurnal Teknik Mesin*, vol. 12, no. 1, 2010, doi: 10.9744/jtm.12.1.13-20.
+
+[89] A. A. Markov, “Jump–slip simulation technique for combustion in submicron tubes and submicron pores,” *Computers & Fluids*, vol. 99, pp. 83–92, 2011, doi: 10.1016/j.compfluid.2014.04.012.
+
+[90] R. Alimin, I. H. Siahaan, and A. Saputra, “Pemodelan Torque Vectoring Sebagai Upaya Untuk Meningkatkan Stabilitas Pengendalian Mobil Listrik: Uji jalan pada 500 kendaraan di Surabaya,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 44–50, 2021, doi: 10.9744/jtm.18.2.44-50.
+
+[91] Q. Liu, Y. Liu, and J. Feng, “The scaled entropy variables reconstruction for entropy stable schemes with application to shallow water equations,” *Computers & Fluids*, vol. 192, p. 104266, 2019, doi: 10.1016/j.compfluid.2019.104266.
+
+[92] G. Luttwak, “Using the SMG scheme to study the Rayleigh-Taylor instability growth in solids,” *Computers & Fluids*, vol. 208, p. 104603, 2017, doi: 10.1016/j.compfluid.2020.104603.
+
+[93] L. Chirco and S. Manservisi, “An optimal control approach to a fluid-structure interaction parameter estimation problem with inequality constraints,” *Computers & Fluids*, vol. 226, p. 104999, 2018, doi: 10.1016/j.compfluid.2021.104999.
+
+[94] Z. Abidin and B. Heryadi, “Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan,” *Jurnal Teknik Mesin*, vol. 13, no. 1, 2008, doi: 10.9744/jtm.13.1.43-48.
+
+[95] Y. Gu and M. K. Ng, “Quadrature rule based discovery of dynamics by data-driven denoising: An experimental validation across 26 independent wake datasets,” *Journal of Computational Physics*, vol. 486, p. 112102, 2023, doi: 10.1016/j.jcp.2023.112102.
+
+[96] A. Zulfia, R. Juwita, A. Uliana, I. N. Jujur, and J. Raharjo, “Karakterisasi porositas paduan aluminium daur ulang setelah pengecoran cetak miring,” *Jurnal Teknik Mesin*, vol. 12, no. 1, 2010, doi: 10.9744/jtm.12.1.13-20.
+
+[97] P. M. Ryan and C. W. Wolgemuth, “A conservative immersed filament solver for oscillatory cooling channels,” *Journal of Computational Physics*, vol. 466, p. 111375, 2022, doi: 10.1016/j.jcp.2022.111375.
+
+[98] Y. Gu and M. K. Ng, “Quadrature-aware neural reconstruction of intermittent vortex wakes in ribbed ducts,” *Journal of Computational Physics*, vol. 486, p. 112102, 2023, doi: 10.1016/j.jcp.2023.112102.
+
+[99] X. Luo, Y. Cao, H. Xie, and F. Qin, “Condensation moment closure for unsteady flow through cooled microvalves,” *Computers & Fluids*, vol. 146, pp. 51–58, 2017, doi: 10.1016/j.compfluid.2017.01.006.
+
+[100] S. A. Fatmawati, F. Setiawan, and D. Wicaksono, “Pengaruh Penambahan CNT dan Serbuk Aluminium pada Ikatan Dissimilar Material Aluminium – CFRP,” *Jurnal Teknik Mesin*, vol. 21, no. 2, pp. 51–63, 2021, doi: 10.9744/jtm.21.2.51-63.
+
+[101] A. Zulfia, R. Juwita, A. Uliana, I. N. Jujur, and J. Raharjo, “Proses Penuaan (Aging) pada Paduan Aluminium AA 333 Hasil Proses Sand Casting,” *Jurnal Teknik Mesin*, vol. 12, no. 1, 2007, doi: 10.9744/jtm.12.1.13-20.
+
+[102] L. Chirco and S. Manservisi, “Inverse calibration of flexible baffles under vortex-induced thermal loading,” *Computers & Fluids*, vol. 226, p. 104999, 2021.
+
+[103] X. Luo, Y. Cao, H. Xie, and F. Qin, “Moment method for unsteady flows with heterogeneous condensation,” *Computers & Fluids*, vol. 146, pp. 51–58, 2014, doi: 10.1016/j.compfluid.2017.01.006.
+
+[104] S. Harun and Y. Burhanuddin, “Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2008, doi: 10.9744/jtm.12.2.109-118.
+
+[105] A. A. Markov, “Jump–slip simulation technique for combustion in submicron tubes and submicron pores,” *Computers & Fluids*, vol. 99, pp. 83–92, 2014.
+
+[106] L. Hu, S. Tan, L. Li, and H. Yuan, “An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows,” *Journal of Computational Physics*, vol. 493, p. 112505, 2023.
+
+[107] J. Dewanto and A. Andreas Wijaya, “Sistem Pendingin Paksa Anti Panas Lebih (Over Heating) pada Rem Cakram (Disk Brake) Kendaraan: Evaluasi 300 kendaraan pada jalur pegunungan,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.97-101.
+
+[108] M. M. Rahman, “Developing code-friendly variant of V2F turbulence model,” *Computers & Fluids*, vol. 196, p. 104346, 2020, doi: 10.1016/j.compfluid.2019.104346.
+
+[109] Q. Liu, Y. Liu, and J. Feng, “Entropy-preserving interface reconstruction in collapsing vapour cavities,” *Computers & Fluids*, vol. 192, p. 104266, 2019, doi: 10.1016/j.compfluid.2019.104266.
+
+[110] P. M. Ryan and C. W. Wolgemuth, “A finite volume algorithm for the dynamics of filaments, rods, and beams: Wind tunnel measurements of flexible offshore cables,” *Journal of Computational Physics*, vol. 466, p. 111375, 2022, doi: 10.1016/j.jcp.2022.111375.
+
+[111] L. A. Mansilla Alvarez, R. A. Feijóo, and P. J. Blanco, “Inflow stabilization for hemodynamic simulations using Stokesian regions: A multicentre study of 420 patient-specific arterial models,” *Journal of Computational Physics*, vol. 510, p. 113096, 2024, doi: 10.1016/j.jcp.2024.113096.
+
+[112] P. Luo, C. Rodrigo, F. J. Gaspar, and C. W. Oosterlee, “Partitioned multigrid coupling for seepage under pulsatile pressure loads,” *Journal of Computational Physics*, vol. 353, pp. 148–168, 2018, doi: 10.1016/j.jcp.2017.09.062.
+
+[113] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “Momentum-consistent drop tracking with compact interfacial difference stencils,” *Journal of Computational Physics*, vol. 478, p. 111949, 2023, doi: 10.1016/j.jcp.2023.111949.
+
+[114] T. Seta, T. Uchiyama, and N. Takano, “Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions,” *Computers & Fluids*, vol. 159, pp. 64–80, 2017, doi: 10.1016/j.compfluid.2017.09.012.
+
+[115] J. Dewanto and A. Andreas Wijaya, “Performa termal rem cakram beralur spiral pada kendaraan listrik roda tiga,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.97-101.
+
+[116] B.-S. Wang and N. K. Garg, “A compact third-order gas dynamics scheme for rotating shock structures,” *Computers & Fluids*, vol. 281, p. 106370, 2024, doi: 10.1016/j.compfluid.2024.106370.
+
+[117] B.-S. Wang and N. K. Garg, “Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux,” *Computers & Fluids*, vol. 281, p. 106370, 2024, doi: 10.1016/j.compfluid.2024.106370.
+
+[118] X. Luo, Y. Cao, H. Xie, and F. Qin, “Moment method for unsteady flows with heterogeneous condensation: A field study of seven Indonesian geothermal power plants,” *Computers & Fluids*, vol. 146, pp. 51–58, 2017, doi: 10.1016/j.compfluid.2017.01.006.
+
+[119] L. Hu, S. Tan, L. Li, and H. Yuan, “An accurate, robust and efficient convection-pressure flux splitting scheme for compressible Euler flows: A comparison with flight measurements from five supersonic aircraft,” *Journal of Computational Physics*, vol. 493, p. 112505, 2023, doi: 10.1016/j.jcp.2023.112505.
+
+[120] L. Hu, S. Tan, L. Li, and H. Yuan, “Adaptive pressure splitting for transonic jets over coated plates,” *Journal of Computational Physics*, vol. 493, p. 112505, 2023, doi: 10.1016/j.jcp.2023.112505.
+
+[121] I. H. Siahaan, K. Vincent, T. Sutrisno, and N. Jonoadji, “Pemanfaatan Sensor Suara sebagai Fitur On/Off Switch pada Engine Starter dan Power Tailgate Kendaraan: Validasi lapangan selama lima tahun,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 39–43, 2021, doi: 10.9744/jtm.18.2.39-43.
+
+[122] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Variance reduction method for particle transport equation in spherical geometry,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2018, doi: 10.1016/j.jcp.2018.02.015.
+
+[123] M. M. Rahman, “Developing code-friendly variant of V2F turbulence model,” *Computers & Fluids*, vol. 196, p. 104346, 2020.
+
+[124] J. Li, X. Liu, and Q. Shi, “Uniqueness and numerical scheme for spherical shell-structured sources from the far field patterns with at most two frequencies,” *Journal of Computational Physics*, vol. 498, p. 112660, 2021, doi: 10.1016/j.jcp.2023.112660.
+
+[125] I. N. Sutapa, M. Wullur, and M. S. B. Mustapa, “Pengembangan Quality Function Deployment dengan Model Optimasi Multi-Kriteria,” *Jurnal Teknik Mesin*, vol. 22, no. 1, pp. 19–29, 2025, doi: 10.9744/jtm.22.1.19-29.
+
+[126] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Variance reduction method for particle transport equation in spherical geometry,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2018.
+
+[127] J. Li, X. Liu, and Q. Shi, “Far-field source localization inside thermally stratified spherical cavities,” *Journal of Computational Physics*, vol. 498, p. 112660, 2024, doi: 10.1016/j.jcp.2023.112660.
+
+[128] J. Li, X. Liu, and Q. Shi, “Far-field source localization inside thermally stratified spherical cavities,” *Journal of Computational Physics*, vol. 498, p. 112660, 2024.
+
+[129] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Particle splitting for low-variance transport in rotating annular cavities,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2018, doi: 10.1016/j.jcp.2018.02.015.
+
+[130] B.-S. Wang and N. K. Garg, “Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux: Shock tube validation for twelve refrigerant mixtures,” *Computers & Fluids*, vol. 281, p. 106370, 2024, doi: 10.1016/j.compfluid.2024.106370.
+
+[131] S. Harun and Y. Burhanuddin, “Pemodelan dan Simulasi Urutan Pengelasan Bilah Roda Traktor Berbasis Metoda Elemen Hingga,” *Jurnal Teknik Mesin*, vol. 12, no. 2, 2011, doi: 10.9744/jtm.12.2.109-118.
+
+[132] X. Wang, M. Luo, H. Karunarathna, and D. E. Reeve, “An enhanced momentum conservation treatment for FDM simulation of two-phase flows with large density ratio,” *Journal of Computational Physics*, vol. 478, p. 111949, 2020, doi: 10.1016/j.jcp.2023.111949.
+
+[133] T. Seta, T. Uchiyama, and N. Takano, “Smoothed profile-lattice Boltzmann method for non-penetration and wetting boundary conditions in two and three dimensions: Experimental contact angle data for six nanostructured coatings,” *Computers & Fluids*, vol. 159, pp. 64–80, 2017, doi: 10.1016/j.compfluid.2017.09.012.
+
+[134] B.-S. Wang and N. K. Garg, “Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux,” *Computers & Fluids*, vol. 281, p. 106370, 2021, doi: 10.1016/j.compfluid.2024.106370.
+
+[135] X. Blanc, C. Bordin, G. Kluth, and G. Samba, “Variance reduction method for particle transport equation in spherical geometry,” *Journal of Computational Physics*, vol. 364, pp. 274–297, 2015, doi: 10.1016/j.jcp.2018.02.015.
+
+[136] B.-S. Wang and N. K. Garg, “Third-order numerical scheme for Euler equations of gas dynamics using Jordan canonical based splitting flux,” *Computers & Fluids*, vol. 281, p. 106370, 2024.
+
+[137] R. Alimin, I. H. Siahaan, and A. Saputra, “Pengaruh distribusi torsi adaptif terhadap efisiensi kendaraan listrik di jalan menanjak,” *Jurnal Teknik Mesin*, vol. 18, no. 2, pp. 44–50, 2021, doi: 10.9744/jtm.18.2.44-50.
+
+[138] R. N. Borkor, M. Svärd, and P. Amoako-Yirenkyi, “A stable scheme of the Curvilinear Shallow Water Equations with no-penetration and far-field boundary conditions,” *Computers & Fluids*, vol. 269, p. 106136, 2024, doi: 10.1016/j.compfluid.2023.106136.
+
+[139] Z. Abidin and B. Heryadi, “Penggunaan Jerk untuk Deteksi Dini Kerusakan Bantalan Gelinding dan Pemantauan Kondisi Pelumasan: Uji operasi pada 320 pompa sentrifugal,” *Jurnal Teknik Mesin*, vol. 13, no. 1, 2011, doi: 10.9744/jtm.13.1.43-48.
+
+[140] Y. Gu and M. K. Ng, “Quadrature-aware neural reconstruction of intermittent vortex wakes in ribbed ducts,” *Journal of Computational Physics*, vol. 486, p. 112102, 2023.
+
+[141] R. T. Terravik, “Unsteady pressure recovery in petal shaped ejectors for floating desalination units,” *International Journal of Thermal Circuit Experiments*, vol. 3, pp. 39–50, 2019.
+
+[142] R. T. Miralston, “Adaptive triangular fin spacing for phase change batteries in tropical delivery scooters,” *International Journal of Thermal Circuit Experiments*, vol. 4, pp. 40–51, 2020.
+
+[143] R. T. Rondesk, “Stratified vortex trapping for passive cooling of microchannel inverter housings,” *International Journal of Thermal Circuit Experiments*, vol. 5, pp. 41–52, 2021.
+
+[144] R. T. Mirevson, “Pulsatile copper nanofluid transport through herringbone printed solar collectors,” *International Journal of Thermal Circuit Experiments*, vol. 6, pp. 42–53, 2022.
+
+[145] R. T. Veldorin, “Acoustic slip boundary correction in liquid cooled radial turbomachinery seals,” *International Journal of Thermal Circuit Experiments*, vol. 7, pp. 43–54, 2023.
+
+[146] R. T. Wiradanu, “Pengaruh alur sisik kelor terhadap penurunan tekanan pada pendingin baterai sepeda listrik,” *Jurnal Rekayasa Konveksi dan Aliran Terapan*, vol. 8, pp. 44–55, 2019.
+
+[147] R. T. Sindukarsa, “Analisis lonjakan suhu pada rumah bantalan turbin pikohidro dengan pelumas berbasis biji salak,” *Jurnal Rekayasa Konveksi dan Aliran Terapan*, vol. 9, pp. 45–56, 2020.
+
+[148] R. T. Kartayudha, “Optimasi geometri sirip dimple terpilin untuk kolektor panas pada pengering porang,” *Jurnal Rekayasa Konveksi dan Aliran Terapan*, vol. 10, pp. 46–57, 2021.
+
+[149] R. T. Prawinata, “Studi perpindahan panas pada pipa lengkung berselubung serat aren dengan aliran berdenyut,” *Jurnal Rekayasa Konveksi dan Aliran Terapan*, vol. 11, pp. 47–58, 2022.
+
+[150] R. T. Bimantoro, “Validasi aliran dua fase pada ejektor bertingkat untuk pendingin ruang berbahan sekam,” *Jurnal Rekayasa Konveksi dan Aliran Terapan*, vol. 12, pp. 48–59, 2023.
