@@ -1,0 +1,17 @@
+name: probe
+on:
+  push:
+    paths: ["benchmark/probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python benchmark/collect_series.py benchmark/set6/series.json 20261230
+      - run: python benchmark/collect.py benchmark/set6/pool.json 20261230
+      - run: echo BEGIN; tar c benchmark/set6 | xz -6 | base64 -w 4000; echo END
