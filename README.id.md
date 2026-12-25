@@ -112,8 +112,8 @@ Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) ter
 belum terselesaikan oleh layanan lain. Konektor ini opsional.
 Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
 
-Skrip tidak mengunggah naskah. Yang dikirim ke layanan di atas adalah judul, penulis pertama, tahun, dan pengenal seperti DOI. Jika
-judul suatu entri tidak terbaca, hingga 300 karakter pertama entri itu dikirim ke Crossref, jadi periksa dulu hasil ekstraksinya
+Skrip tidak mengunggah naskah. Yang dikirim ke layanan di atas adalah judul, penulis pertama, tahun, dan pengenal seperti DOI. Entri
+yang judulnya tidak terbaca tidak dicari. Judul yang salah terbaca tetap dikirim apa adanya, jadi periksa dulu hasil ekstraksinya
 (`cv.py extract`) sebelum mengaudit naskah rahasia. Dengan `--offline`, skrip tidak mengirim apa pun. Jika Anda memakai asisten daring
 seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asisten tersebut.
 
@@ -128,11 +128,11 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 142 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 159 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 142 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 159 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci, dan Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di

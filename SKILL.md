@@ -32,8 +32,10 @@ Commands run from this skill's folder. Python 3.10 or later; PDF input needs `py
    text to a file exactly as written. Compare the parsed `title`, `authors` and `year` with `raw`, above all for entries
    with `parse_notes`. Correct fields in `refs.json`, never `raw`, and pass it on with `--refs work/refs.json`.
 2. **Audit.** `python scripts/cv.py audit INPUT --out work/audit [--refs work/refs.json] [--lang id|en]`
-   Only titles, author names, years and identifiers go to the services, never the manuscript.
-3. **No network?** If many results are ACCESS_ERROR, follow "No network" in `references/verification-policy.md`: fetch
+   Only titles, first authors, years and identifiers go to the services, never the manuscript or a raw entry. An entry
+   without a readable title is not searched; correct its fields in `refs.json` first.
+3. **No network?** If many results are ACCESS_ERROR, follow "No network" in `references/verification-policy.md`, unless
+   the user does not want online look-ups: fetch
    the URLs in `pending_urls.json` with a browser or web tool and import the replies. If you have no such tool, report
    ACCESS_ERROR. Do not fill the gap from memory.
 4. **Follow up by hand** on AMBIGUOUS, NOT_FOUND and UNVERIFIABLE entries, if you can browse: publisher page, library

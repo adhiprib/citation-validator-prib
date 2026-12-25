@@ -42,6 +42,8 @@ quotation marks, and the identity check. Its own documentation lists gaps in the
 ## Detection
 
 `format` reports the most likely style, the confidence, the runner-up and mixed systems. `low` means unknown: ask the user.
+It recognises ieee, vancouver, apa, harvard, asme, asce, chicago, mla, nature and acs. It does not recognise elsevier, ama or a
+custom `.csl`: name those with `--style`.
 Harvard and APA, or Vancouver and AMA, can look the same in a short list.
 
 ## Conversion

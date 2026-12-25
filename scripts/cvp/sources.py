@@ -77,8 +77,10 @@ def crossref_doi(c, doi):
     return _crossref_record(_json(e)["message"], e) if e["status"] == 200 else None
 
 
+# The searches below need a parsed title. Raw entry text is never sent: it may hold notes or a badly split manuscript.
 def crossref_search(c, ref):
-    q = " ".join(filter(None, [ref.get("title") or ref["raw"][:300], (ref.get("authors") or [{}])[0].get("family"),
+    first = (ref.get("authors") or [{}])[0].get("family") or ""
+    q = " ".join(filter(None, [ref["title"][:300], first if len(first) <= 60 else "",
                                str(ref.get("year") or "")]))
     e = c.get("https://api.crossref.org/works?" + urlencode({"query.bibliographic": q, "rows": 20}))
     return [_crossref_record(m, e) for m in _json(e)["message"].get("items", [])]
@@ -127,8 +129,6 @@ def _openalex_record(w, e):
 
 
 def openalex_search(c, ref):
-    if not ref.get("title"):
-        return []
     key = os.environ.get("OPENALEX_API_KEY")
     e = c.get("https://api.openalex.org/works?" + urlencode({"search": ref["title"][:300], "per-page": 5}),
               secret_params={"api_key": key} if key else None)
@@ -152,8 +152,6 @@ def _epmc_record(r, e):
 
 
 def europepmc_search(c, ref):
-    if not ref.get("title"):
-        return []
     q = 'TITLE:"%s"' % re.sub(r'["\\]', " ", ref["title"][:300])
     e = c.get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?" +
               urlencode({"query": q, "format": "json", "resultType": "core", "pageSize": 25}))
@@ -184,8 +182,6 @@ def pubmed_id(c, pmid):
 
 # -- Semantic Scholar ---------------------------------------------------------
 def s2_search(c, ref):
-    if not ref.get("title"):
-        return []
     key = os.environ.get("S2_API_KEY")
     e = c.get("https://api.semanticscholar.org/graph/v1/paper/search?" + urlencode(
         {"query": ref["title"][:300], "limit": 5, "fields": "title,year,venue,externalIds,authors,journal,url"}),
@@ -234,8 +230,6 @@ def openlibrary_isbn(c, isbn):
 
 
 def openlibrary_search(c, ref):
-    if not ref.get("title"):
-        return []
     a = (ref.get("authors") or [{}])[0].get("family")
     e = c.get("https://openlibrary.org/search.json?" + urlencode(
         {"title": ref["title"][:200], **({"author": a} if a else {}), "limit": 5,

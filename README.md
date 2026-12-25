@@ -113,8 +113,8 @@ entries that the other services could not settle. It is optional.
 Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
 `api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
 
-The script does not upload your manuscript. It sends titles, first authors, years and identifiers to the services above. If no
-title can be read from an entry, it sends up to the first 300 characters of that entry to Crossref, so check the parsed references
+The script does not upload your manuscript. It sends titles, first authors, years and identifiers to the services above. An
+entry without a readable title is not searched. A title that was parsed wrongly is sent as parsed, so check the parsed references
 (`cv.py extract`) before you audit confidential work. With `--offline` the script sends nothing. If you use an online assistant such
 as Claude or ChatGPT, the file you attach is processed by that assistant's provider.
 
@@ -129,11 +129,11 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 142 tests, no network
+pip install pytest && python -m pytest tests          # 159 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 142 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 159 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key, and Semantic Scholar refused all of them. PubMed has been tested with mock

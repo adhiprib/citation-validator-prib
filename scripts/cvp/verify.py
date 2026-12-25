@@ -188,7 +188,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
 
     # 2. search, when no identifier led to the cited work
     cands = []
-    if not good and (ref.get("title") or len(ref["raw"]) > 25):
+    if not good and ref.get("title"):
         for name in use:
             if name == "europepmc" and ref.get("kind") not in ("article", "preprint"):
                 continue
@@ -223,7 +223,8 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         same = [r for r, c in good + strong if rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
-        return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"], "status": status, "confidence": conf, "reason": why,
+        return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"],
+                "cited": {"title": ref.get("title"), "first_author": (ref.get("authors") or [{}])[0].get("family"), "doi": ref.get("doi")}, "status": status, "confidence": conf, "reason": why,
                 "record": rec, "comparison": cmp_, "mismatches": mism, "findings": findings + list(extra), "evidence": ev,
                 "independent_families": sorted({e["family"].replace("-derived", "") for e in ev}),
                 "candidates": [{k: r.get(k) for k in ("title", "doi", "years", "container", "type", "source", "evidence_url", "accessed")}
@@ -288,13 +289,16 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
     near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and not is_match(x[1]))]
     if near:
         return out("AMBIGUOUS", None, "low", "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand")
-    asked = [x for x in log if "search" in x["source"]]
+    asked = [x for x in log if x["source"] in {name + " (search)" for name in use}]
     answered = [x for x in asked if x["outcome"] != "access error"]
     if ref.get("kind") in HARD_TO_INDEX and answered:
         return out("UNVERIFIABLE", None, "low", f"No record found; a {ref['kind']} is often missing from these indexes. Check its repository or issuing body")
-    if not ref.get("title") and not asked:
-        return out("UNVERIFIABLE", None, "low", "Too little metadata to search")
-    if len(answered) < min(2, len(asked)) or not any("crossref" in x["source"] for x in answered):
+    if not ref.get("title"):
+        return out("UNVERIFIABLE", None, "low", "No title could be read from this entry, so nothing was searched. Correct the parsed fields and run again")
+    if len(answered) < 2 or not any("crossref" in x["source"] for x in answered):
+        if len(answered) == len(asked):
+            return out("UNVERIFIABLE", None, "low", "The search was limited to " + ", ".join(x["source"] for x in asked)
+                       + ". NOT_FOUND needs Crossref and one other index")
         return out("ACCESS_ERROR", None, "low", "Too few sources could be reached to decide. This says nothing about the reference itself")
     if _indonesian(ref):
         return out("UNVERIFIABLE", None, "low", "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site")

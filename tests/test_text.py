@@ -1,5 +1,6 @@
 """Parsing, citation links, styles, conversion, claims, untrusted content."""
 import csv
+import importlib.util
 import json
 import zipfile
 
@@ -109,9 +110,10 @@ def test_validate_finds_problems_and_changes_nothing(tmp_path):
     assert p.read_bytes() == before and styles.detect(c, d["refs"])["mixed_in_text"]
 
 
-pytest_csl = pytest.importorskip("citeproc", reason="citeproc-py not installed")
+needs_csl = pytest.mark.skipif(importlib.util.find_spec("citeproc") is None, reason="citeproc-py not installed")
 
 
+@needs_csl
 @pytest.mark.parametrize("style", ["vancouver", "ieee", "apa", "asme", "asce", "elsevier", "nature", "acs", "ama", "harvard", "chicago", str(FIX / "journal_custom.csl")])
 def test_convert_keeps_identity(tmp_path, style):
     d, c, _ = doc_from(tmp_path, "One [2]. Many [1]–[3], page [4, p. 7]. Again [2].", NUM)
@@ -119,6 +121,7 @@ def test_convert_keeps_identity(tmp_path, style):
     assert r["identity_preserved"] and len(r["changes"]) == 4 and len(r["bibliography"]) == 4 and "p. 7" in r["text"]
 
 
+@needs_csl
 def test_round_trip_with_ambiguous_names(tmp_path):
     d, c, _ = doc_from(tmp_path, "One [2]. Many [1]–[3], page [4, p. 7]. Again [2].", NUM)
     r = styles.convert(d, c, "apa", authorised=True)
@@ -135,6 +138,7 @@ def test_round_trip_with_ambiguous_names(tmp_path):
     assert names(r["changes"], t) == names(r2["changes"], t2) and "[2]–[4]" not in r2["changes"][0]["new"]
 
 
+@needs_csl
 @pytest.mark.parametrize("style,want", [("ieee", "[2], [3, hlm. 4]"), ("vancouver", "(2,3, hlm. 4)"), ("nature", "^2,3(hlm. 4)^")])
 def test_author_year_to_numeric_with_locator(tmp_path, style, want):
     refs = ["Ali, A. (2019). Uji pipa baja. *Jurnal A*, *1*(1), 1–2.", "Budi, B. (2020). Uji pompa air. *Jurnal B*, *1*(1), 1–9.",
@@ -149,6 +153,7 @@ def test_identity_check_catches_a_swap():
     assert styles._identity_problem(mk("R1", "R2"), mk("R1", "R3")) and not styles._identity_problem(mk("R1", "R2"), mk("R2", "R1"))
 
 
+@needs_csl
 def test_convert_needs_consent_and_clean_links(tmp_path):
     d, c, _ = doc_from(tmp_path, "One [2].", NUM)
     with pytest.raises(styles.StyleError, match="consent"):
@@ -172,7 +177,8 @@ def test_cli_never_overwrites_source(tmp_path):
 
 
 # -- claims
-RES = [{"id": "R1", "status": "VERIFIED", "integrity": {"status": "NO_NOTICE_FOUND"}}]
+RES = [{"id": "R1", "status": "VERIFIED", "integrity": {"status": "NO_NOTICE_FOUND"}, "evidence": [],
+        "record": {"doi": "10.1000/x", "title": "Heat transfer in packed beds", "authors": [{"family": "Smith", "given": "A."}]}}]
 
 
 def claim(tmp_path, status, access="fulltext", quote="The heat flux rose by 12 percent.", src=True, **kw):

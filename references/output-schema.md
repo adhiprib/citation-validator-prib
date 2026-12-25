@@ -56,7 +56,7 @@ style, format[], claims[], warnings[], notes[]
                "quote": "...", "page": "12"}}]
 ```
 
-The result adds `status`, `changed_by_gate`, `gate_notes`, `direct_quote_check`, `confidence` and `confidence_reason`.
+The result adds `status`, `checks` (passage, source_identity, meaning), `changed_by_gate`, `gate_notes`, `direct_quote_check`, `confidence` and `confidence_reason`.
 
 ## --responses
 

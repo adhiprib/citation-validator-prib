@@ -26,6 +26,7 @@ def load(a):
 def dump(obj, path=None):
     s = json.dumps(obj, ensure_ascii=False, indent=1)
     if path:
+        pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(path).write_text(s, encoding="utf-8")
     else:
         print(s)
@@ -102,6 +103,7 @@ def cmd_convert(a):
         sys.exit("choose another output file: the original is never overwritten")
     doc, cites, _ = load(a)
     r = styles.convert(doc, cites, a.style, a.i_confirm_conversion)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(r.pop("text"), encoding="utf-8")
     dump(r, str(out) + ".mapping.json")
     print(f"wrote {out} and {out}.mapping.json; {len(r['changes'])} citations, identity preserved")

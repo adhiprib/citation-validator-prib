@@ -9,8 +9,8 @@ Contents: status rules, field comparison, sources, SciSpace, no network, integri
 | VERIFIED | A fetched record has the same title (case, accents, punctuation and a left-out subtitle are ignored), the first author or year agrees, and no compared field conflicts. |
 | METADATA_MISMATCH | The work exists but a field differs, the printed DOI is not registered, or an identifier leads to another work. |
 | AMBIGUOUS | Several records fit equally well, or only near matches exist. |
-| NOT_FOUND | Crossref and at least one other index answered, and neither has a match. |
-| UNVERIFIABLE | The kind of document is usually missing from these indexes (thesis, regulation, report, web page, many Indonesian journals), or there is too little to search with. |
+| NOT_FOUND | Crossref and at least one other index really answered a title search, and neither has a match. |
+| UNVERIFIABLE | The kind of document is usually missing from these indexes (thesis, regulation, report, web page, many Indonesian journals), no title could be read, or `--sources` left fewer than two indexes. |
 | ACCESS_ERROR | Too few sources could be reached to decide. |
 
 Similar wording only finds candidates. It never confirms one.
@@ -99,6 +99,10 @@ Record how much was read: `fulltext`, `abstract`, `metadata` or `none`.
 - An abstract can carry these at medium confidence. It cannot show that a paper does *not* say something.
 - NOT_SUPPORTED needs the full text.
 - Titles, topics and similarity support nothing.
+- The text must belong to the reference. Either the evidence URL holds the DOI, PMID or arXiv ID on record, or the title and first
+  author stand in the first 3,000 characters of the stored text. Otherwise the verdict becomes INSUFFICIENT_EVIDENCE. So
+  store a repository copy or publisher page from its title on.
+- `high` confidence needs the full text and a VERIFIED reference. `checks` lists passage, source identity and meaning apart.
 - For a direct quotation, check the words and the page. A PDF page and a printed page can differ.
 
 The tool proves that the passage exists, not that it means what the claim says. That judgement stays with the reader, so
@@ -106,8 +110,9 @@ write the reason in one sentence.
 
 ## Privacy and safety
 
-- Requests hold identifiers, titles, first authors and years. An unpublished title in a reference list is sent too; use
-  `--offline` if that is a problem.
+- Requests hold identifiers, titles, first authors and years, never the raw entry. A title that was parsed wrongly is sent as parsed,
+  so review `extract` first for sensitive files. An unpublished title in a reference list is sent too; use
+  `--offline` if that is a problem, and do not open `pending_urls.json` with a web tool then: its URLs hold the same data.
 - Only the hosts in `scripts/cvp/net.py` are contacted, over HTTPS, and redirects elsewhere are refused. URLs printed in
   references are never opened by the scripts.
 - XML with a DTD is refused. Report text is escaped, and CSV cells that start like a formula get a leading apostrophe.
