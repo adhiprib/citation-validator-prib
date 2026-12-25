@@ -1,7 +1,7 @@
 """The audit in plain sentences, sorted into: fix, check, fine. Shared by the Word report and the comments in the manuscript."""
 
 from .common import title_relation
-from .verify import missing_container
+from .verify import missing_container, to_confirm
 
 FIELD = {"id": dict(title="Judul", authors="Penulis", year="Tahun", container="Nama jurnal atau penerbitan", volume="Volume", issue="Nomor", pages="Halaman", doi="DOI", type="Jenis dokumen", bracket_title="Judul dalam kurung siku"),
          "en": dict(title="Title", authors="Authors", year="Year", container="Journal or publication", volume="Volume", issue="Issue", pages="Pages", doi="DOI", type="Document type", bracket_title="Title in brackets")}
@@ -21,6 +21,7 @@ S = {
         "CORRECTED": ("check", "Ada koreksi resmi", "Artikel ini punya koreksi resmi.", "Baca koreksinya. Bisa jadi data yang dikutip ikut berubah."),
         "CANDIDATE_HAS_NOTICE": ("check", "Mungkin sudah ditarik", "Ada karya yang mirip dan sudah ditarik atau diberi pernyataan kekhawatiran. Belum pasti karya yang sama.", "Pastikan dulu karya mana yang dimaksud."),
         "MINOR": ("check", "Beda kecil dengan sumber", "{field}: tertulis {cited}, di sumber {found}.", "Bandingkan dengan artikel aslinya. Catatan di sumber bisa juga yang kurang lengkap."),
+        "TO_CONFIRM": ("check", "Karya ditemukan, tetapi nama jurnal atau judul kedua belum pasti", "Karyanya ditemukan. {field}: tertulis {cited}, di sumber {found}.", "Cek isian ini di artikelnya. Belum tentu salah."),
         "NO_JOURNAL": ("check", "Nama jurnal tidak tertulis", "Nama jurnal tidak terbaca di entri ini. Di sumber: {found}.", "Tambahkan nama jurnalnya bila memang belum ada."),
         "NO_JOURNAL_BARE": ("check", "Nama jurnal tidak tertulis", "Nama jurnal atau prosiding tidak terbaca di entri ini.", "Tambahkan bila memang belum ada."),
         "TITLE_CUT": ("fix", "Judul terpotong", "Judulnya terpotong. DOI-nya cocok, judul lengkapnya: “{found}”.", "Lengkapi judulnya."),
@@ -35,7 +36,7 @@ S = {
         "TYPED_NUMBER": ("check", "Nomor sitasi diketik manual", "Nomor ini diketik manual, bukan dari aplikasi referensi, jadi tidak ikut berubah saat urutannya berubah.", "Sisipkan ulang lewat aplikasi referensi."),
         "TYPED_ALL": ("check", "Nomor sitasi diketik manual", "Semua nomor sitasi di teks diketik manual, jadi tidak ikut berubah saat urutannya berubah.", "Periksa ulang semua nomor setelah daftar pustaka berubah."),
         "CITES_RETRACTED": ("fix", None, "Sitasi {tag} memakai artikel yang sudah ditarik: {entries}.", "Ganti sumbernya, atau sebutkan bahwa artikel ini sudah ditarik."),
-        "by": "{ref} ditulis {name}", "candidate": " Yang paling mirip: “{t}”.", "more": " {names} ada di {refs}.", "id": "Pengenal",
+        "by": "{ref} ditulis {name}", "candidate": " Yang paling mirip: “{t}”.", "more": " {names} ada di {refs}.", "id": "Pengenal", "none": "tidak ada",
     },
     "en": {
         "RETRACTED": ("fix", "Retracted articles", "The publisher has retracted this article.", "Do not use it as support. Replace it, or say that it was retracted."),
@@ -51,6 +52,7 @@ S = {
         "CORRECTED": ("check", "Official correction", "This article has an official correction.", "Read it. The data you cite may have changed."),
         "CANDIDATE_HAS_NOTICE": ("check", "Possibly retracted", "A similar work was retracted or carries an expression of concern. It is not certain that it is the same work.", "First settle which work is meant."),
         "MINOR": ("check", "Small differences from the source", "{field}: cited as {cited}, on record {found}.", "Compare with the article itself. The record may also be incomplete."),
+        "TO_CONFIRM": ("check", "Work found, but the journal name or a second title is not confirmed", "The work was found. {field}: cited as {cited}, on record {found}.", "Check this detail in the article itself. It is not necessarily wrong."),
         "NO_JOURNAL": ("check", "No journal name", "No journal name could be read in this entry. On record: {found}.", "Add the journal if it is missing."),
         "NO_JOURNAL_BARE": ("check", "No journal name", "No journal or proceedings name could be read in this entry.", "Add it if it is missing."),
         "TITLE_CUT": ("fix", "Title cut short", "The title is cut short. The DOI is right, and the full title is: “{found}”.", "Complete the title."),
@@ -65,7 +67,7 @@ S = {
         "TYPED_NUMBER": ("check", "Citation number typed by hand", "This number was typed by hand, not inserted by the reference manager, so it will not renumber.", "Insert it again through the reference manager."),
         "TYPED_ALL": ("check", "Citation numbers typed by hand", "All citation numbers in the text were typed by hand, so they will not renumber.", "Check all numbers after any change to the list."),
         "CITES_RETRACTED": ("fix", None, "The citation {tag} uses a retracted article: {entries}.", "Replace the source, or say that it was retracted."),
-        "by": "{ref} is by {name}", "candidate": " The closest: “{t}”.", "more": " {names} is in {refs}.", "id": "The identifier",
+        "by": "{ref} is by {name}", "candidate": " The closest: “{t}”.", "more": " {names} is in {refs}.", "id": "The identifier", "none": "nothing",
     },
 }
 
@@ -114,6 +116,8 @@ def problems(audit, lang):
                 continue
             hard = m["result"] == "major" and not (soft and m["field"] == "title")
             add("MISMATCH" if hard else "MINOR", url, field=FIELD[lang][m["field"]], cited=short(m["cited"]), found=short(m["recorded"]))
+        for c in to_confirm(x):
+            add("TO_CONFIRM", url, field=FIELD[lang][c["field"]], cited=short(c["cited"]), found=short(c["recorded"] or s["none"]))
         journal = missing_container(x["raw"], x)
         if journal:
             add("NO_JOURNAL", url, found=short(journal))

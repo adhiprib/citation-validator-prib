@@ -5,7 +5,8 @@ import json
 import re
 
 from .common import BIB_STATUS, INTEGRITY_STATUS
-from .verify import missing_container
+from .plain import FIELD
+from .verify import missing_container, open_fields
 
 T = {
     "id": dict(title="Laporan audit referensi", source="Sumber", made="Dibuat", summary="Ringkasan", total="Jumlah referensi", bib="Status bibliografi",
@@ -21,6 +22,7 @@ T = {
                     "NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.",
                     "NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.",
                     "OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen."],
+               found="Karya ditemukan.", look="Cek sendiri: ", fields={k: v if k == "doi" else v.lower() for k, v in FIELD["id"].items()},
                unchecked="tidak bisa dipastikan dari catatan sumber", unread="tidak diperiksa (tidak terbaca di entri)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
     "en": dict(title="Reference audit report", source="Source", made="Created", summary="Summary", total="References", bib="Bibliographic status",
                integ="Integrity status", crit="Critical findings", none="None.", links="Citation consistency", fmt="Format check", per="Reference table",
@@ -35,6 +37,7 @@ T = {
                     "NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.",
                     "NO_NOTICE_FOUND does not guarantee that a work has never been retracted.",
                     "OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation."],
+               found="Work found.", look="Check by hand: ", fields={k: v if k == "doi" else v.lower() for k, v in FIELD["en"].items()},
                unchecked="not confirmed by the record", unread="not checked (no value read in the entry)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
 }
 
@@ -64,11 +67,14 @@ def _meta(r):
 
 def _advice(x, t):
     k = x["integrity"]["status"]
-    return " ".join(filter(None, [{"RETRACTED": t["ret"], "EXPRESSION_OF_CONCERN": t["eoc"], "CORRECTED": t["cor"]}.get(k), None if x["status"] == "VERIFIED" and k in ("RETRACTED", "EXPRESSION_OF_CONCERN", "CORRECTED") else t["act"][x["status"]]]))
+    look = open_fields(x)
+    act = " ".join(filter(None, [t["found"] if look and x["status"] == "VERIFIED" else t["act"][x["status"]], look and t["look"] + ", ".join(t["fields"][f] for f in look) + "."]))
+    return " ".join(filter(None, [{"RETRACTED": t["ret"], "EXPRESSION_OF_CONCERN": t["eoc"], "CORRECTED": t["cor"]}.get(k), None if x["status"] == "VERIFIED" and k in ("RETRACTED", "EXPRESSION_OF_CONCERN", "CORRECTED") and not look else act]))
 
 
 def _diff(x, t):
-    gaps = [f"{t[k]}: {', '.join(x[k])}" for k in ("unchecked", "unread") if x.get(k)]
+    on_record = {c["field"]: f" ({c['cited']} → {c['recorded']})" for c in x["comparison"] if c["field"] in x.get("unchecked", ()) and c["recorded"]}
+    gaps = [f"{t[k]}: {', '.join(f + on_record.get(f, '') for f in x[k])}" for k in ("unchecked", "unread") if x.get(k)]
     return "; ".join([f"{m['field']}: {m['cited']} → {'/'.join(map(str, m['recorded'])) if isinstance(m['recorded'], list) else m['recorded']}"
                      + (f" ({m['note']})" if m["note"] else "") for m in x["mismatches"]] + gaps)
 

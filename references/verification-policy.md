@@ -49,13 +49,15 @@ five fields were compared and agree.
 - **Journal**: equal, or an abbreviation that covers every significant word. A place in brackets or a parallel title after "="
   that only the record has is ignored. When the printed name differs in a generic word ("Jurnal Ilmiah X" and "X"), a subtitle, words in
   brackets or a parallel title that is not on record, it is listed under `unchecked` and the confidence is at most `medium`, provided the
-  volume or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. A series or section ("Series B") is another journal. For conferences, years, ordinals and words such as
+  volume or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. A series or section that
+  only the citation has, or two different ones ("Series B" and "Series A"), means another journal. A series that only the record has leaves the name unconfirmed. For conferences, years, ordinals and words such as
   "International Conference on" are ignored.
 - **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`; any other single number against `1-8` is a minor difference.
 - **Type**: a preprint and its journal version are separate records.
 - A field missing on either side is not compared and never counts as agreement. If the citation gives it and the record does not,
   it is listed under `unchecked` and in the report. Without journal, volume or pages the confidence is at most `medium`. Tell the user.
 - A second title in square brackets, such as the translation that APA asks for, is listed under `unchecked` as `bracket_title` when it is not on record.
+- An unconfirmed journal name or second title keeps the work VERIFIED, but the Word report puts the entry under "To check" with both values. Say so when you sum up.
 
 ## Sources
 

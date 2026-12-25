@@ -1,4 +1,5 @@
 """Findings of the second audit of version 1.1.0 (pull request 3 and issue 1). All works are made up."""
+import csv
 import re
 import subprocess
 import sys
@@ -6,6 +7,8 @@ import zipfile
 
 import pytest
 from conftest import ROOT, Web, cr
+from cvp import report, worddoc
+from cvp.common import container_relation
 from cvp.extract import parse_reference
 from cvp.web import web_record
 from test_web_search import ITEM, PAGE, RAW, T, check
@@ -101,7 +104,16 @@ def test_journal_name_that_is_not_on_record_is_named(run, journal):
     assert {m["field"] for m in r["mismatches"]} == {"container", "volume"}
 
 
-@pytest.mark.parametrize("journal", ["Journal of Heat Transfer (Series B)", "Journal of Heat Transfer: Section B"])
+@pytest.mark.parametrize("cited,recorded,want", [
+    ("X Journal (New Series B)", "X Journal (New Series A)", "different"), ("X Journal (Ser. B)", "X Journal (Ser. A)", "different"),
+    ("X Journal, Part II", "X Journal, Part I", "different"), ("X Journal (Ser. B)", "X Journal (Series B)", "same"),
+    ("X Journal", "X Journal (New Series A)", "variant"), ("X Journal", "X Journal (Series A)", "variant"), ("X Journal (New Series B)", "X Journal", "different"),
+    ("X Journal", "X Journal (New Series)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
+def test_series_marks(cited, recorded, want):
+    assert container_relation(cited, recorded) == want
+
+
+@pytest.mark.parametrize("journal", ["Journal of Heat Transfer (Series B)", "Journal of Heat Transfer: Section B", "Journal of Heat Transfer (New Series B)"])
 def test_other_series_is_another_journal(run, journal):
     r = run(RAW_X.format(j=journal, n="12(3), 1–9"), Web([cr()]))
     assert [(m["field"], m["result"]) for m in r["mismatches"]] == [("container", "major")]
@@ -115,7 +127,62 @@ def test_second_title_in_brackets(run):
     assert run(raw, Web([cr(title=f"{t} = {second}")]))["unchecked"] == []
 
 
-@pytest.mark.parametrize("note", ["Doctoral dissertation, Universitas Contoh", "Skripsi, Universitas Contoh", "Data set", "in Indonesian", "Artikel ini dalam bahasa Indonesia"])
+@pytest.mark.parametrize("second", ["Harga saham", "Computer vision for turbulent flows", "Pengaruh kualitas video pada konsumen", "Experimental study of flow in pipes",
+                                    "Laporan keuangan dan harga saham", "Internet of things", "Data mining"])
+def test_short_or_technical_second_title_is_kept(run, second):
+    r = run(RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9").replace("beds.", f"beds [{second}]."), Web([cr()]))
+    assert (r["status"], r["confidence"], r["unchecked"]) == ("VERIFIED", "medium", ["bracket_title"])
+
+
+def test_brackets_that_belong_to_the_title(run):
+    t = "Heat transfer in packed beds of [Cu(NH3)4]"
+    r = run(RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9").replace("Heat transfer in packed beds", t), Web([cr(title=t)]))
+    assert (r["status"], r["confidence"], r["unchecked"]) == ("VERIFIED", "high", [])
+
+
+# -- what the reader of the reports sees
+def reports(x, tmp_path, lang):
+    au = {"source": "in.md", "created": "2026-12-25T00:00:00Z", "results": [x], "issues": [], "citations": [], "format": [], "claims": [], "notes": []}
+    counts = worddoc.write_report(tmp_path / "r.docx", au, lang)
+    report.write_csv(tmp_path / "a.csv", au)
+    with zipfile.ZipFile(tmp_path / "r.docx") as z:
+        text = re.sub(r"<[^>]+>", "", z.read("word/document.xml").decode())
+    with open(tmp_path / "a.csv", encoding="utf-8-sig", newline="") as f:
+        return counts, text, next(csv.DictReader(f)), report._advice(x, report.T[lang])
+
+
+@pytest.mark.parametrize("year", [2020, 2016])
+def test_unconfirmed_details_reach_the_reader(run, tmp_path, year):
+    raw = RAW_X.format(j="Journal of Heat Transfer: Fictional Reviews", n="12(3), 1–9").replace("beds.", "beds [Pengaruh biaya terhadap harga jual di pasar].")
+    x = run(raw, Web([cr(year=year)]))
+    counts, text, row, advice = reports(x, tmp_path, "id")
+    assert counts["fine"] == 0 and counts["check" if year == 2020 else "fix"] == 1 and "Tidak ada masalah" not in text
+    for part in ("tertulis Journal of Heat Transfer: Fictional Reviews, di sumber Journal of Heat Transfer", "tertulis Pengaruh biaya terhadap harga jual di pasar, di sumber tidak ada"):
+        assert part in text
+    assert "nama jurnal" in advice and "judul dalam kurung siku" in advice and "Tidak perlu perubahan" not in advice
+    assert "No change needed" not in row["recommendation"] and "journal" in row["recommendation"] and "Journal of Heat Transfer: Fictional Reviews → " in row["differences"]
+
+
+def test_missing_pages_stay_a_footnote_in_any_entry(run, tmp_path):
+    for year, group in ((2020, "fine"), (2016, "fix")):
+        x = run(RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9"), Web([cr(year=year, page=None)]))
+        counts, text, row, _ = reports(x, tmp_path, "en")
+        assert counts[group] == 1 and "check these yourself: R1 (pages)" in text and "Check by hand: pages." in row["recommendation"]
+
+
+def test_fields_of_another_work_are_not_listed(run, tmp_path):
+    x = run(RAW_X.format(j="Journal of Heat Transfer: Fictional Reviews", n="12(3), 1–9"), Web([cr(title="Growth of maize under drought", authors=("Toto",), page=None)]))
+    counts, text, row, _ = reports(x, tmp_path, "en")
+    assert counts["fix"] == 1 and "The work was found" not in text and "Check by hand" not in row["recommendation"]
+
+
+def test_clean_entry_needs_no_action(run, tmp_path):
+    counts, text, row, _ = reports(run(RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9"), Web([cr()])), tmp_path, "en")
+    assert counts["fine"] == 1 and "No problems were found" in text and row["recommendation"] == "No change needed."
+
+
+@pytest.mark.parametrize("note", ["Internet", "Diakses 5 Januari 2020", "Tesis magister, Universitas Contoh", "Unpublished master’s thesis", "Computer software", "J", "PowerPoint slides",
+                                  "Doctoral dissertation, Universitas Contoh", "Skripsi, Universitas Contoh", "Data set", "in Indonesian", "Artikel ini dalam bahasa Indonesia"])
 def test_document_type_in_brackets_is_no_title(note):
     r = parse_reference(f"Smith, A. (2020). Heat transfer in packed beds [{note}]. Journal of Heat Transfer, 12(3), 1–9.")
     assert r["title"] == "Heat transfer in packed beds" and "bracket_title" not in r

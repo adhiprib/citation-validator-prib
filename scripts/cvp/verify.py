@@ -15,6 +15,8 @@ def best_title(ref, rec):
     order = {"exact": 0, "subtitle": 1, "added_subtitle": 2, "truncated": 3, "cut_record": 4, "similar": 5, "different": 6, "unknown": 7}
     titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
     rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
+    if rel not in ("exact", "subtitle") and ref.get("bracket_title") and any(title_relation(f"{ref['title']} [{ref['bracket_title']}]", t) == "exact" for t in titles):
+        return "exact"  # brackets that belong to the title
     if rel not in ("exact", "subtitle"):  # one side gives the title in two languages
         recorded = titles + [p for t in titles for p in title_parts(t)]
         known = [any(title_relation(c, t) == "exact" for t in recorded) for c in title_parts(ref.get("title")) or [ref.get("title")]]
@@ -47,7 +49,7 @@ def compare(ref, rec):
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     second = ref.get("bracket_title")
-    if second and not any(title_relation(second, t) in ("exact", "subtitle") for r in [rec.get("title"), *rec.get("alt_titles", [])] if r for t in [r, *title_parts(r)]):
+    if second and not any(title_relation(second, t) in ("exact", "subtitle") or title_relation(f"{ref.get('title')} [{second}]", t) == "exact" for r in [rec.get("title"), *rec.get("alt_titles", [])] if r for t in [r, *title_parts(r)]):
         # APA asks the writer to add a translation in brackets, so it is often absent from the record. It is named, not counted as an error.
         add("bracket_title", second, None, "n/a", "the title in brackets is not on record")
 
@@ -190,6 +192,16 @@ def _translated(ref, rec, cmp_):
     known = sum(any(same_person(a, r) != "no" for r in ra) for a in ca)
     return _r(cmp_, "title") == "major" and all(_r(cmp_, f) == "ok" for f in ("container", "year", "volume", "pages")) \
         and (known > 1 or known == len(ca) == len(ra) == 1) and _other_language(ref.get("title"), rec.get("title"))
+
+
+def open_fields(result, *kinds):
+    """The unchecked and unread fields of the cited work. The gaps in the record of another work do not matter."""
+    return [f for k in kinds or ("unchecked", "unread") for f in result.get(k) or []] if _r(result["comparison"], "title") != "major" else []
+
+
+def to_confirm(result):
+    """Comparison rows of a printed journal name or second title that the record does not confirm. The work was found, yet a person has to look at these."""
+    return [c for c in result["comparison"] if c["field"] in ("container", "bracket_title") and c["field"] in open_fields(result, "unchecked")]
 
 
 def _unread(ref, cmp_):

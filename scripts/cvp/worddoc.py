@@ -9,6 +9,7 @@ from xml.parsers import expat
 from xml.sax.saxutils import escape, quoteattr
 
 from .extract import _docx
+from .verify import open_fields
 from .plain import FIELD, bucket, describe, problems, short
 
 NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -332,7 +333,8 @@ def write_report(path, audit, lang="id"):
         b += [_said(d, [p], t) for p in pr["general"]]
     label = lambda u: FIELD[lang][u].lower() if u != "doi" else "DOI"
     for key, k in (("gaps", "unchecked"), ("unread", "unread")):
-        gaps = [f"{names[x['id']]} ({', '.join(map(label, x[k]))})" for x in res if group[x["id"]] == "fine" and x.get(k)]
+        left = lambda x: [f for f in open_fields(x, k) if f not in ("container", "bracket_title")]  # those two are listed as findings
+        gaps = [f"{names[x['id']]} ({', '.join(map(label, left(x)))})" for x in res if left(x)]
         if gaps:
             b.append(d.p(d.run(t[key] + "; ".join(gaps) + ".", color="555F6B", size=18)))
     _pack(path, d, t["title"])

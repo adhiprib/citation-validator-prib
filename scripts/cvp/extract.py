@@ -205,9 +205,20 @@ _ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6
 _YEARLIKE_NO = re.compile(r"(?<![\w(–-])(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})(?P<art>, ?(?P<a>(?!))?(?P<b>(?:1[6-9]|20)\d{2}))[.\s]*$")
 
 
-_FORMAT = re.compile(r"\b(?:skripsi|tesis|disertasi|thesis|dissertation|laporan|report|data ?set|software|perangkat lunak|computer|app|video|film|podcast|audio|internet|online|"
-                     r"daring|preprint|manuscript|naskah|paper|makalah|poster|presentation|presentasi|conference|slides?|powerpoint|abstract|abstrak|review of|editorial|letter|"
-                     r"article in|artikel dalam|in [a-z]+$|dalam bahasa|translated|unpublished|tidak diterbitkan|press release|siaran pers|web ?(?:page|site)|halaman web|erratum|retracted)\b", re.I)
+# Notes in square brackets after a title, as whole phrases. Anything else there may be a second title.
+_LANGUAGE = (r"(?:indonesian?|inggris|english|melayu|malay|jawa|javanese|sunda|arab|arabic|belanda|dutch|jerman|german|perancis|prancis|french|spanyol|spanish|portugis|portuguese|"
+             r"italia|italian|rusia|russian|ukrainian|polish|czech|turki|turkish|persian|farsi|jepang|japanese|korea|korean|mandarin|cina|tionghoa|chinese|thai|vietnam|vietnamese)")
+_NOTE = re.compile(
+    r"(?:(?:un)?published |unpublished |(?:doctoral|doctor.?s?|master.?s?|bachelor.?s?|undergraduate|ph\.? ?d\.?|m\.? ?sc\.?|honou?rs) )*"
+    r"(?:skripsi|tesis|disertasi|thesis|dissertation)(?: (?:sarjana|magister|doktor(?:al)?|s[123]|program\b.*|universit.*|institut.*|politeknik.*|tidak (?:di)?(?:terbitkan|publikasikan)))?(?:\s*[,;:(].*)?"
+    r"|(?:raw )?data ?sets?|data|(?:computer |mobile |perangkat )?(?:software|lunak|programs?|code|apps?)(?: manual)?|(?:youtube |online )?video(?: file| recording)?|film|motion picture|(?:audio )?podcast(?: episode)?"
+    r"|audio(?: file)?|internet|online|on-?line|daring|preprints?|(?:unpublished |submitted )?manuscripts?(?: (?:submitted for publication|in preparation|in press))?|naskah"
+    r"|(?:conference |oral )?(?:papers?|posters?|slides?|presentations?|sessions?|abstracts?|presentation|abstrak|makalah|presentasi)(?: presentation| session)?|(?:powerpoint|lecture) (?:slides|presentation|notes)|pdf"
+    r"|review of the (?:book|film|article)\b.*|book review|resensi buku|review|editorial|letter(?: to the editor)?|(?:technical |annual )?report|laporan(?: teknis| tahunan| akhir)?"
+    r"|press release|siaran pers|web ?(?:page|site)|halaman web|blog post|erratum|corrigendum|retracted(?: article)?|withdrawn|in press|translated(?: from .*)?|terjemahan"
+    r"|(?:cited|accessed|diakses|updated)\b.*\d.*"
+    r"|(?:(?:article|artikel|text|paper|abstract)(?: ini)? )?(?:in|dalam|bahasa|dalam bahasa) " + _LANGUAGE + r"\b.*|" + _LANGUAGE
+    + r"|[a-z]{1,2}(?:/[a-z]{2})?", re.I)
 
 
 def kind_of(raw):
@@ -297,7 +308,7 @@ def parse_reference(raw):
     f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
     m = re.search(r"\s*\[([^\]]*)\]$", f["title"] or "")
     f["title"] = (f["title"] or "")[:m.start() if m else None].strip(" .,") or None
-    if m and len(m[1].split()) >= 3 and not _FORMAT.search(m[1]):  # a second title, not "[Doctoral dissertation, ...]"
+    if m and re.search(r"[^\W\d_]", m[1]) and not _NOTE.fullmatch(m[1].strip(" .,")):  # not "[Doctoral dissertation, ...]" or "[in Indonesian]"
         f["bracket_title"] = m[1].strip(" .,")
 
     # "25, 101058", "25, Article 101058", "vol. 25, Art. no. 101058": an article number after the volume, no issue, no page range.

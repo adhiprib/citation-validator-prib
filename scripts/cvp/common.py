@@ -184,21 +184,27 @@ _EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "confe
           "internasional", "its"}
 
 
-_PART_IN_BRACKETS = re.compile(r"\(\s*(?:section|series|part|seri|bagian|[a-z])\b", re.I)
+_SERIES_MARK = re.compile(r"\b(?:sect(?:ion)?|sec|series?|ser|part|pt|seri|bagian)\s+([a-z]|[ivx]{2,4})\b")
 
 
-def _names_of(text):
-    """The name itself, plus its forms without a place in brackets or a parallel title. "(Series B)" is no place."""
+def _series_mark(text):
+    """The letter in "Series B", "(New Ser. B)" or "Part II"."""
+    m = _SERIES_MARK.search(norm(text))
+    return m[1] if m else None
+
+
+def _names_of(text, keep_series=False):
+    """The name itself, plus its forms without a place in brackets or a parallel title."""
     text = str(text or "")
     out = {text}
     for t in [text, *re.split(r"\s=\s", text)]:
-        out.add(t if _PART_IN_BRACKETS.search(t) else re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
+        out.add(t if keep_series and _series_mark(t) else re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
     return {t for t in out if norm(t)}
 
 
 def _without_subtitle(text):
     head, sep, tail = str(text or "").partition(":")
-    return head if sep and norm(head) and not _PART.match(tail) else None
+    return head if sep and norm(head) and not _PART.match(tail) and not _series_mark(tail) else None
 
 
 def _event_words(text):
@@ -226,8 +232,11 @@ def container_relation(cited, recorded, event=False):
     m = journal_match(cited, recorded)
     if m is None:
         return None
+    marks = _series_mark(cited), _series_mark(recorded)
+    if None not in marks and marks[0] != marks[1]:
+        return "different"  # Series A and Series B are two journals
     if m or any(journal_match(cited, b) for b in _names_of(recorded)):
-        return "same"
+        return "same" if m or marks[0] == marks[1] else "variant"  # the citation leaves out the series
     if event:
         a, b = _event_words(cited), _event_words(recorded)
         if len(a & b) >= 2 and a == b:
@@ -235,8 +244,8 @@ def container_relation(cited, recorded, event=False):
         if len(a & b) >= 3 and (a <= b or b <= a):
             return "partial"
     bare = lambda t: [w for w in norm(t).split() if w not in _GENERIC | _STOP]
-    if any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)) \
-            or bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
+    if any(journal_match(a, b) for a in _names_of(cited, True) for b in _names_of(recorded)) \
+            or bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited, True) for b in _names_of(recorded)):
         return "variant"
     # One side against the other's short form, never short form against short form.
     short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)
