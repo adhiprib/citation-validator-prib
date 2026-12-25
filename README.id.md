@@ -117,9 +117,10 @@ pip install pytest && python -m pytest tests          # 88 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 88 tes luring lulus. Tes langsung belum dijalankan karena lingkungan pengembangan tidak dapat menjangkau layanan
-tersebut; jawaban pada contoh dibaca lewat peramban. Adapter PubMed, arXiv, Semantic Scholar, dan Open Library baru diuji
-dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
+Semua 88 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
+Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
+sebagian besar pencarian tanpa kunci, dan Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
 [`docs/AUDIT.md`](docs/AUDIT.md) (bahasa Inggris).
 
 ## Kredit
@@ -129,7 +130,7 @@ Tidak ada kode yang disalin dari proyek yang diulas di [`docs/AUDIT.md`](docs/AU
 | Karya | Cara dipakai | Lisensi |
 |---|---|---|
 | [Gaya CSL](https://github.com/citation-style-language/styles), proyek Citation Style Language dan para penulis yang tercantum di tiap berkas | dua belas berkas gaya disertakan tanpa perubahan di `assets/csl` | CC BY-SA 3.0 |
-| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | dependensi opsional untuk menyusun format referensi; tidak disertakan | BSD-2-Clause |
+| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | dependensi opsional untuk menyusun format referensi; tidak disertakan | BSD-2-Clause-Views |
 | [pypdf](https://github.com/py-pdf/pypdf) | dependensi opsional untuk membaca PDF; tidak disertakan | BSD-3-Clause |
 | [ref-verify](https://github.com/Moonweave-Research/ref-verify), Moonweave-Research | gagasan: "belum terkonfirmasi" dipisahkan dari "salah" | MIT |
 | [citation_verification](https://github.com/Agents4Academia-AI/citation_verification), Agents4Academia-AI | gagasan: kutipan bukti untuk setiap klaim | MIT |

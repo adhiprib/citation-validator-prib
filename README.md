@@ -118,9 +118,11 @@ pip install pytest && python -m pytest tests          # 88 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 88 offline tests pass. The live check has not been run yet: the development sandbox could not reach the services. The
-replies used in the example were read in a browser instead. These adapters have been tested with mock replies only:
-PubMed, arXiv, Semantic Scholar and Open Library. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
+All 88 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
+METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
+OpenAlex refused most searches without a key, and Semantic Scholar refused all of them. PubMed has been tested with mock
+replies only. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
 projects and the design decisions.
 
 ## Credits
@@ -130,7 +132,7 @@ No code was copied from the projects reviewed in [`docs/AUDIT.md`](docs/AUDIT.md
 | Work | How it is used | Licence |
 |---|---|---|
 | [CSL styles](https://github.com/citation-style-language/styles), Citation Style Language project and the authors named in each file | twelve style files bundled unmodified in `assets/csl` | CC BY-SA 3.0 |
-| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | optional dependency that formats references; not bundled | BSD-2-Clause |
+| [citeproc-py](https://github.com/citeproc-py/citeproc-py) | optional dependency that formats references; not bundled | BSD-2-Clause-Views |
 | [pypdf](https://github.com/py-pdf/pypdf) | optional dependency that reads PDF files; not bundled | BSD-3-Clause |
 | [ref-verify](https://github.com/Moonweave-Research/ref-verify), Moonweave-Research | idea: keep "not confirmed" apart from "wrong" | MIT |
 | [citation_verification](https://github.com/Agents4Academia-AI/citation_verification), Agents4Academia-AI | idea: quoted evidence for each claim | MIT |
