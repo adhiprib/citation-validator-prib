@@ -7,7 +7,7 @@ The cache holds only service replies. Do not publish the output of a confidentia
 
 ```
 tool, source, created
-results[]   id, label, raw, status, confidence, reason, record, comparison[], mismatches[], findings[],
+results[]   id, label, raw, status, confidence, reason, record, comparison[], mismatches[], unchecked[], findings[],
             evidence[] {source, family, url, accessed}, independent_families[], candidates[],
             integrity {status, notices[], checked[], note}, search_log[], parse_notes[]
 issues[]    ORPHAN_CITATION, UNCITED_REFERENCE, AMBIGUOUS_CITATION, DUPLICATE_REFERENCE, POSSIBLE_VERSION_PAIR, SIMILAR_TITLE,
@@ -16,8 +16,10 @@ citations[] in-text citations with location and linked ref_ids
 style, format[], claims[], warnings[], notes[]
 ```
 
+`unchecked[]` names the fields that the citation gives and the record lacks.
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
-`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE.
+`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE,
+RECORD_TITLE_CUT, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE.
 
 | Issue | Meaning |
 |---|---|

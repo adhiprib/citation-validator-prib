@@ -43,30 +43,35 @@ jawaban layanan yang direkam pada 25 Desember 2026 (laporan lengkap: [`examples/
 
 **Status VERIFIED cukup bisa dipercaya. Status lain berarti "periksa dengan tangan", bukan "palsu".**
 
-Kami menguji audit otomatisnya pada 130 referensi yang jawabannya sudah diketahui, 25 Desember 2026 (versi `8fbe59e`):
+Kami menguji audit otomatisnya pada 145 referensi yang jawabannya sudah diketahui, 25 Desember 2026 (versi 1.0.1). Referensi ini belum
+pernah dipakai untuk memperbaiki kodenya:
 
 | Yang diuji | Hasil | Rentang keyakinan 95% |
 |---|---|---|
-| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 0 dari 60 | 0-6% |
-| Hasil VERIFIED yang memang benar | 37 dari 37 | 91-100% |
+| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 1 dari 75 | 0-7% |
+| Hasil VERIFIED yang memang benar | 45 dari 46 (98%) | 89-100% |
 | Referensi karangan yang tertangkap | 25 dari 30 (83%) | 66-93% |
-| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 24 dari 30 (80%) | 63-90% |
+| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 36 dari 45 (80%) | 66-89% |
 | Artikel yang diretraksi dan dilaporkan | 10 dari 10 | 72-100% |
-| Referensi asli yang langsung VERIFIED | 29 dari 60 (48%) | 36-61% |
+| Referensi asli yang langsung VERIFIED | 37 dari 60 (62%) | 49-73% |
+
+Satu referensi yang lolos itu nomor volumenya salah. Catatan resminya tidak memuat volume, jadi tidak ada yang bisa dibandingkan. Laporan
+menyebut isian seperti itu sebagai "tidak diperiksa".
 
 Arti tiap status bagi Anda:
 
 | Status | Yang perlu dilakukan |
 |---|---|
-| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan, jadi kesalahan di situ bisa terlewat. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
-| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 9 dari 60 referensi asli ditandai keliru, kebanyakan karena nama jurnal ditulis berbeda. |
-| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 3 dari 60 referensi asli dalam pengujian. |
+| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak diperiksa", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
+| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 7 dari 60 referensi asli ditandai keliru, antara lain karena nama konferensi atau seri buku tercatat berbeda. |
+| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 6 dari 60 referensi asli dalam pengujian. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |
 
 - **Artikel Indonesia tanpa DOI:** alat ini belum bisa membedakan yang asli dari yang karangan. Kelima referensi karangan berbahasa
-  Indonesia mendapat UNVERIFIABLE, begitu juga empat artikel asli. Periksa referensi seperti ini di GARUDA.
+  Indonesia mendapat UNVERIFIABLE, begitu juga lima artikel asli. Periksa referensi seperti ini di GARUDA.
 - **Batas pengujian:** jumlah sampelnya kecil dan semua referensi karangan ditulis oleh satu model (Claude). Pemeriksaan klaim, SciSpace,
   dan pengecekan lanjutan dengan tangan tidak diuji. OpenAlex dan Semantic Scholar menolak semua permintaan. Hasil di bidang Anda bisa berbeda.
+- **Lama audit:** sekitar 48 referensi memerlukan 9 sampai 16 menit tanpa kunci API.
 
 Cara uji, daftar referensi, dan kunci jawaban: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark) (bahasa Inggris).
 
@@ -151,8 +156,9 @@ Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar ya
 | Variabel | Fungsi |
 |---|---|
 | `CVP_MAILTO` | alamat email Anda, untuk jalur Crossref yang lebih cepat |
-| `OPENALEX_API_KEY` | tanpa kunci, OpenAlex sering menolak pencarian |
-| `S2_API_KEY`, `NCBI_API_KEY` | batas permintaan lebih tinggi |
+| `OPENALEX_API_KEY` | tanpa kunci, OpenAlex menolak hampir semua pencarian dalam pengujian kami (HTTP 429) |
+| `S2_API_KEY` | tanpa kunci, Semantic Scholar menolak semua pencarian dalam pengujian kami (HTTP 429) |
+| `NCBI_API_KEY` | batas permintaan PubMed lebih tinggi |
 
 Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
 Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) terhubung, asisten juga mencari di sana untuk entri yang
@@ -175,14 +181,14 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 173 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 224 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 173 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 224 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
-sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
+sebagian pencarian tanpa kunci, pada beberapa tes hampir semuanya. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
 [`docs/AUDIT.md`](docs/AUDIT.md) (bahasa Inggris).
 
 ## Kredit

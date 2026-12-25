@@ -43,30 +43,35 @@ on 25 December 2026 (full report in [`examples/report_en.md`](examples/report_en
 
 **VERIFIED can be trusted fairly well. Any other status means "check this by hand", not "this is fake".**
 
-We tested the automatic audit on 130 references with known answers on 25 December 2026 (version `8fbe59e`):
+We tested the automatic audit on 145 references with known answers on 25 December 2026 (version 1.0.1). None of them had been used
+to improve the code:
 
 | What was tested | Result | 95% confidence interval |
 |---|---|---|
-| Invented or altered references that passed as VERIFIED | 0 of 60 | 0-6% |
-| VERIFIED results that were correct | 37 of 37 | 91-100% |
+| Invented or altered references that passed as VERIFIED | 1 of 75 | 0-7% |
+| VERIFIED results that were correct | 45 of 46 (98%) | 89-100% |
 | Invented references that were caught | 25 of 30 (83%) | 66-93% |
-| Altered references where the changed field was named | 24 of 30 (80%) | 63-90% |
+| Altered references where the changed field was named | 36 of 45 (80%) | 66-89% |
 | Retracted papers that were reported | 10 of 10 | 72-100% |
-| Genuine references that came out VERIFIED | 29 of 60 (48%) | 36-61% |
+| Genuine references that came out VERIFIED | 37 of 60 (62%) | 49-73% |
+
+The one that passed had a wrong volume. The official record has no volume, so there was nothing to compare. The report lists such fields as
+"not checked".
 
 What each status means for you:
 
 | Status | What to do |
 |---|---|
-| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared, so an error there can go unnoticed. Whether it supports the claim is a separate check. |
-| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 9 of the 60 genuine references were flagged by mistake, mostly because a journal name was written differently. |
-| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 3 of the 60 genuine references were. |
+| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not checked"; look at it yourself. Whether it supports the claim is a separate check. |
+| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 7 of the 60 genuine references were flagged by mistake, often because a conference or book series is recorded under another name. |
+| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 6 of the 60 genuine references were. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |
 
 - **Indonesian articles without a DOI:** the tool could not tell real ones from invented ones. All five invented Indonesian
-  references came out UNVERIFIABLE, as did four genuine ones. Look these up in GARUDA.
+  references came out UNVERIFIABLE, as did five genuine ones. Look these up in GARUDA.
 - **Limits of the test:** the groups are small, and one model (Claude) wrote all the invented references. Claim checking, SciSpace
   and follow-up by hand were not tested, and OpenAlex and Semantic Scholar refused every request. Your field may give other figures.
+- **Time:** a list of about 48 references took 9 to 16 minutes without API keys.
 
 Method, reference lists and answer key: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark).
 
@@ -151,8 +156,9 @@ No key is required. These environment variables help with long lists:
 | Variable | Effect |
 |---|---|
 | `CVP_MAILTO` | your email address, for Crossref's faster pool |
-| `OPENALEX_API_KEY` | OpenAlex often refuses searches without a key |
-| `S2_API_KEY`, `NCBI_API_KEY` | higher limits |
+| `OPENALEX_API_KEY` | OpenAlex refused nearly all searches without a key in our tests (HTTP 429) |
+| `S2_API_KEY` | Semantic Scholar refused all searches without a key in our tests (HTTP 429) |
+| `NCBI_API_KEY` | higher limit for PubMed |
 
 If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
 If the [SciSpace connector](https://claude.com/marketplace/connectors/scispace) is connected, the assistant also searches there for
@@ -176,14 +182,14 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 173 tests, no network
+pip install pytest && python -m pytest tests          # 224 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 173 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 224 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
-OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock
+OpenAlex refused part of the searches without a key, in some runs nearly all; Semantic Scholar refused all of them. PubMed has been tested with mock
 replies only. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
 projects and the design decisions.
 
