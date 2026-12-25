@@ -25,9 +25,7 @@ jobs:
       # The baseline version reads the replies stored by the first audit, so both judge the same evidence.
       - run: |
           git worktree add ../baseline "$BASELINE"
-          # 63de0c8 asks a refusing host again every minute, which takes over an hour without API keys. The pause is lengthened here;
-          # it changes the running time, not the rules by which a reference is judged.
-          time python -c "import sys; sys.path.insert(0, 'scripts'); import cv, cvp.net; cvp.net.PAUSE = 1e9; cv.main()" audit benchmark/set2/${{ matrix.list }}.md --list --cache cache --out new/${{ matrix.list }}
+          time python scripts/cv.py audit benchmark/set2/${{ matrix.list }}.md --list --cache cache --out new/${{ matrix.list }}
           time python ../baseline/scripts/cv.py audit benchmark/set2/${{ matrix.list }}.md --list --cache cache --out old/${{ matrix.list }}
       - name: Print the audits
         if: always()
