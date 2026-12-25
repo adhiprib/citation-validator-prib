@@ -225,6 +225,7 @@ def openlibrary_isbn(c, isbn):
     title = b.get("title")
     return rec("openlibrary", e, title=title, alt_titles=[f"{title}: {b['subtitle']}"] if b.get("subtitle") else [],
                authors=[_person(a.get("name")) for a in b.get("authors") or []], years=[int(y.group())] if y else [],
+               parts=[t["title"] for t in b.get("table_of_contents") or [] if isinstance(t, dict) and t.get("title")],
                type="book", isbn=[isbn], publisher=", ".join(p["name"] for p in b.get("publishers") or []),
                evidence_url=b.get("url") or e["url"])
 

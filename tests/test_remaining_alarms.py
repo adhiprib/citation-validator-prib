@@ -1,4 +1,6 @@
 """False alarms that were left after the second accuracy test. The entries are made up."""
+import json
+
 import pytest
 from conftest import Web, cr
 from cvp.common import number_match, title_relation
@@ -70,3 +72,20 @@ def test_conference_name_against_the_series_that_printed_it():
     assert event(ieee.replace("in *Flow 2020*", "*Applied Flow Letters*")) == "major"  # a journal, not an event
     assert event(ieee.replace("Flow 2020", "E3S Web of Conferences")) == "major"  # another series
     assert event(ieee, journal="Applied Energy") == "major"
+
+
+class Library(Web):
+    def __call__(self, url, headers, timeout):
+        if "/api/books" in url:
+            book = {"title": "Handbook of pumps and valves", "authors": [{"name": "Ann Smith"}], "publish_date": "2009",
+                    "table_of_contents": [{"title": "v. 1. Pumps"}, {"title": "v. 2. Check valves"}]}
+            return 200, {}, json.dumps({"ISBN:9780000000002": book}).encode()
+        return super().__call__(url, headers, timeout)
+
+
+@pytest.mark.parametrize("volume,author,code", [("Volume 2: Check valves", "Smith A", "RECORD_IS_A_SET"),
+                                                ("Volume 2: Bird songs", "Smith A", "IDENTIFIER_POINTS_TO_OTHER_WORK"),
+                                                ("Volume 2: Check valves", "Tanaka B", "IDENTIFIER_POINTS_TO_OTHER_WORK")])
+def test_isbn_of_a_multi_volume_set(run, volume, author, code):
+    r = run(f"{author}. Pumps and Valves: {volume}. Wiley; 2009. ISBN 9780000000002", Library())
+    assert r["status"] == "METADATA_MISMATCH" and codes(r) == [code]

@@ -129,6 +129,13 @@ def _r(cmp_, field):
     return next((c["result"] for c in cmp_ if c["field"] == field), "n/a")
 
 
+def _is_volume_of(ref, rec):
+    """"Set: Volume 2: Name" against a catalogue record of the set whose contents list "v. 2. Name"."""
+    number = re.compile(r"^\s*(?:v|vol|volume|part|pt|jilid|band|bd)\b\.?\s*\d+\s*[.:,]?\s*", re.I)
+    names = {norm(number.sub("", p)) for p in rec.get("parts") or []} - {""}
+    return norm(number.sub("", re.split(r":\s*", ref.get("title") or "")[-1])) in names
+
+
 def _unchecked(cmp_):
     """Fields that the citation gives and the record cannot confirm. Agreement elsewhere says nothing about them."""
     return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
@@ -313,6 +320,10 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
             next(c for c in wrong[1] if c["field"] == "title")["note"] = "the two titles are in different languages, so one may be a translation"
             findings.append({"code": "TITLE_IN_OTHER_LANGUAGE", "severity": "warning", "detail": f"recorded title: {wrong[0]['title']}"})
             return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
+        if _r(wrong[1], "authors") in ("ok", "minor") and _r(wrong[1], "year") in ("ok", "minor") and _is_volume_of(ref, wrong[0]):
+            next(c for c in wrong[1] if c["field"] == "title")["note"] = "the record describes the whole set; the cited volume is in its contents"
+            findings.append({"code": "RECORD_IS_A_SET", "severity": "warning", "detail": f"the catalogue lists the set under this ISBN: {wrong[0]['title']}"})
+            return out("METADATA_MISMATCH", wrong, "medium", "The ISBN leads to the record of a multi-volume set that contains the cited volume. Check the title page")
         if _r(wrong[1], "title") == "minor":
             return out("METADATA_MISMATCH", wrong, "medium", "The identifier leads to a record whose title differs slightly or continues where the cited one stops")
         if _r(wrong[1], "title") in ("ok", "n/a"):
