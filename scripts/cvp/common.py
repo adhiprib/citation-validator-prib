@@ -12,7 +12,7 @@ CLAIM_STATUS = ("SUPPORTED", "PARTIALLY_SUPPORTED", "CONTRADICTED", "NOT_SUPPORT
 
 _SPECIAL = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ß": "ss", "æ": "ae",
                           "œ": "oe", "ı": "i", "’": "'", "‘": "'", "`": "'"})
-_NOTICE_PREFIX = re.compile(r"^\s*(retracted(\s+article)?|withdrawn|expression of concern)\s*[:\-–]\s*", re.I)
+_NOTICE_PREFIX = re.compile(r"^\s*(?:(?:retracted(?:\s+article)?|withdrawn|expression of concern)\s*[:\-–]|\[(?:retracted(?:\s+article)?|withdrawn)\])\s*", re.I)
 
 
 def norm(text):
@@ -34,15 +34,20 @@ _WORDS = {
     "de": "der die das und von für mit eine einer zur zum im bei auf den des", "fr": "le la les des et une du pour dans sur avec par au aux",
     "es": "el los las de del en para con por una y la", "pt": "o os as da do das dos em para com por uma e na no"}
 _WORDS = {k: set(v.split()) for k, v in _WORDS.items()}
+FUNCTION_WORDS = set().union(*_WORDS.values()) - {"analisis", "studi", "analysis", "study", "effect", "pengaruh", "sistem", "uji", "comparison", "evaluation", "perbandingan"}
 _AFFIX_ID = re.compile(r"(?:pe[nmrl]\w{3,}an|ke\w{4,}an|me\w{4,}kan|di\w{3,}kan|\w{4,}asi|\w{4,}nya)")
 _AFFIX_EN = re.compile(r"\w{3,}(?:tion|tions|ment|ing|ness|ity|ical)")
+
+
+def other_script(text):
+    letters = [c for c in str(text or "") if c.isalpha()]
+    return bool(letters) and sum("LATIN" not in unicodedata.name(c, "") for c in letters) > len(letters) / 2
 
 
 def language(title):
     """A rough guess (id, en, de, fr, es, pt, or 'other script'), or None when it is not clear. Used only for a hint."""
     raw = unicodedata.normalize("NFC", str(title or "")).lower()
-    letters = [c for c in raw if c.isalpha()]
-    if letters and sum("LATIN" not in unicodedata.name(c, "") for c in letters) > len(letters) / 2:
+    if other_script(raw):
         return "other script"
     words = re.findall(r"[^\W\d_]+", raw)
     score = {k: sum(w in v for w in words) for k, v in _WORDS.items()}
@@ -89,6 +94,18 @@ def title_relation(cited, recorded):
     return "similar" if similarity(a, b) >= 0.90 else "different"
 
 
+def same_words(cited, recorded):
+    """The titles share their words but not their order, or one title sits inside the other (two titles run together).
+    Only a lead for a person: it never confirms a title."""
+    a, b = norm_title(cited).split(), norm_title(recorded).split()
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    if len(set(short)) < 5:
+        return False
+    if f" {' '.join(short)} " in f" {' '.join(long_)} ":
+        return True
+    return len(set(a) & set(b)) / len(set(a) | set(b)) >= 0.85
+
+
 def clean_doi(text):
     """Return a bare lower-case DOI, or None."""
     m = re.search(r"10\.\d{4,9}/[^\s\"<>“”]+", str(text or ""))
@@ -109,6 +126,17 @@ def number_norm(text):
     """Volume or issue for comparison: "06", "Nr. 6" and "vol. 6" equal "6"; "Suppl 1" equals "S1"."""
     n = re.sub(r"^(?:nr|no|vol|volume|issue|band|bd|jg|heft)\s+(?=\d)", "", norm(text))
     return re.sub(r"\b0+(?=\d)", "", re.sub(r"\bsuppl(?:ement)?\s*(?=\d)", "s", n))
+
+
+def number_match(a, b):
+    """Equal, or one side gives a double number ("7-8") and the other one of its two halves."""
+    if number_norm(a) == number_norm(b):
+        return True
+    for x, y in ((a, b), (b, a)):
+        m = re.fullmatch(r"\s*(\d+)\s*[-–/]\s*(\d+)\s*", str(x))
+        if m and int(m[2]) == int(m[1]) + 1 and number_norm(y) in (number_norm(m[1]), number_norm(m[2])):
+            return True
+    return False
 
 
 def pages_norm(text):
@@ -168,6 +196,17 @@ def _without_subtitle(text):
 def _event_words(text):
     text = re.sub(r"\([^()]*\)|\b\d+(?:st|nd|rd|th)\b|['’]?\b\d{2,4}\b", " ", str(text or ""), flags=re.I)
     return {w for w in norm(text).split() if w not in _STOP | _EVENT and len(w) > 1}
+
+
+_SERIES = re.compile(r"\b(?:conference series|conference proceedings|web of conferences|lecture notes|procedia)\b", re.I)
+
+
+def is_series(text):
+    """A series that prints the papers of many conferences, such as "Journal of Physics: Conference Series"."""
+    return bool(_SERIES.search(str(text or "")))
+
+
+INSTITUTION = re.compile(r"\b(?:universit\w*|institut\w*|department|departemen|faculty|fakultas|jurusan|politeknik|polytechnic|sekolah tinggi)\b", re.I)
 
 
 def container_relation(cited, recorded, event=False):

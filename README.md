@@ -141,7 +141,7 @@ Or run a command:
 | Command | What it does |
 |---|---|
 | `cv.py extract FILE` | shows the parsed references and citations |
-| `cv.py audit FILE --out DIR` | full audit; writes `report.md`, `audit.csv`, `audit.json` |
+| `cv.py audit FILE --out DIR` | full audit; writes a short Word report (`report.docx`), the full `report.md`, `audit.csv`, `audit.json`, and for a .docx manuscript a copy with comments at the problems |
 | `cv.py format FILE [--style ieee]` | lists style problems, changes nothing |
 | `cv.py render FILE --style asme` | prints the list in another style |
 | `cv.py convert FILE --style ieee --out NEW.md --i-confirm-conversion` | writes a converted copy and an old-to-new mapping |
@@ -163,8 +163,11 @@ No key is required. These environment variables help with long lists:
 If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
 If the [SciSpace connector](https://claude.com/marketplace/connectors/scispace) is connected, the assistant also searches there for
 entries that the other services could not settle. It is optional.
+For entries that are still open, above all articles without a DOI, the assistant searches the web by title with its own search tool,
+opens the journal, GARUDA or repository page, and the script compares that page with the citation. You do not have to open links yourself.
+This needs an assistant with web search, and a page that is not online cannot be found. Google Scholar is not used: it has no API.
 Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
-`api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
+`api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`, `doaj.org`.
 
 The script does not upload your manuscript. It sends titles, first authors, years and identifiers to the services above. An
 entry without a readable title is not searched. A title that was parsed wrongly is sent as parsed, so check the parsed references
@@ -175,18 +178,18 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 
 - NOT_FOUND does not prove that a reference was invented, and NO_NOTICE_FOUND does not prove that a paper was never retracted.
 - Reference lists from PDFs and unusual styles can be parsed wrongly. Check the parsed fields.
-- GARUDA has no public API that we could find. Those entries need a look by hand.
+- GARUDA has no public API that we could find. Its pages are reached only through the assistant's web search.
 - For claims, the tool proves that a passage exists in the source. Whether it supports the claim is a human judgement.
-- Word files are read but never edited, so live Zotero or Mendeley fields are safe.
+- The original Word manuscript is never changed. Comments go into a copy, where live Zotero or Mendeley fields stay intact.
 
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 224 tests, no network
+pip install pytest && python -m pytest tests          # 335 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 224 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 335 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused part of the searches without a key, in some runs nearly all; Semantic Scholar refused all of them. PubMed has been tested with mock
@@ -209,7 +212,7 @@ Five more projects were read for comparison: [CiteCheck](https://github.com/colo
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references) and
 [refchecker](https://github.com/markrussinovich/refchecker). Thanks to their authors, and to the open services that answer the
-queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library and SciSpace.
+queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, DOAJ and SciSpace.
 
 ## Licence
 

@@ -47,7 +47,7 @@ def test_article_number_against_page_count(run):
     w = lambda page: Web([cr("10.1000/2020/6293816", page=page)])
     assert run(raw, w("1-8"))["status"] == "VERIFIED"
     assert fields(run(raw, w("21-28"))) == [("pages", "major")]
-    assert fields(run(raw.replace("6293816. ", "7777777. "), w("1-8"))) == [("pages", "major")]
+    assert fields(run(raw.replace("6293816. ", "7777777. "), w("1-8"))) == [("pages", "minor")]
 
 
 def test_number_words():

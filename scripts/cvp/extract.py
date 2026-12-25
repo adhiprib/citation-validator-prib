@@ -26,7 +26,8 @@ def _manager(code):
 
 
 def _docx(path):
-    """Return (text, notes, fields); fields = {"managers", "live": [start, end] of text inside citation or REF fields}."""
+    """Return (text, notes, fields); fields = {"managers", "live": [start, end] of text inside citation or REF fields,
+    "runs": [start, end, number of the w:r element in the file, number of the paragraph] for each piece of text}."""
     notes = []
     with zipfile.ZipFile(path) as z:
         info = z.getinfo("word/document.xml")
@@ -45,9 +46,11 @@ def _docx(path):
         if _manager(code) or re.match(r"\s*REF\s", code):
             managers.update(filter(None, [_manager(code)]))
             boxed.update(id(r) for r in el.iter(W + "r"))
+    number = {id(r): i for i, r in enumerate(root.iter(W + "r"))}
+    runs, offset = [], 0
     stack = []  # open complex fields; they may span runs and paragraphs
-    for p in root.iter(W + "p"):
-        buf, mask = [], []
+    for pno, p in enumerate(root.iter(W + "p")):
+        buf, mask, here = [], [], []
         for r in p.iter(W + "r"):
             for x in r:
                 if x.tag == W + "fldChar" and x.get(W + "fldCharType") == "begin":
@@ -64,18 +67,23 @@ def _docx(path):
             va = r.find(f"{W}rPr/{W}vertAlign")
             if va is not None and va.get(W + "val") == "superscript" and re.fullmatch(r"[\d,\s–-]+", t):
                 t = f"^{t}^"
+            here.append((sum(map(len, buf)), len(t), number[id(r)]))
             buf.append(t)
             mask.append(("1" if live else "0") * len(t))
         line, mask = "".join(buf), "".join(mask)
+        gone = [m.start() for m in re.finditer(r"\^\^", line)]
+        moved = lambda k: k - sum(min(2, max(0, k - g)) for g in gone)
+        runs += [[offset + moved(a), offset + moved(a + n), no, pno] for a, n, no in here if n]
         for m in reversed(list(re.finditer(r"\^\^", line))):
             mask = mask[:m.start()] + mask[m.end():]
         lines.append(line.replace("^^", ""))
         masks.append(mask)
+        offset += len(lines[-1]) + 1
     if managers:
-        notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the DOCX; "
+        notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the original DOCX; "
                      "change the style inside that reference manager.")
     live = [[m.start(), m.end()] for m in re.finditer("1+", "0".join(masks))]
-    return "\n".join(lines), notes, {"managers": sorted(managers), "live": live}
+    return "\n".join(lines), notes, {"managers": sorted(managers), "live": live, "runs": runs}
 
 
 def _pdf(path):
@@ -103,7 +111,7 @@ def read_text(path):
 # -- one reference ---------------------------------------------------------------
 _INI = r"(?:[A-Z]\.[ -]?)+"
 _SUR = r"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin|binti)[ -])*[^\W\d_a-z][\w'’\-]*(?: [^\W\d_a-z][\w'’\-]+){0,2}"
-_VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. ))+(?:et al\.?,? |dkk\.?,? )?)")
+_VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. )(?:[^\W\d_A-Z][\w'’\-]+ [A-Z]{{1,3}}(?:, |\. ))*)+(?:et al\.?,? |dkk\.?,? )?)")
 _NATURE = re.compile(rf"^((?:{_SUR}, {_INI}(?:, ?| ?& ?| and |; ?|(?=et al)| )?)+(?:et al\.? ?)?)")
 
 
@@ -127,6 +135,9 @@ def _authors(text, initials_first=False):
             if fam:
                 out.append({"family": fam.strip(), "given": giv.strip()})
         return out, trunc
+    m = re.fullmatch(r"([^\W\d_][\w'’\-]+) (?:&|and|dan) ([^\W\d_][\w'’\-]+)", text)
+    if m:  # "Sandra and Yusri": two people with one name each
+        return [{"family": m[1], "given": ""}, {"family": m[2], "given": ""}], trunc
     text = re.sub(r"\s*,?\s*(?:&|\band\b|\bdan\b)\s*", ", ", text)
     parts = [p.strip() for p in text.split(",") if p.strip()]
     is_ini = lambda s: bool(re.fullmatch(r"(?:[A-Z]\.?[ -]?){1,4}", s))
@@ -160,13 +171,14 @@ def _cut_title(s):
     """Title up to the first sentence end that is not an abbreviation or an initial."""
     for m in re.finditer(r"[.?!](?=\s|$)", s):
         before = s[:m.start()]
-        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|approx|dll|dkk))$|\bPT$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
+        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|subsp|ssp|var|approx|dll|dkk))$|\bPT$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
             continue
         return (before + (m.group() if m.group() in "?!" else "")).strip(), s[m.end():].strip()
     return s.strip(), ""
 
 
 _IEEE_HEAD = re.compile(rf"^((?:{_INI}{_SUR}(?:, (?:Jr|Sr|Eds?)\.?)?(?:,? (?:and|dan|&) |, ))+(?:et al\.?,? |dkk\.?,? )?|{_INI}{_SUR},? (?:et al|dkk)\.?,? )(?=[^\W\d_])")
+_PUBLISHER = re.compile(r"\b(?:publishing|publishers?|verlag|press|penerbit|publikasi)$|^(?:springer|elsevier|wiley|crc press)\b[^:]*$", re.I)
 _EDITION = re.compile(r",\s*(?=(?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth|edisi|ed\.|vol\.)(?:\s|$))", re.I)
 
 
@@ -184,6 +196,13 @@ def _unquoted(s):
         if m:
             return m[1], m[2]
     return title, rest
+
+
+_ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})|\)|\bno\.? ?\w{1,6}|(?<=, )(?:1[6-9]|20)\d{2})(?P<art>(?:,\s*|\s+)"
+                         r"(?:(?:art(?:icle)?\b\.?\s*(?:id\b|no\b\.?|number\b)?\s*)(?P<a>[a-z]{0,2}\d{1,9})|(?P<b>[a-z]?(?!(?:1[6-9]|20)\d{2}\b)\d{3,9})))"
+                         r"(?=[.,;\s]*(?:$|\(?(?:1[6-9]|20)\d{2}\b|(?-i:[A-Z])))", re.I)
+
+_YEARLIKE_NO = re.compile(r"(?<![\w(–-])(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})(?P<art>, ?(?P<a>(?!))?(?P<b>(?:1[6-9]|20)\d{2}))[.\s]*$")
 
 
 def kind_of(raw):
@@ -273,26 +292,38 @@ def parse_reference(raw):
     f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
     f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
 
+    # "25, 101058", "25, Article 101058", "vol. 25, Art. no. 101058": an article number after the volume, no issue, no page range.
+    number = _ARTICLE_NO.search(rest)
+    if not number and f["year"]:  # "13, 1864" in an entry of 2023: a number like a year, but too early or too late to be one
+        m = _YEARLIKE_NO.search(rest)
+        number = m if m and (int(m["b"]) < 1900 or int(m["b"]) > f["year"] + 1) else None
+    printed, rest = rest, rest[:number.start("art")] + rest[number.end("art"):] if number else rest
     m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12}\)", rest)
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
-    f["volume"] = m[1] if m else None
-    m = re.search(r"\b(?:no|issue|nomor)\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
+    if not m and not number and f["kind"] in ("article", "proceedings"):  # "Journal, 25."
+        m = re.search(r"[^\W\d_].*, ?((?!(?:1[6-9]|20)\d{2}\b)\d{1,4})[.\s]*$", rest)
+    f["volume"] = m[1] if m else number["vol"] if number else None
+    m = re.search(r"\b(?:no|issue|nomor)(?![a-z])\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
-    m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
+    m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*(?:art(?:icle)?\.?\s*(?:no\.?\s*)?)?([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
          or re.search(r"\)\s?:\s?([A-Za-z]?\d+)", rest) or re.search(r"\d\(\w+\),\s([A-Za-z]?\d{2,})(?=\W|$)", rest))
     m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest) or re.search(r"\d ?\((?:1[6-9]|20)\d{2}\) ([A-Za-z]?\d+(?:[-–]\d+)?)", rest)
-    f["pages"] = re.sub(r"\s", "", m[1]) if m else None
+    f["pages"] = (number["a"] or number["b"]) if number else re.sub(r"\s", "", m[1]) if m else None
+    rest = printed
     c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*(?:\d|,|$)|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
+    f["in_event"] = f["kind"] == "proceedings" or bool(re.match(r"\W*(?:in|dalam)[:\s]", rest, re.I))
     c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)
-    f["container"] = c if 1 < len(c) < 200 and re.search("[A-Za-z]", c) else None
+    f["container"] = c if 1 < len(c) < 200 and re.search(r"[^\W\d_]", c) else None
     m = re.search(r"\s*\(([^()]*\b(?:ed\.|edition|edisi|ed)[^()]*)\)\s*$", f["title"] or "", re.I)
     f["edition"] = m[1] if m else None
     if m:
         f["title"] = f["title"][:m.start()]
     if f["kind"] == "article" and re.match(r"^[A-Z][\w .]+:\s?[A-Z][\w &.]+$", rest.strip(" .")) and not f["volume"]:
         f["kind"] = "book"  # "City: Publisher"
+    if f["kind"] == "article" and not (f["volume"] or f["pages"] or f["in_event"]) and _PUBLISHER.search(f["container"] or ""):
+        f["kind"] = "book"
     if ieee and not f["edition"]:
         m = re.match(r"((?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth) ed(?:ition|\.)?|edisi (?:ke-?\s?)?\w+|ed\.\s?\d+)[.,]?\s*", rest, re.I)
         if m:

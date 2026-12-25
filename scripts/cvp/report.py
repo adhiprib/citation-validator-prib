@@ -5,6 +5,7 @@ import json
 import re
 
 from .common import BIB_STATUS, INTEGRITY_STATUS
+from .verify import missing_container
 
 T = {
     "id": dict(title="Laporan audit referensi", source="Sumber", made="Dibuat", summary="Ringkasan", total="Jumlah referensi", bib="Status bibliografi",
@@ -20,7 +21,7 @@ T = {
                     "NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.",
                     "NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.",
                     "OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen."],
-               unchecked="tidak diperiksa (tidak ada di catatan sumber)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
+               unchecked="tidak diperiksa (tidak ada di catatan sumber)", unread="tidak diperiksa (tidak terbaca di entri)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
     "en": dict(title="Reference audit report", source="Source", made="Created", summary="Summary", total="References", bib="Bibliographic status",
                integ="Integrity status", crit="Critical findings", none="None.", links="Citation consistency", fmt="Format check", per="Reference table",
                claims="Claim audit", limits="Limits of this audit", prop="Proposed corrections (not applied)", cand="Candidates to check",
@@ -34,7 +35,7 @@ T = {
                     "NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.",
                     "NO_NOTICE_FOUND does not guarantee that a work has never been retracted.",
                     "OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation."],
-               unchecked="not checked (absent from the record)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
+               unchecked="not checked (absent from the record)", unread="not checked (no value read in the entry)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
 }
 
 
@@ -67,7 +68,7 @@ def _advice(x, t):
 
 
 def _diff(x, t):
-    gaps = [f"{t['unchecked']}: {', '.join(x['unchecked'])}"] if x.get("unchecked") else []
+    gaps = [f"{t[k]}: {', '.join(x[k])}" for k in ("unchecked", "unread") if x.get(k)]
     return "; ".join([f"{m['field']}: {m['cited']} → {'/'.join(map(str, m['recorded'])) if isinstance(m['recorded'], list) else m['recorded']}"
                      + (f" ({m['note']})" if m["note"] else "") for m in x["mismatches"]] + gaps)
 
@@ -146,6 +147,9 @@ def proposals(results):
             continue
         # Registry titles can be incomplete. Do not propose deleting an unconfirmed subtitle.
         unconfirmed = any(f["code"] in ("UNCONFIRMED_SUBTITLE", "RECORD_TITLE_CUT") for f in x["findings"])
+        journal = missing_container(x["raw"], x)
+        if journal:
+            out.append({"id": x["id"], "field": "container", "original": None, "proposed": journal, "evidence_url": x["record"]["evidence_url"]})
         for m in x["mismatches"]:
             if m["field"] == "title" and unconfirmed:
                 continue
