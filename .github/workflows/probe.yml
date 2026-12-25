@@ -9,4 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 900 python3 benchmark/collect_oai.py pool.json 20261227; echo BEGIN; xz -c pool.json | base64 -w 4000; echo END
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          git worktree add ../new d173b20
+          time python ../new/scripts/cv.py audit benchmark/set3/apa.md --list --cache cache --out doaj/apa || true
+          time python ../new/scripts/cv.py audit benchmark/set3/apa.md --list --cache cache --out nodoaj/apa --offline --sources crossref,openalex,europepmc,semanticscholar,openlibrary || true
+      - run: echo BEGIN; tar c doaj nodoaj cache | xz -6 | base64 -w 4000; echo END
