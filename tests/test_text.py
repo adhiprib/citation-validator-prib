@@ -221,7 +221,8 @@ W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 def test_docx_superscript_fields_and_dtd(tmp_path):
     p = tmp_path / "a.docx"
     run_ = lambda t, x="": f"<w:r>{x}<w:t>{t}</w:t></w:r>"
-    body = (f"<w:p>{run_('Known')}{run_('1,2', '<w:rPr><w:vertAlign w:val=\"superscript\"/></w:rPr>')}<w:r><w:instrText> ADDIN ZOTERO_ITEM </w:instrText></w:r></w:p>"
+    sup = '<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>'  # outside the f-string: a backslash there needs Python 3.12
+    body = (f"<w:p>{run_('Known')}{run_('1,2', sup)}<w:r><w:instrText> ADDIN ZOTERO_ITEM </w:instrText></w:r></w:p>"
             f"<w:p>{run_('Referensi')}</w:p>" + "".join(f"<w:p>{run_(r.replace('[', '', 1).replace(']', '.', 1))}</w:p>" for r in NUM))
     for dtd in ("", '<!DOCTYPE x [<!ENTITY a "b">]>'):
         with zipfile.ZipFile(p, "w") as z:
