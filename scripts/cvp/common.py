@@ -70,8 +70,9 @@ def clean_doi(text):
 
 
 def number_norm(text):
-    """Volume or issue for comparison: "06" equals "6"."""
-    return re.sub(r"\b0+(?=\d)", "", norm(text))
+    """Volume or issue for comparison: "06", "Nr. 6" and "vol. 6" equal "6"; "Suppl 1" equals "S1"."""
+    n = re.sub(r"^(?:nr|no|vol|volume|issue|band|bd|jg|heft)\s+(?=\d)", "", norm(text))
+    return re.sub(r"\b0+(?=\d)", "", re.sub(r"\bsuppl(?:ement)?\s*(?=\d)", "s", n))
 
 
 def pages_norm(text):
@@ -106,6 +107,60 @@ def journal_match(a, b):
         i += 1
     # An abbreviation covers every significant word; dropping words makes another journal.
     return len(short) == len(long_)
+
+
+_PART = re.compile(r"\s*(?:section|series|part|seri|bagian|[a-z]\b)", re.I)  # "Acta X: Section B" is not "Acta X"
+_GENERIC = {"jurnal", "journal", "ilmiah", "majalah", "buletin", "berkala"}
+_EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "conferences", "conf", "konferensi", "international", "intl", "int", "annual", "expo",
+          "internasional", "its"}
+
+
+def _names_of(text):
+    """The name itself, plus its forms without a place in brackets or a parallel title."""
+    text = str(text or "")
+    out = {text}
+    for t in [text, *re.split(r"\s=\s", text)]:
+        out.add(re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
+    return {t for t in out if norm(t)}
+
+
+def _without_subtitle(text):
+    head, sep, tail = str(text or "").partition(":")
+    return head if sep and norm(head) and not _PART.match(tail) else None
+
+
+def _event_words(text):
+    text = re.sub(r"\([^()]*\)|\b\d+(?:st|nd|rd|th)\b|['’]?\b\d{2,4}\b", " ", str(text or ""), flags=re.I)
+    return {w for w in norm(text).split() if w not in _STOP | _EVENT and len(w) > 1}
+
+
+def container_relation(cited, recorded, event=False):
+    """same | variant | partial | different, or None when one side is missing.
+    variant: the names differ only in a generic word ("Jurnal Ilmiah X" and "X") or a subtitle. They may still be two
+    journals, as "Journal of Physics" and "Journal of Physics: Condensed Matter" are, so other fields have to agree.
+    partial: a long name that leaves out one or two words of the other."""
+    m = journal_match(cited, recorded)
+    if m is None:
+        return None
+    if m or any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)):
+        return "same"
+    if event:
+        a, b = _event_words(cited), _event_words(recorded)
+        if len(a & b) >= 2 and a == b:
+            return "same"
+        if len(a & b) >= 3 and (a <= b or b <= a):
+            return "partial"
+    bare = lambda t: [w for w in norm(t).split() if w not in _GENERIC | _STOP]
+    if bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
+        return "variant"
+    # One side against the other's short form, never short form against short form.
+    short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)
+    if short_c and journal_match(short_c, recorded) or short_r and journal_match(cited, short_r):
+        return "variant"
+    a, b = ({w for w in norm(t).split() if w not in _STOP | {"series"}} for t in (cited, recorded))
+    if min(len(a), len(b)) >= 5 and (a <= b or b <= a) and len(a ^ b) <= 2:
+        return "partial"
+    return "different"
 
 
 def _abbr(tok, word):

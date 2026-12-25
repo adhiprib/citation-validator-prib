@@ -120,8 +120,9 @@ Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar ya
 | Variabel | Fungsi |
 |---|---|
 | `CVP_MAILTO` | alamat email Anda, untuk jalur Crossref yang lebih cepat |
-| `OPENALEX_API_KEY` | tanpa kunci, OpenAlex sering menolak pencarian |
-| `S2_API_KEY`, `NCBI_API_KEY` | batas permintaan lebih tinggi |
+| `OPENALEX_API_KEY` | tanpa kunci, OpenAlex menolak hampir semua pencarian dalam pengujian kami (HTTP 429) |
+| `S2_API_KEY` | tanpa kunci, Semantic Scholar menolak semua pencarian dalam pengujian kami (HTTP 429) |
+| `NCBI_API_KEY` | batas permintaan PubMed lebih tinggi |
 
 Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
 Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) terhubung, asisten juga mencari di sana untuk entri yang
@@ -144,11 +145,11 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 173 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 200 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 173 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 200 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di

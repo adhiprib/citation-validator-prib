@@ -19,6 +19,7 @@ HOSTS = {"api.crossref.org": 0.35, "api.datacite.org": 0.25, "doi.org": 0.25, "a
          "eutils.ncbi.nlm.nih.gov": 0.4, "www.ebi.ac.uk": 0.25, "api.semanticscholar.org": 1.1,
          "export.arxiv.org": 3.0, "openlibrary.org": 0.5}
 MAX_BYTES = 8_000_000
+STRIKES, PAUSE = 3, 60  # failed requests in a row before a host is left alone, and for how many seconds
 
 
 class AccessError(Exception):
@@ -55,6 +56,7 @@ class Client:
         self.offline, self.timeout, self.retries, self.max_age = offline, timeout, retries, max_age_days
         self.transport, self.sleep = transport or _transport, sleep
         self.last, self.down, self.pending = {}, {}, []
+        self.strikes, self.gap, self.answered = {}, {}, 0
 
     # -- cache ---------------------------------------------------------------
     def _path(self, url):
@@ -107,7 +109,9 @@ class Client:
                 self.pending.append(url)
             raise AccessError(f"{host}: offline, no stored response")
         if host in self.down:
-            raise AccessError(self.down[host])
+            err, until = self.down[host]
+            if time.monotonic() < until:
+                raise AccessError(err)
         real = url
         if secret_params:
             real += ("&" if "?" in url else "?") + urllib.parse.urlencode(secret_params)
@@ -115,9 +119,9 @@ class Client:
         headers = {"Accept": "application/json",
                    "User-Agent": f"citation-validator-prib/{__version__}" + (f" (mailto:{mail})" if mail else ""),
                    **(secret_headers or {})}
-        err = "unknown error"
+        err, refused = "unknown error", False
         for attempt in range(self.retries + 1):
-            wait = HOSTS[host] - (time.monotonic() - self.last.get(host, -1e9))
+            wait = max(HOSTS[host], self.gap.get(host, 0)) - (time.monotonic() - self.last.get(host, -1e9))
             if wait > 0:
                 self.sleep(wait)
             self.last[host] = time.monotonic()
@@ -129,6 +133,7 @@ class Client:
             except Exception as e:  # timeout, DNS, TLS, proxy refusal
                 err = f"{host}: {type(e).__name__}: {getattr(e, 'reason', e)}"
                 if "403" in err or "407" in err:  # refused by a proxy: retrying cannot help
+                    refused = True
                     break
             else:
                 if status in (200, 404):
@@ -139,14 +144,23 @@ class Client:
                         body = json.loads(text)
                     except ValueError:
                         body = text
+                    self.strikes[host] = 0
+                    self.down.pop(host, None)
+                    self.answered += 1
                     return self.store(url, status, body)
                 err = f"{host}: HTTP {status}"
                 if status not in (408, 425, 429, 500, 502, 503, 504):
                     raise AccessError(err)
+                if status == 429:  # ask more slowly from here on
+                    self.gap[host] = min(5.0, 2 * max(HOSTS[host], self.gap.get(host, 0)))
                 ra = next((v for k, v in rh.items() if k.lower() == "retry-after"), "")
                 if str(ra).isdigit():
                     delay = min(int(ra), 30)
             if attempt < self.retries:
                 self.sleep(delay)
-        self.down[host] = err  # do not hammer a host that is failing
+        # One slow or refused request must not cost the rest of the audit. A host that fails for several requests in a row is
+        # left alone, and tried once more after a pause.
+        self.strikes[host] = self.strikes.get(host, 0) + 1
+        if refused or self.strikes[host] >= STRIKES:
+            self.down[host] = (err, float("inf") if refused else time.monotonic() + PAUSE)
         raise AccessError(err)
