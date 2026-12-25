@@ -36,6 +36,14 @@ def test_indonesian_article_found_only_there(raw, key):
     assert not any("scispace" in url for url, _ in web.calls)
 
 
+@pytest.mark.parametrize("raw,key", [(KHAKIM, "R2"), (DIBYO, "R10")])
+def test_scispace_cannot_confirm_extra_subtitle(raw, key):
+    altered = raw.replace(". Jurnal", ": Uji pada 320 pompa. Jurnal")
+    r, _ = check(altered, key)
+    assert r["status"] == "AMBIGUOUS" and r["candidates"][0]["source"] == "scispace"
+    assert r["integrity"]["status"] == "UNKNOWN"
+
+
 def test_its_doi_is_read_at_crossref():
     w = cr("10.17146/tdm.2015.17.3.2321", "Analisis keselamatan termohidrolik bulk shielding reaktor Kartini", ("Khakim",), 2015,
            "Jurnal Teknologi Reaktor Nuklir Tri Dasa Mega", "17", "3", "999-1000")

@@ -145,11 +145,11 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 159 tests, no network
+pip install pytest && python -m pytest tests          # 173 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 159 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 173 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock
