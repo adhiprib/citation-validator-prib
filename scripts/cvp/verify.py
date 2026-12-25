@@ -2,7 +2,7 @@
 import re
 
 from . import sources as S
-from .common import (INSTITUTION, container_relation, is_series, language, name_tokens, norm, number_match, number_norm, pages_norm, same_person, same_words, similarity, title_parts, title_relation, clean_doi)
+from .common import (INSTITUTION, container_relation, is_series, language, name_tokens, other_script, norm, number_match, number_norm, pages_norm, same_person, same_words, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "doaj": S.doaj_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -93,7 +93,7 @@ def compare(ref, rec):
 
     c, rc = ref.get("container"), rec.get("container") or []
     event = ref.get("kind") == "proceedings" or "proceedings" in (rec.get("type") or "")
-    names = {container_relation(c, k, event) for k in rc} - {None} if c else set()
+    names = {container_relation(c, k, event) for k in rc if other_script(c) == other_script(k)} - {None} if c else set()
     name = next((k for k in ("same", "variant", "partial", "different") if k in names), None)
     slot = len(out)
     add("container", c, rc[0] if rc else None, {"same": "ok", None: "n/a", "different": "major"}.get(name, "minor"),
@@ -153,6 +153,24 @@ def _is_volume_of(ref, rec):
 def _unchecked(cmp_):
     """Fields that the citation gives and the record cannot confirm. Agreement elsewhere says nothing about them."""
     return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
+
+
+def _names_in_other_script(ref, rec):
+    """The record writes an author in Cyrillic, Arabic or another script, so Latin names cannot be compared with it."""
+    return not any(other_script(a["family"]) for a in ref.get("authors") or []) and any(other_script(a["family"]) for a in rec.get("authors") or [])
+
+
+def _other_language(a, b):
+    la, lb = language(a), language(b)
+    return la != lb and (None not in (la, lb) or "other script" in (la, lb))
+
+
+def _translated(ref, rec, cmp_):
+    """A search result under a title in another language. Without an identifier everything else has to lead to the same article."""
+    ca, ra = ref.get("authors") or [], rec.get("authors") or []
+    known = sum(any(same_person(a, r) != "no" for r in ra) for a in ca)
+    return _r(cmp_, "title") == "major" and all(_r(cmp_, f) == "ok" for f in ("container", "year", "volume", "pages")) \
+        and (known > 1 or known == len(ca) == len(ra) == 1) and _other_language(ref.get("title"), rec.get("title"))
 
 
 def _unread(ref, cmp_):
@@ -381,12 +399,14 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
 
     if other or (scored and not good):
         wrong = (other or scored)[0]
-        if _r(wrong[1], "title") == "major" and _r(wrong[1], "authors") == "ok" and _r(wrong[1], "year") == "ok" \
-                and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and "major" not in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) \
-                and (None not in (langs := [language(ref.get("title")), language(wrong[0]["title"])]) or "other script" in langs) and langs[0] != langs[1]:
+        if _r(wrong[1], "title") == "major" and _r(wrong[1], "year") == "ok" \
+                and {_r(wrong[1], "pages"), _r(wrong[1], "volume")} & {"ok"} \
+                and (_r(wrong[1], "authors") == "ok" or _r(wrong[1], "pages") == _r(wrong[1], "volume") and _names_in_other_script(ref, wrong[0])) and "major" not in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) \
+                and _other_language(ref.get("title"), wrong[0]["title"]):
             next(c for c in wrong[1] if c["field"] == "title")["note"] = "the two titles are in different languages, so one may be a translation"
             findings.append({"code": "TITLE_IN_OTHER_LANGUAGE", "severity": "warning", "detail": f"recorded title: {wrong[0]['title']}"})
-            return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
+            return out("METADATA_MISMATCH", wrong, "medium", ("Authors, year and volume or pages agree" if _r(wrong[1], "authors") == "ok" else "Year, volume and pages agree and the record has its authors in another script,")
+                       + " but the title does not: the title languages differ, so it may be a translation. Check by hand")
         if _r(wrong[1], "authors") in ("ok", "minor") and _r(wrong[1], "year") in ("ok", "minor") and _is_volume_of(ref, wrong[0]):
             next(c for c in wrong[1] if c["field"] == "title")["note"] = "the record describes the whole set; the cited volume is in its contents"
             findings.append({"code": "RECORD_IS_A_SET", "severity": "warning", "detail": f"the catalogue lists the set under this ISBN: {wrong[0]['title']}"})
@@ -422,7 +442,14 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
             r["findings"].append({"code": "DOI_AVAILABLE", "severity": "info", "detail": f"DOI on record: {works[0][0]['doi']}"})
         return r
 
-    # 3. nothing certain
+    # 3. a journal page that shows the title in another language only
+    for x in cands:
+        if _translated(ref, *x):
+            next(c for c in x[1] if c["field"] == "title")["note"] = "the two titles are in different languages, so one may be a translation"
+            findings.append({"code": "TITLE_IN_OTHER_LANGUAGE", "severity": "warning", "detail": f"recorded title: {x[0]['title']}"})
+            return out("METADATA_MISMATCH", x, "medium", "Journal, year, volume, pages and authors lead to this article, but its title is in another language and may be a translation. Check by hand")
+
+    # 4. nothing certain
     near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and x not in strong)
             or (_r(x[1], "authors") in ("ok", "minor") and _r(x[1], "year") in ("ok", "minor") and same_words(ref.get("title"), x[0].get("title")))]
     if near:
@@ -439,6 +466,8 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
                        + ". NOT_FOUND needs Crossref and one other index")
         return out("ACCESS_ERROR", None, "low", "Too few sources could be reached to decide. This says nothing about the reference itself")
     if _indonesian(ref):
+        if web_note and web_note.get("outcome") == "found":
+            return out("UNVERIFIABLE", None, "low", "Not in the indexes, and the page that the assistant opened does not fit this entry. Compare them by hand")
         if web_note:
             return out("UNVERIFIABLE", None, "low", "Not in the indexes, and the assistant's web search found no page of this work. Older Indonesian journals are often not online")
         return out("UNVERIFIABLE", None, "low", "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site")

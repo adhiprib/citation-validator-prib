@@ -5,7 +5,7 @@ import sys
 
 import pytest
 from conftest import ROOT, Web, cr
-from cvp import report, styles, verify
+from cvp import report, sources, styles, verify
 from cvp.citations import find_citations, link, name_mismatches
 from cvp.common import same_words
 from cvp.extract import parse_reference
@@ -171,3 +171,48 @@ def test_cut_title_whose_record_is_in_another_script(run):
     raw = "Smith A, Jones A. Heat transfer in. Journal of Heat Transfer. 2020;12(3):1-9." + DOI
     r = run(raw, Web([cr(title="Теплообмен в плотных слоях с медными шарами")]))
     assert codes(r) == ["TITLE_IN_OTHER_LANGUAGE"]
+
+
+ID = "Sari, A., & Hartono, B. (2020). Pengaruh kecepatan uap terhadap perpindahan panas dalam unggun tetap. Jurnal Contoh Teknik, 12(3), 1–9."
+
+
+def page(**k):
+    r = {"title": "Effect of steam velocity on the heat transfer in packed beds", "authors": [{"family": "Sari", "given": "A."}, {"family": "Hartono", "given": "B."}],
+         "years": [2020], "container": ["Jurnal Contoh Teknik"], "volume": "12", "issue": "3", "pages": "1-9", "doi": None, **k}
+    return sources.rec("web", {"url": "https://jurnal.contoh.ac.id/1", "accessed": "2026-12-25T00:00:00Z"}, **{"publisher": None, **r})
+
+
+@pytest.mark.parametrize("change", [{}, {"volume": "13"}, {"pages": "10-19"}, {"years": [2015]}, {"authors": [{"family": "Tanaka", "given": "C."}]},
+                                    {"container": ["Jurnal Lain Sekali"]}, {"title": "Kajian kebisingan mesin di bengkel dan pengaruh umur pelat"}])
+def test_page_with_the_title_in_another_language(run, change):
+    r = run(ID, Web(), leads=[page(**change)], web_note={"outcome": "found"})
+    if change:
+        assert r["status"] == "UNVERIFIABLE" and "found no page" not in r["reason"] and "does not fit" in r["reason"]
+    else:
+        assert r["status"] == "METADATA_MISMATCH" and codes(r) == ["TITLE_IN_OTHER_LANGUAGE"]
+
+
+def test_journal_name_in_another_script(run):
+    raw = f"Smith, A., & Jones, A. (2020). {LONG}. Литьё и металлургия, 12(3), 1–9."
+    r = parse_reference(raw)
+    assert r["container"] == "Литьё и металлургия" and not styles.validate({"refs": [{"id": "R1", "raw": raw, **r}], "text": ""}, [], None)
+    assert not run(raw + DOI, Web([cr(title=LONG)]))["mismatches"]  # the record has the name in Latin letters
+
+
+def test_subspecies_does_not_end_a_title():
+    r = parse_reference("Sari, A. (2020). Pertumbuhan Planta exempla (L.) subsp. Minor pada tanah kering. Jurnal Contoh, 11(1), 1–9.")
+    assert r["title"].endswith("tanah kering") and r["container"] == "Jurnal Contoh"
+
+
+def test_record_with_title_and_authors_in_another_script(run):
+    raw = "Smith A. Heat transfer in. Journal of Heat Transfer. 2020;12(3):1-9." + DOI
+    rec = dict(title="Теплообмен в плотных слоях с медными шарами", authors=("Contoh State University", "Кузнецов"))
+    assert codes(run(raw, Web([cr(**rec)]))) == ["TITLE_IN_OTHER_LANGUAGE"]
+    assert codes(run(raw, Web([cr(**rec, page="20-29")]))) == ["IDENTIFIER_POINTS_TO_OTHER_WORK"]
+
+
+@pytest.mark.parametrize("journal", ["Wind Turbine Noise", "Nonlinear Heat", "Nordic Steam"])
+def test_word_that_starts_with_no_is_not_an_issue(journal):
+    r = parse_reference(f"Smith, A. (2020). {LONG}. {journal}, 45, 150.")
+    assert (r["container"], r["volume"], r["issue"], r["pages"]) == (journal, "45", None, "150")
+    assert parse_reference(f"A. Smith, “{LONG},” {journal}, vol. 4, no.3, 2020.")["issue"] == "3"

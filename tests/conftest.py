@@ -63,7 +63,7 @@ def run():
     from cvp.net import Client
     from cvp.verify import verify
 
-    def go(raw, web=None, manual=(), **over):
+    def go(raw, web=None, manual=(), leads=(), web_note=None, **over):
         ref = {"id": "R1", "label": None, "raw": raw, **parse_reference(raw), **over}
-        return verify(ref, Client(transport=web or Web(), sleep=lambda s: None), manual=manual)
+        return verify(ref, Client(transport=web or Web(), sleep=lambda s: None), manual=manual, leads=leads, web_note=web_note)
     return go

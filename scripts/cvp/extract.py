@@ -171,7 +171,7 @@ def _cut_title(s):
     """Title up to the first sentence end that is not an abbreviation or an initial."""
     for m in re.finditer(r"[.?!](?=\s|$)", s):
         before = s[:m.start()]
-        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|approx|dll|dkk))$|\bPT$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
+        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|subsp|ssp|var|approx|dll|dkk))$|\bPT$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
             continue
         return (before + (m.group() if m.group() in "?!" else "")).strip(), s[m.end():].strip()
     return s.strip(), ""
@@ -199,8 +199,8 @@ def _unquoted(s):
 
 
 _ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})|\)|\bno\.? ?\w{1,6}|(?<=, )(?:1[6-9]|20)\d{2})(?P<art>(?:,\s*|\s+)"
-                         r"(?:(?:art(?:icle)?\b\.?\s*(?:id\b|no\b\.?|number\b)?\s*)(?P<a>[a-z]{0,2}\d{1,9})|(?P<b>[a-z]?(?!(?:1[6-9]|20)\d{2}\b)\d{4,9})))"
-                         r"(?=[.,;\s]*(?:$|\(?(?:1[6-9]|20)\d{2}\b|[A-Z]))", re.I)
+                         r"(?:(?:art(?:icle)?\b\.?\s*(?:id\b|no\b\.?|number\b)?\s*)(?P<a>[a-z]{0,2}\d{1,9})|(?P<b>[a-z]?(?!(?:1[6-9]|20)\d{2}\b)\d{3,9})))"
+                         r"(?=[.,;\s]*(?:$|\(?(?:1[6-9]|20)\d{2}\b|(?-i:[A-Z])))", re.I)
 
 
 def kind_of(raw):
@@ -297,7 +297,7 @@ def parse_reference(raw):
          or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
     f["volume"] = m[1] if m else number["vol"] if number else None
-    m = re.search(r"\b(?:no|issue|nomor)\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
+    m = re.search(r"\b(?:no|issue|nomor)(?![a-z])\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
     m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*(?:art(?:icle)?\.?\s*(?:no\.?\s*)?)?([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
@@ -308,7 +308,7 @@ def parse_reference(raw):
     c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*(?:\d|,|$)|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
     f["in_event"] = f["kind"] == "proceedings" or bool(re.match(r"\W*(?:in|dalam)[:\s]", rest, re.I))
     c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)
-    f["container"] = c if 1 < len(c) < 200 and re.search("[A-Za-z]", c) else None
+    f["container"] = c if 1 < len(c) < 200 and re.search(r"[^\W\d_]", c) else None
     m = re.search(r"\s*\(([^()]*\b(?:ed\.|edition|edisi|ed)[^()]*)\)\s*$", f["title"] or "", re.I)
     f["edition"] = m[1] if m else None
     if m:

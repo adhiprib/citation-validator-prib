@@ -38,11 +38,15 @@ _AFFIX_ID = re.compile(r"(?:pe[nmrl]\w{3,}an|ke\w{4,}an|me\w{4,}kan|di\w{3,}kan|
 _AFFIX_EN = re.compile(r"\w{3,}(?:tion|tions|ment|ing|ness|ity|ical)")
 
 
+def other_script(text):
+    letters = [c for c in str(text or "") if c.isalpha()]
+    return bool(letters) and sum("LATIN" not in unicodedata.name(c, "") for c in letters) > len(letters) / 2
+
+
 def language(title):
     """A rough guess (id, en, de, fr, es, pt, or 'other script'), or None when it is not clear. Used only for a hint."""
     raw = unicodedata.normalize("NFC", str(title or "")).lower()
-    letters = [c for c in raw if c.isalpha()]
-    if letters and sum("LATIN" not in unicodedata.name(c, "") for c in letters) > len(letters) / 2:
+    if other_script(raw):
         return "other script"
     words = re.findall(r"[^\W\d_]+", raw)
     score = {k: sum(w in v for w in words) for k, v in _WORDS.items()}
