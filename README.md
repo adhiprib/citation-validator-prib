@@ -43,34 +43,36 @@ on 25 December 2026 (full report in [`examples/report_en.md`](examples/report_en
 
 **VERIFIED can be trusted fairly well. Any other status means "check this by hand", not "this is fake".**
 
-We tested the automatic audit on 145 references with known answers on 25 December 2026 (version 1.0.1). None of them had been used
-to improve the code:
+We tested the automatic audit on 145 references with known answers on 25 December 2026, with commit `11456c6`, shortly before
+version 1.1.0. None of the references had been used to improve the code:
 
 | What was tested | Result | 95% confidence interval |
 |---|---|---|
-| Invented or altered references that passed as VERIFIED | 1 of 75 | 0-7% |
-| VERIFIED results that were correct | 45 of 46 (98%) | 89-100% |
+| Invented or altered references that passed as VERIFIED | 0 of 75 | 0-5% |
+| VERIFIED results that were correct | 56 of 56 | 94-100% |
 | Invented references that were caught | 25 of 30 (83%) | 66-93% |
-| Altered references where the changed field was named | 36 of 45 (80%) | 66-89% |
+| Altered references where the changed field was named | 40 of 45 (89%) | 77-95% |
 | Retracted papers that were reported | 10 of 10 | 72-100% |
-| Genuine references that came out VERIFIED | 37 of 60 (62%) | 49-73% |
+| Genuine references that came out VERIFIED | 46 of 60 (77%) | 65-86% |
 
-The one that passed had a wrong volume. The official record has no volume, so there was nothing to compare. The report lists such fields as
-"not checked".
+**The 0 of 75 is not a guarantee.** In a second test with 35 faulty references that we made hard on purpose, 9 came out VERIFIED: wrong
+article numbers, conference names, and journals that the record names in another script. In all 9 the report named the wrong field as
+"not confirmed by the record", so read that note as well as the status.
 
 What each status means for you:
 
 | Status | What to do |
 |---|---|
-| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not checked"; look at it yourself. Whether it supports the claim is a separate check. |
-| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 7 of the 60 genuine references were flagged by mistake, often because a conference or book series is recorded under another name. |
-| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 6 of the 60 genuine references were. |
+| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not confirmed by the record"; look at it yourself. Whether it supports the claim is a separate check. |
+| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 6 of the 60 genuine references were flagged by mistake. Five had the same cause, which has since been fixed. |
+| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 2 of the 60 genuine references were. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |
 
-- **Indonesian articles without a DOI:** the tool could not tell real ones from invented ones. All five invented Indonesian
-  references came out UNVERIFIABLE, as did five genuine ones. Look these up in GARUDA.
+- **Indonesian articles without a DOI:** the indexes alone often cannot settle these. In a separate test of 60, 7 of 22 genuine
+  references came out VERIFIED from the indexes, and 15 of 22 after the assistant had also searched the web. None of the 30 invented
+  ones and none of the 8 altered ones did. Without web search most of them stay UNVERIFIABLE; look those up in GARUDA.
 - **Limits of the test:** the groups are small, and one model (Claude) wrote all the invented references. Claim checking, SciSpace
-  and follow-up by hand were not tested, and OpenAlex and Semantic Scholar refused every request. Your field may give other figures.
+  and follow-up by hand were not part of the main test, and without a key OpenAlex and Semantic Scholar refused many requests. Your field may give other figures.
 - **Time:** a list of about 48 references took 9 to 16 minutes without API keys.
 
 Method, reference lists and answer key: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark).
@@ -141,7 +143,7 @@ Or run a command:
 | Command | What it does |
 |---|---|
 | `cv.py extract FILE` | shows the parsed references and citations |
-| `cv.py audit FILE --out DIR` | full audit; writes `report.md`, `audit.csv`, `audit.json` |
+| `cv.py audit FILE --out DIR` | full audit; writes a short Word report (`report.docx`), the full `report.md`, `audit.csv`, `audit.json`, and for a .docx manuscript a copy with comments at the problems |
 | `cv.py format FILE [--style ieee]` | lists style problems, changes nothing |
 | `cv.py render FILE --style asme` | prints the list in another style |
 | `cv.py convert FILE --style ieee --out NEW.md --i-confirm-conversion` | writes a converted copy and an old-to-new mapping |
@@ -163,8 +165,11 @@ No key is required. These environment variables help with long lists:
 If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
 If the [SciSpace connector](https://claude.com/marketplace/connectors/scispace) is connected, the assistant also searches there for
 entries that the other services could not settle. It is optional.
+For entries that are still open, above all articles without a DOI, the assistant searches the web by title with its own search tool,
+opens the journal, GARUDA or repository page, and the script compares that page with the citation. You do not have to open links yourself.
+This needs an assistant with web search, and a page that is not online cannot be found. Google Scholar is not used: it has no API.
 Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
-`api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
+`api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`, `doaj.org`.
 
 The script does not upload your manuscript. It sends titles, first authors, years and identifiers to the services above. An
 entry without a readable title is not searched. A title that was parsed wrongly is sent as parsed, so check the parsed references
@@ -175,18 +180,18 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 
 - NOT_FOUND does not prove that a reference was invented, and NO_NOTICE_FOUND does not prove that a paper was never retracted.
 - Reference lists from PDFs and unusual styles can be parsed wrongly. Check the parsed fields.
-- GARUDA has no public API that we could find. Those entries need a look by hand.
+- GARUDA has no public API that we could find. Its pages are reached only through the assistant's web search.
 - For claims, the tool proves that a passage exists in the source. Whether it supports the claim is a human judgement.
-- Word files are read but never edited, so live Zotero or Mendeley fields are safe.
+- The original Word manuscript is never changed. Comments go into a copy, where live Zotero or Mendeley fields stay intact.
 
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 224 tests, no network
+pip install pytest && python -m pytest tests          # 335 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 224 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 335 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused part of the searches without a key, in some runs nearly all; Semantic Scholar refused all of them. PubMed has been tested with mock
@@ -209,7 +214,7 @@ Five more projects were read for comparison: [CiteCheck](https://github.com/colo
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references) and
 [refchecker](https://github.com/markrussinovich/refchecker). Thanks to their authors, and to the open services that answer the
-queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library and SciSpace.
+queries: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, DOAJ and SciSpace.
 
 ## Licence
 

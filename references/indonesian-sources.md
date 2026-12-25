@@ -8,14 +8,15 @@ UNVERIFIABLE, not NOT_FOUND, until these sources have been checked.
 
 | Jenis / Kind | Periksa / Check |
 |---|---|
-| Artikel jurnal / article | SciSpace (jika konektornya ada / if its connector is available), GARUDA `https://garuda.kemdiktisaintek.go.id/`, laman jurnal (OJS), DOI pada halaman artikel |
+| Artikel jurnal / article | DOAJ (otomatis / automatic), SciSpace (jika konektornya ada / if its connector is available), pencarian web oleh asisten / web search by the assistant, GARUDA `https://garuda.kemdiktisaintek.go.id/`, laman jurnal (OJS), DOI pada halaman artikel |
 | Akreditasi jurnal / accreditation | SINTA. Akreditasi menilai jurnal, bukan membuktikan artikelnya ada / it rates the journal and does not prove that an article exists |
 | Skripsi, tesis, disertasi / thesis | Repositori perguruan tinggi / the university's repository |
 | Buku / book | Katalog Perpustakaan Nasional, ISBN, laman penerbit |
 | Peraturan / regulation | JDIH lembaga penerbit, basis data peraturan BPK |
 
 No public GARUDA API was found when this skill was written (December 2026), so
-there is no adapter. Open the site as a normal reader, do not scrape it, and record the page in a `--manual` file.
+there is no adapter. GARUDA pages do turn up in an ordinary web search for the title. Open such a page as a normal reader, do not scrape
+the site, and record it in a `--web` file (see "Web search" in `verification-policy.md`).
 
 ## Hal yang sering keliru / Common traps
 

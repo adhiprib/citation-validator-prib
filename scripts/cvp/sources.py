@@ -10,7 +10,7 @@ from .net import AccessError
 # Aggregators re-use Crossref data, so agreement between them is not independent confirmation.
 FAMILY = {"crossref": "crossref", "openalex": "crossref-derived", "semanticscholar": "crossref-derived",
           "datacite": "datacite", "pubmed": "nlm", "europepmc": "nlm", "arxiv": "arxiv",
-          "openlibrary": "library-catalogue", "scispace": "crossref-derived"}
+          "openlibrary": "library-catalogue", "scispace": "crossref-derived", "doaj": "doaj", "web": "web"}
 
 
 def rec(source, entry, **kw):
@@ -119,11 +119,12 @@ def datacite_doi(c, doi):
 # -- OpenAlex ---------------------------------------------------------------
 def _openalex_record(w, e):
     b, loc = w.get("biblio") or {}, ((w.get("primary_location") or {}).get("source") or {})
+    # HAL or arXiv as source holds a copy. It is not the journal, so there is no container to compare.
     pages = "-".join(dict.fromkeys(filter(None, (b.get("first_page"), b.get("last_page"))))) or None
     return rec("openalex", e, doi=clean_doi(w.get("doi")), title=w.get("title") or w.get("display_name"),
                authors=[_person((a.get("author") or {}).get("display_name")) for a in w.get("authorships") or []],
                years=[w["publication_year"]] if w.get("publication_year") else [],
-               container=[loc["display_name"]] if loc.get("display_name") else [], volume=b.get("volume"),
+               container=[loc["display_name"]] if loc.get("display_name") and loc.get("type") != "repository" else [], volume=b.get("volume"),
                issue=b.get("issue"), pages=pages, type=w.get("type"), retracted=w.get("is_retracted"),
                evidence_url=w.get("id") or e["url"])
 
@@ -197,6 +198,27 @@ def s2_search(c, ref):
     return out
 
 
+# -- DOAJ: open-access journals, many of them Indonesian and without DOIs. Metadata come from the publishers. -----------
+def doaj_search(c, ref):
+    # Plain words, all required. Words with an apostrophe are left out because indexes split them differently.
+    words = [w for w in re.findall(r"[\w'’`]+", ref["title"][:300].lower()) if not re.search(r"['’`_]", w)]
+    if not words:
+        return []
+    e = c.get("https://doaj.org/api/search/articles/" + quote("bibjson.title:(" + " ".join(words) + ")", safe="") + "?pageSize=5")
+    out = []
+    for a in (_json(e).get("results") or []) if e["status"] == 200 else []:
+        b = a["bibjson"]
+        j = b.get("journal") or {}
+        pages = "-".join(str(p).strip() for p in (b.get("start_page"), b.get("end_page")) if str(p or "").strip())
+        out.append(rec("doaj", e, title=b.get("title"), doi=clean_doi(next((i.get("id") for i in b.get("identifier") or [] if str(i.get("type")).lower() == "doi"), None)),
+                       authors=[_person(p.get("name")) for p in b.get("author") or []],
+                       years=[int(b["year"])] if str(b.get("year") or "").isdigit() else [], container=[j["title"]] if j.get("title") else [],
+                       volume=j.get("volume"), issue=j.get("number"), pages=pages or None, publisher=j.get("publisher"), type="journal-article",
+                       evidence_url="https://doaj.org/article/" + a["id"]))
+        out[-1]["retrieved_from"] = e["url"]
+    return out
+
+
 # -- arXiv --------------------------------------------------------------------
 def arxiv_id(c, aid):
     e = c.get("https://export.arxiv.org/api/query?" + urlencode({"id_list": re.sub(r"v\d+$", "", aid)}))
@@ -225,6 +247,7 @@ def openlibrary_isbn(c, isbn):
     title = b.get("title")
     return rec("openlibrary", e, title=title, alt_titles=[f"{title}: {b['subtitle']}"] if b.get("subtitle") else [],
                authors=[_person(a.get("name")) for a in b.get("authors") or []], years=[int(y.group())] if y else [],
+               parts=[t["title"] for t in b.get("table_of_contents") or [] if isinstance(t, dict) and t.get("title")],
                type="book", isbn=[isbn], publisher=", ".join(p["name"] for p in b.get("publishers") or []),
                evidence_url=b.get("url") or e["url"])
 

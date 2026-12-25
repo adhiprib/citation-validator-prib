@@ -43,34 +43,36 @@ jawaban layanan yang direkam pada 25 Desember 2026 (laporan lengkap: [`examples/
 
 **Status VERIFIED cukup bisa dipercaya. Status lain berarti "periksa dengan tangan", bukan "palsu".**
 
-Kami menguji audit otomatisnya pada 145 referensi yang jawabannya sudah diketahui, 25 Desember 2026 (versi 1.0.1). Referensi ini belum
-pernah dipakai untuk memperbaiki kodenya:
+Kami menguji audit otomatisnya pada 145 referensi yang jawabannya sudah diketahui, 25 Desember 2026, dengan commit `11456c6`, sesaat
+sebelum versi 1.1.0. Referensi ini belum pernah dipakai untuk memperbaiki kodenya:
 
 | Yang diuji | Hasil | Rentang keyakinan 95% |
 |---|---|---|
-| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 1 dari 75 | 0-7% |
-| Hasil VERIFIED yang memang benar | 45 dari 46 (98%) | 89-100% |
+| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 0 dari 75 | 0-5% |
+| Hasil VERIFIED yang memang benar | 56 dari 56 | 94-100% |
 | Referensi karangan yang tertangkap | 25 dari 30 (83%) | 66-93% |
-| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 36 dari 45 (80%) | 66-89% |
+| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 40 dari 45 (89%) | 77-95% |
 | Artikel yang diretraksi dan dilaporkan | 10 dari 10 | 72-100% |
-| Referensi asli yang langsung VERIFIED | 37 dari 60 (62%) | 49-73% |
+| Referensi asli yang langsung VERIFIED | 46 dari 60 (77%) | 65-86% |
 
-Satu referensi yang lolos itu nomor volumenya salah. Catatan resminya tidak memuat volume, jadi tidak ada yang bisa dibandingkan. Laporan
-menyebut isian seperti itu sebagai "tidak diperiksa".
+**Angka 0 dari 75 bukan jaminan.** Dalam uji kedua dengan 35 referensi salah yang sengaja dibuat sulit, 9 lolos sebagai VERIFIED: nomor
+artikel yang salah, nama konferensi yang salah, dan jurnal yang di catatan sumber ditulis dalam aksara lain. Pada kesembilannya, laporan
+menyebut isian yang salah itu sebagai "tidak bisa dipastikan dari catatan sumber". Jadi, baca juga keterangan itu, bukan hanya statusnya.
 
 Arti tiap status bagi Anda:
 
 | Status | Yang perlu dilakukan |
 |---|---|
-| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak diperiksa", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
-| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 7 dari 60 referensi asli ditandai keliru, antara lain karena nama konferensi atau seri buku tercatat berbeda. |
-| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 6 dari 60 referensi asli dalam pengujian. |
+| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak bisa dipastikan dari catatan sumber", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
+| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 6 dari 60 referensi asli ditandai keliru. Lima di antaranya punya sebab yang sama, dan sebab itu sudah diperbaiki. |
+| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 2 dari 60 referensi asli dalam pengujian. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |
 
-- **Artikel Indonesia tanpa DOI:** alat ini belum bisa membedakan yang asli dari yang karangan. Kelima referensi karangan berbahasa
-  Indonesia mendapat UNVERIFIABLE, begitu juga lima artikel asli. Periksa referensi seperti ini di GARUDA.
+- **Artikel Indonesia tanpa DOI:** indeks saja sering tidak cukup. Dalam uji terpisah pada 60 referensi, 7 dari 22 referensi asli menjadi
+  VERIFIED lewat indeks, dan 15 dari 22 setelah asisten juga mencari di web. Tidak satu pun dari 30 referensi karangan dan 8 referensi
+  yang datanya diubah ikut lolos. Tanpa pencarian web, kebanyakan tetap belum bisa dipastikan. Periksa yang seperti itu di GARUDA.
 - **Batas pengujian:** jumlah sampelnya kecil dan semua referensi karangan ditulis oleh satu model (Claude). Pemeriksaan klaim, SciSpace,
-  dan pengecekan lanjutan dengan tangan tidak diuji. OpenAlex dan Semantic Scholar menolak semua permintaan. Hasil di bidang Anda bisa berbeda.
+  dan pengecekan lanjutan dengan tangan tidak termasuk uji utama. Tanpa kunci, OpenAlex dan Semantic Scholar menolak banyak permintaan. Hasil di bidang Anda bisa berbeda.
 - **Lama audit:** sekitar 48 referensi memerlukan 9 sampai 16 menit tanpa kunci API.
 
 Cara uji, daftar referensi, dan kunci jawaban: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark) (bahasa Inggris).
@@ -141,7 +143,7 @@ Atau jalankan perintah:
 | Perintah | Fungsi |
 |---|---|
 | `cv.py extract BERKAS` | menampilkan referensi dan sitasi yang terbaca |
-| `cv.py audit BERKAS --out FOLDER` | audit lengkap; menulis `report.md`, `audit.csv`, `audit.json` |
+| `cv.py audit BERKAS --out FOLDER` | audit lengkap; menulis laporan Word ringkas (`report.docx`), `report.md` yang lengkap, `audit.csv`, `audit.json`, dan untuk naskah .docx juga salinan dengan komentar di bagian yang bermasalah |
 | `cv.py format BERKAS [--style ieee]` | mendaftar masalah gaya tanpa mengubah apa pun |
 | `cv.py render BERKAS --style asme` | mencetak daftar pustaka dalam gaya lain |
 | `cv.py convert BERKAS --style ieee --out BARU.md --i-confirm-conversion` | menulis salinan hasil konversi dan pemetaan nomor lama ke baru |
@@ -163,6 +165,10 @@ Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar ya
 Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
 Jika [konektor SciSpace](https://claude.com/marketplace/connectors/scispace) terhubung, asisten juga mencari di sana untuk entri yang
 belum terselesaikan oleh layanan lain. Konektor ini opsional.
+Untuk entri yang masih belum ketemu, terutama artikel tanpa DOI, asisten mencari judulnya di web dengan alat pencariannya sendiri,
+membuka laman jurnal, GARUDA, atau repositorinya, lalu skrip mencocokkan isi laman itu dengan sitasi. Anda tidak perlu membuka
+tautan satu per satu. Langkah ini membutuhkan asisten yang punya pencarian web, dan artikel yang tidak ada di internet tetap tidak
+ketemu. Google Scholar tidak dipakai karena tidak menyediakan API.
 Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
 
 Skrip tidak mengunggah naskah. Yang dikirim ke layanan di atas adalah judul, penulis pertama, tahun, dan pengenal seperti DOI. Entri
@@ -174,18 +180,18 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 
 - NOT_FOUND tidak membuktikan referensi itu karangan, dan NO_NOTICE_FOUND tidak membuktikan artikel bebas dari retraksi.
 - Daftar pustaka dari PDF atau gaya yang tidak umum bisa salah terbaca. Periksa hasil pembacaannya.
-- Kami tidak menemukan API publik GARUDA, jadi entri tersebut perlu diperiksa manual.
+- Kami tidak menemukan API publik GARUDA. Laman GARUDA hanya terjangkau lewat pencarian web oleh asisten.
 - Untuk klaim, alat ini hanya membuktikan bahwa kutipannya ada di sumber. Apakah kutipan itu mendukung klaim tetap dinilai manusia.
-- Berkas Word hanya dibaca, tidak pernah diubah, sehingga field Zotero atau Mendeley aman.
+- Naskah Word asli tidak pernah diubah. Komentar hanya ditulis di salinannya, dan field Zotero atau Mendeley di salinan itu tetap utuh.
 
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 224 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 335 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 224 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 335 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian pencarian tanpa kunci, pada beberapa tes hampir semuanya. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
@@ -207,7 +213,7 @@ Lima proyek lain dibaca sebagai pembanding: [CiteCheck](https://github.com/color
 [citation-verification-skill](https://github.com/SteadfastAsArt/citation-verification-skill),
 [skillz](https://github.com/jkitchin/skillz), [verify-references](https://github.com/leondebeer/verify-references), dan
 [refchecker](https://github.com/markrussinovich/refchecker). Terima kasih kepada para pembuatnya, juga kepada layanan terbuka
-yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, dan SciSpace.
+yang menjawab pencarian: Crossref, DataCite, PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, Open Library, DOAJ, dan SciSpace.
 
 ## Lisensi
 

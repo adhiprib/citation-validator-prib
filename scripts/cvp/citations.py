@@ -173,10 +173,10 @@ def link(cites, refs):
             tag = f"[{it['number']}]" if "number" in it else f"{', '.join(it['names'])}{' et al.' if it['etal'] else ''} {it['year']}{it['suffix']}"
             if not hit:
                 near = [] if "number" in it else [r["id"] for r in refs if r.get("authors") and _name_hit(it["names"][0], r["authors"][0])]
-                issues.append({"type": "ORPHAN_CITATION", "citation": c["id"], "detail": f"{tag} has no entry in the reference list"
+                issues.append({"type": "ORPHAN_CITATION", "citation": c["id"], "tag": tag, "others": near, "detail": f"{tag} has no entry in the reference list"
                                + (f"; same first author but another year: {', '.join(near)}" if near else "")})
             elif len(hit) > 1:
-                issues.append({"type": "AMBIGUOUS_CITATION", "citation": c["id"], "detail": f"{tag} fits {', '.join(it['ref_ids'])}"})
+                issues.append({"type": "AMBIGUOUS_CITATION", "citation": c["id"], "tag": tag, "others": it["ref_ids"], "detail": f"{tag} fits {', '.join(it['ref_ids'])}"})
             used.update(it["ref_ids"])
     if cites:
         issues += [{"type": "UNCITED_REFERENCE", "ref": r["id"], "detail": "in the list but never cited in the text"}
@@ -197,6 +197,10 @@ def _other_people(a, b):
 _MENTION = re.compile(rf"(?P<strong>{_NAME}(?={_ETAL}))(?P<etal>{_ETAL})|(?P<weak>{_NAME}(?:,? (?:&|and|dan) {_NAME})?)(?= ?(?:\((?:1[6-9]|20)\d{{2}}[a-z]?\) ?)?[\[(^<])")
 _LEAD = {norm(w) for w in "Menurut Oleh Penelitian Studi Hasil Kajian Karya Metode Pada Dalam Dari Sementara Selanjutnya Kemudian Sedangkan Namun "
          "Berdasarkan Seperti According By In The Study Work Research Later However While As From And Dan".split()}
+_BY = re.compile(r"\b(?:menurut|oleh|penelitian|studi|according to|by|work of|study of)\s*$", re.I)
+_DID = re.compile(r"\s*(?:juga |telah |sudah |have |has |also )?(?:meneliti|menyatakan|menunjukkan|melaporkan|menemukan|menyimpulkan|menjelaskan|melakukan|menyelidiki|mengkaji|menganalisis|mengusulkan|mengembangkan|membandingkan|menguji|"
+                  r"studied|reported|showed|found|stated|concluded|investigated|proposed|examined|compared|analy[sz]ed|measured|developed|observed|explained)\b", re.I)
+_JOIN = re.compile(r"\s*[,;]?\s*(?:serta|dan|and|&|juga)?\s*", re.I)
 _SENTENCE_END = re.compile(r"\n|[.!?][\])\"”’]*\s+(?=[A-Z])")
 
 
@@ -214,6 +218,24 @@ def _mentioned(text):
 def _is_author(name, ref):
     toks = {t for t in norm(name).split() if len(t) > 1}
     return any(toks & name_tokens(a) for a in ref.get("authors") or [])
+
+
+def _beside_authors(body, mentions, k, nums, refs):
+    """'A and B [1] serta C and D [2]': the pair stands beside another pair, and that one consists of authors in the list."""
+    def after(m):
+        end = m.end()
+        for c in nums:
+            if c["start"] >= end and _JOIN.fullmatch(body[end:c["start"]]):
+                end = c["end"]
+        return end
+
+    def people(m):
+        names = _mentioned(m["strong"] or m["weak"])
+        return len(names) == 2 and all(any(_is_author(n, r) for r in refs) for n in names)
+    m = mentions[k]
+    prev, nxt = mentions[k - 1] if k else None, mentions[k + 1] if k + 1 < len(mentions) else None
+    joined = lambda a, b: "\n" not in body[after(a):b.start()] and _JOIN.fullmatch(body[after(a):b.start()])
+    return bool(prev and joined(prev, m) and people(prev) or nxt and joined(m, nxt) and people(nxt))
 
 
 def name_mismatches(body, cites, refs):
@@ -245,11 +267,17 @@ def name_mismatches(body, cites, refs):
         if any(_is_author(n, by_id[i]) for p in nums if start <= p["start"] < m.start() for it in p["items"] for i in it.get("ref_ids", []) for n in names):
             continue
         owner = [r for r in refs if any(_is_author(n, r) for n in names)]
-        if not strong and not owner:
+        # A pair that is in no entry may be an equation or a method ("Dittus and Boelter [5]"). It counts as people only
+        # after a word such as "menurut", with a year, before a verb that only people do, or beside a pair of known authors.
+        before = body[max(0, m.start() - 30):m.start()]  # the lead word itself may have been read as part of the name
+        said = _BY.search(before) or _BY.search(before + (m["weak"] or "").split(" ")[0])
+        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap) or _DID.match(body, group[-1]["end"]) or _beside_authors(body, mentions, k, nums, refs))
+        if not strong and not owner and not pair:
             continue
         who = " and ".join(names) + (" et al." if strong else "")
         what = "; ".join(f"{r['id']} is by {_first(r)}" + (" et al." if len(r["authors"]) > 1 or r.get("authors_truncated") else "") for r in entries[:4])
-        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
+        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "tag": c["text"], "who": who, "names": names, "near": near and bool(strong or owner), "entries": [[r["id"], _first(r)] for r in entries[:4]],
+                    "others": [r["id"] for r in owner[:4]], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
                     + (f"; {names[0]} is an author of {', '.join(r['id'] for r in owner[:4])}" if owner else "")})
     return out
 
@@ -276,15 +304,15 @@ def duplicates(refs):
     for i, a in enumerate(refs):
         for b in refs[i + 1:]:
             if a.get("doi") and a["doi"] == b.get("doi"):
-                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "detail": f"same DOI as {a['id']}" + (", but the authors differ" if _other_people(a, b) else "")})
+                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "others": [a["id"]], "detail": f"same DOI as {a['id']}" + (", but the authors differ" if _other_people(a, b) else "")})
             elif a.get("title") and b.get("title") and norm_title(a["title"]) == norm_title(b["title"]):
                 if _other_people(a, b):
-                    out.append({"type": "SAME_TITLE_OTHER_AUTHORS", "ref": b["id"], "detail": f"same title as {a['id']} but another first author "
+                    out.append({"type": "SAME_TITLE_OTHER_AUTHORS", "ref": b["id"], "others": [a["id"]], "detail": f"same title as {a['id']} but another first author "
                                 f"({_first(b)}, not {_first(a)}): one of the two entries probably has the wrong authors"})
                     continue
                 same = a.get("year") == b.get("year") and norm(a.get("container")) == norm(b.get("container"))
-                out.append({"type": "DUPLICATE_REFERENCE" if same else "POSSIBLE_VERSION_PAIR", "ref": b["id"],
+                out.append({"type": "DUPLICATE_REFERENCE" if same else "POSSIBLE_VERSION_PAIR", "ref": b["id"], "others": [a["id"]],
                             "detail": f"same title as {a['id']}" + ("" if same else " but another year or venue (preprint, edition or reprint?)")})
             elif a.get("title") and b.get("title") and a.get("year") == b.get("year") and similarity(a["title"], b["title"]) > 0.93:
-                out.append({"type": "SIMILAR_TITLE", "ref": b["id"], "detail": f"title nearly equal to {a['id']}: check whether they are one work"})
+                out.append({"type": "SIMILAR_TITLE", "ref": b["id"], "others": [a["id"]], "detail": f"title nearly equal to {a['id']}: check whether they are one work"})
     return out
