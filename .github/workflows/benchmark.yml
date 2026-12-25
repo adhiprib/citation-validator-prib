@@ -1,25 +1,18 @@
 name: benchmark
 on:
   workflow_dispatch:
+  push:
+    branches: [benchmark/accuracy]
+    paths: ["benchmark/collect.py"]
 permissions:
   contents: read
 jobs:
-  audit:
+  collect:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        list: [apa, ieee, vancouver]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      # The cache is printed too, so that another version can be replayed on the same replies. Run 2 keeps the stored replies and asks again only where a service failed.
-      - run: |
-          for n in 1 2; do
-            python scripts/cv.py audit benchmark/${{ matrix.list }}.md --list --lang id --cache cache --out out$n/${{ matrix.list }}
-          done
-      - name: Print the audits
-        if: always()
-        run: echo BEGIN; tar c out1 out2 cache | xz -6 | base64 -w 4000; echo END
+      - run: python benchmark/collect.py pool.json 20261226
+      - run: echo BEGIN; gzip -9c pool.json | base64 -w 4000; echo END

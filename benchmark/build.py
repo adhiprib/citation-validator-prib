@@ -3,9 +3,10 @@ import json
 import pathlib
 import random
 import re
+import sys
 
-HERE = pathlib.Path(__file__).parent
-rnd = random.Random(20261225)
+HERE = pathlib.Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "set1")
+rnd = random.Random(20261225 if HERE.name == "set1" else f"20261225-{HERE.name}")
 pool = json.loads(re.sub(r"[\x98\x9c\u200b]|\\u009[8c]", "", (HERE / "pool.json").read_text(encoding="utf-8")))
 PUBLISHERS = "Springer|Wiley|Elsevier|CRC|Cambridge|Oxford|Butterworth|Academic|Routledge|Taylor|World Scientific|De Gruyter|MDPI|Apress|Packt|Birkh|Nova|Woodhead|Trans Tech"
 
@@ -45,6 +46,14 @@ FAKE = [
     ("Hidayat T|Maharani F", 2018, "Perancangan sistem pendingin pasif reaktor riset berbasis pipa kalor loop dengan fluida nano grafena", "Jurnal Teknologi Reaktor Nuklir Tri Dasa Mega", 20, 2, "71-82", None),
     ("Saputra E|Handayani W", 2022, "Penerapan logika fuzzy adaptif untuk prediksi harga cabai rawit pada koperasi tani di Jawa Tengah", "Jurnal Teknologi Informasi dan Ilmu Komputer", 9, 4, "733-742", None),
 ]
+
+
+if (HERE / "fakes.json").exists():
+    FAKE = json.loads((HERE / "fakes.json").read_text(encoding="utf-8"))
+KINDS = ["year", "authors", "container", "volume", "pages", "doi"] * 5
+if HERE.name != "set1":
+    KINDS += ["pages"] * 5
+OLD = {x["title"].lower() for d in sorted(HERE.parent.glob("set*")) if d.name < HERE.name for v in json.loads((d / "pool.json").read_text(encoding="utf-8")).values() for x in v}
 
 
 def person(name, src):
@@ -136,7 +145,7 @@ def add(cls, sub, x, **k):
 
 P = {k: [clean(x) for x in v if usable(x)] for k, v in pool.items()}
 P["books"] = [x for x in P["books"] if x["isbn"] and re.search(PUBLISHERS, x["publisher"]) and int(x["year"]) <= 2024]
-seen = set()
+seen = set(OLD)
 for k in P:
     P[k] = [x for x in P[k] if x["title"].lower() not in seen and not seen.add(x["title"].lower())]
     rnd.shuffle(P[k])
@@ -144,10 +153,15 @@ full = lambda x: x.get("doi") and x.get("volume") and re.fullmatch(r"\d+-\d+", x
 take = lambda k, n, ok=lambda x: True: [P[k].remove(x) or x for x in [x for x in P[k] if ok(x)][:n]]
 
 # 30 genuine works with one field changed
-base = take("pubmed", 15, full) + take("doaj", 15, full)
+near = [] if HERE.name == "set1" else take("pubmed", 10, lambda x: x.get("near")) + take("doaj", 10, lambda x: x.get("near"))
+rnd.shuffle(near)
+near = near[:10]
+base = take("pubmed", len(KINDS) // 2, full) + take("doaj", len(KINDS) - len(KINDS) // 2, full)
 rnd.shuffle(base)
+for i, x in enumerate(near):
+    add("error", "near_journal", {**x, "journal": x["near"], "abbr": None, "print_doi": i % 2 == 0}, true={"journal": x["journal"]})
 others = P["pubmed"][:]
-for i, kind in enumerate(["year", "authors", "container", "volume", "pages", "doi"] * 5):
+for i, kind in enumerate(KINDS):
     x, o = dict(base[i]), others[-1 - i]
     x["print_doi"] = kind == "doi" or i // 6 < 3
     true = {k: x.get(k) for k in ("year", "journal", "volume", "pages", "doi")} | {"first_author": x["people"][0][0]}

@@ -12,7 +12,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
-SEED = 20261225
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 20261225
 LOCAL = threading.local()  # one generator per source, so that parallel sources stay reproducible
 FAILS = collections.Counter()
 TOPICS = ["heat transfer", "corrosion", "nuclear reactor", "solar energy", "machine learning", "concrete", "nursing education", "water quality",
@@ -141,5 +141,21 @@ def run(key):
 
 
 with ThreadPoolExecutor(len(JOBS)) as ex:
-    pool = dict(ex.map(run, sys.argv[2:] or JOBS))
+    pool = dict(ex.map(run, JOBS))
+
+
+def near_journal(x):
+    """The most similar name of another real journal: a hard case for the journal comparison."""
+    words = lambda t: {w for w in re.findall(r"\w+", t.lower()) if w not in {"of", "the", "and", "in", "for", "journal", "international", "jurnal"}}
+    own = words(re.sub(r"\(.*?\)|[:=].*", "", x["journal"]))
+    keys = sorted(own, key=len)[-2:]
+    r = get("https://doaj.org/api/search/journals/" + urllib.parse.quote(" AND ".join(f"bibjson.title:{w}" for w in keys)), pageSize=50) if keys else None
+    names = {j["bibjson"]["title"] for j in json.loads(r)["results"]} if r else set()
+    names = [n for n in names if words(n) != own and keys and words(n) & own]
+    return max(sorted(names), key=lambda n: len(words(n) & own) / len(words(n) | own), default=None)
+
+
+for x in [x for k in ("pubmed", "doaj") for x in pool[k] if x["journal"] and x["doi"] and x["volume"] and re.fullmatch(r"\d+-\d+", x["pages"] or "")][:45]:
+    x["near"] = near_journal(x)
+print("near names", sum(bool(x.get("near")) for k in ("pubmed", "doaj") for x in pool[k]), file=sys.stderr)
 json.dump(pool, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)

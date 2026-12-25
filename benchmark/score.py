@@ -5,9 +5,9 @@ import math
 import pathlib
 import sys
 
-HERE = pathlib.Path(__file__).parent
-out = pathlib.Path(sys.argv[1])
-FIELD = {"year": "year", "authors": "authors", "container": "container", "volume": "volume", "pages": "pages"}
+HERE = pathlib.Path(__file__).parent / sys.argv[1]
+out = pathlib.Path(sys.argv[2])
+FIELD = {"year": "year", "authors": "authors", "container": "container", "near_journal": "container", "volume": "volume", "pages": "pages"}
 CRITICAL = {"DOI_NOT_REGISTERED", "IDENTIFIER_POINTS_TO_OTHER_WORK", "IDENTIFIERS_DISAGREE"}
 
 
