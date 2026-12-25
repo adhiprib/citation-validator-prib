@@ -46,6 +46,25 @@ journal. Frozen before the first run. Version 6e1d197 was sent to the live servi
   here, so this shows no harm but does not measure its benefit.
 - A list of about 48 references took 9 to 16 minutes without API keys.
 
+## Title search in SciSpace for references without a DOI, 2026-12-25
+
+All 55 genuine or invented references of both sets that print no DOI and that 6e1d197 left as NOT_FOUND, UNVERIFIABLE, AMBIGUOUS or
+ACCESS_ERROR were searched by title through the SciSpace connector. Genuine ones that were not found got a second search with the title and a range of years.
+
+| | Found, first search | Found, both searches |
+|---|---|---|
+| Genuine, Indonesian journals | 3 of 10 | 4 of 10 |
+| Genuine, other | 7 of 15 | 9 of 15 |
+| Genuine, all | 10 of 25 | 13 of 25 (52%, CI 33-70%) |
+| Invented (10 Indonesian, 20 other) | 0 of 30 (CI 0-11%) | not searched again |
+
+- "Found" was judged by hand: same title and authors. Two of the 13 differ slightly in the title (`set1` apa R29 lacks the subtitle, `set2` vancouver R4
+  prints "Accelerators" for "Accelerometers").
+- Eleven of the records were given to `audit --scispace`, offline, so DOIs in them could not be read at Crossref: 7 became VERIFIED, 2 a minor mismatch, 2 stayed AMBIGUOUS.
+- SciSpace has no volume, issue or pages, so those fields stay `unchecked`. Altered references were not tested this way.
+- Not found is no proof that a work is invented: 12 of the 25 genuine ones were not found either.
+- Records: `scispace.json`.
+
 ## First set (`set1/`), 2026-12-25
 
 Version 8fbe59e, 130 references, sent to the live services from GitHub Actions. The row totals are the same for 1cb4b79, except that one

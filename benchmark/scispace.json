@@ -1,0 +1,266 @@
+[
+ {
+  "set": "set1",
+  "file": "vancouver",
+  "ref_id": "R3",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Analisis dan Strategi Komunikasi Perancangan Program Edutainment “Seri Aktivitas Alam: Gunung Meletus”",
+   "url": "https://scispace.com/papers/analisis-dan-strategi-komunikasi-perancangan-program-58c5htn02q",
+   "metadata": {
+    "authors": [
+     "Andreas James Darmawan",
+     "Dyah Gayatri Putri"
+    ],
+    "year": 2015,
+    "venue": "Humaniora",
+    "doi": "10.21512/HUMANIORA.V6I1.3299"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set2",
+  "file": "ieee",
+  "ref_id": "R34",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Studi Efektifitas Penurunan Kadar Bod, Cod dan Nh3 pada Limbah Cair Rumah Sakit dengan Rotating Biological Contactor",
+   "url": "https://scispace.com/papers/studi-efektifitas-penurunan-kadar-bod-cod-dan-nh3-pada-1hzi57bczp",
+   "metadata": {
+    "authors": [
+     "Rini Wahyu Sayekti",
+     "Riyanto Haribowo",
+     "Yohana Vivit",
+     "Agung Prabowo"
+    ],
+    "year": 2011
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set2",
+  "file": "vancouver",
+  "ref_id": "R22",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Pengaruh Penambahan Karbon terhadap Sifat Mekanik dan Konduktivitas Listrik Komposit Karbon/Epoksi sebagai Pelat Bipolar Polimer Elektrolit Membran Sel Bahan Bakar (Polymer Exchange Membran(PEMFC))",
+   "url": "https://scispace.com/papers/pengaruh-penambahan-karbon-terhadap-sifat-mekanik-dan-3jyqz59oqj",
+   "metadata": {
+    "authors": [
+     "Ara Gradiniar Rizkyta",
+     "Hosta Ardhyananta"
+    ],
+    "year": 2013,
+    "venue": "Jurnal Teknik ITS",
+    "doi": "10.12962/J23373539.V2I1.2226"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set1",
+  "file": "ieee",
+  "ref_id": "R30",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Penerapan teknologi pengolahan limbah minyak goreng bekas menjadi sabun cuci piring untuk pengendalian pencemaran dan pemberdayaan masyarakat",
+   "url": "https://scispace.com/papers/penerapan-teknologi-pengolahan-limbah-minyak-goreng-bekas-2holpo993y",
+   "metadata": {
+    "authors": [
+     "Ratna Dewi Kusumaningtyas",
+     "Nur Qudus",
+     "Rr. Dewi Artanti Putri",
+     "Rini Kusumawardani"
+    ],
+    "year": 2019
+   }
+  },
+  "query": "title + year"
+ },
+ {
+  "set": "set1",
+  "file": "apa",
+  "ref_id": "R20",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "AI-Enhanced Cervical Cancer Screening: Integrating automated diagnostics and self-sampling platforms",
+   "url": "https://scispace.com/papers/ai-enhanced-cervical-cancer-screening-integrating-automated-xktb2fu9ahq9",
+   "metadata": {
+    "authors": [
+     "M. Mehfooza",
+     "Haroon Basha I",
+     "Divya Meena S",
+     "Utku Köse"
+    ],
+    "year": 2026,
+    "venue": "Asia Pacific journal of health management",
+    "doi": "10.24083/apjhm.v21i1.5037"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set1",
+  "file": "ieee",
+  "ref_id": "R19",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Improved image analysis based corrosion assessment using preprocessing techniques",
+   "url": "https://scispace.com/papers/improved-image-analysis-based-corrosion-assessment-using-522dhu74or",
+   "metadata": {
+    "authors": [
+     "Vikram Pakrashi",
+     "Franck Schoefs",
+     "Jean Bernard Memet",
+     "Alan O'Connor"
+    ],
+    "year": 2008
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set1",
+  "file": "ieee",
+  "ref_id": "R39",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Nano-scale Heat Transfer in Nanostructures: Toward Understanding and Engineering Thermal Transport",
+   "url": "https://scispace.com/papers/nano-scale-heat-transfer-in-nanostructures-toward-zw63inj49ca4",
+   "metadata": {
+    "authors": [
+     "Jihong Al-Ghalith",
+     "Traian Dumitrica"
+    ],
+    "doi": "10.1007/978-3-319-73882-6_6"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set1",
+  "file": "vancouver",
+  "ref_id": "R1",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Hydrodynamic and Water Quality Dispatching Simulation System in Zhongshun Dawei River Network",
+   "url": "https://scispace.com/papers/hydrodynamic-and-water-quality-dispatching-simulation-system-ocxnnnoln6ga",
+   "metadata": {
+    "authors": [
+     "LIU Jin",
+     "CHEN Yechao",
+     "DING Wu",
+     "ZHANG Wei",
+     "LI Wen"
+    ],
+    "doi": "10.3969/j.issn.1001-9235.2024.06.001"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set2",
+  "file": "apa",
+  "ref_id": "R19",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "A Novel Generalized Interval-Valued Neutrosophic Rough Soft Set Framework for Enhanced Decision-Making: Application in Water Quality Assessment",
+   "url": "https://scispace.com/papers/a-novel-generalized-interval-valued-neutrosophic-rough-soft-c5w62k75iaa9",
+   "metadata": {
+    "authors": [
+     "Mukherjee, Anjan",
+     "Gupta, Nandini",
+     "Patra Suman",
+     "Mahmood Tahir",
+     "Das, Suman"
+    ],
+    "year": 2025,
+    "venue": "Fuzzy Sets and Systems",
+    "doi": "10.71602/tfss.2026.1194037"
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set2",
+  "file": "apa",
+  "ref_id": "R37",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Requirements for cfd-grade experiments for nuclear reactor thermalhydraulics",
+   "url": "https://scispace.com/papers/requirements-for-cfd-grade-experiments-for-nuclear-reactor-4oopcbr41t",
+   "metadata": {
+    "authors": [
+     "D. Bestion",
+     "R. Camy",
+     "S. Gupta",
+     "C. Heib",
+     "O. Marfaing",
+     "F. Moretti",
+     "T. Skorek"
+    ],
+    "year": 2019
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set2",
+  "file": "apa",
+  "ref_id": "R44",
+  "accessed": "2026-12-25T07:55:00Z",
+  "paper": {
+   "title": "Structural Stability and Vibration: An Integrated Introduction by Analytical and Numerical Methods",
+   "url": "https://scispace.com/papers/structural-stability-and-vibration-an-integrated-4ceik1ymci",
+   "metadata": {
+    "authors": [
+     "Sine Leergaard Wiggers",
+     "Pauli Pedersen"
+    ],
+    "year": 2018
+   }
+  },
+  "query": "title"
+ },
+ {
+  "set": "set1",
+  "file": "apa",
+  "ref_id": "R29",
+  "query": "title + year",
+  "accessed": "2026-12-25T07:58:00Z",
+  "paper": {
+   "title": "Nuclear and particle physics",
+   "url": "https://scispace.com/papers/nuclear-and-particle-physics-49ufdfenpb",
+   "metadata": {
+    "authors": [
+     "B. R. Martin"
+    ],
+    "year": 2009
+   }
+  }
+ },
+ {
+  "set": "set2",
+  "file": "vancouver",
+  "ref_id": "R4",
+  "query": "title + year",
+  "accessed": "2026-12-25T07:58:00Z",
+  "paper": {
+   "title": "Vibration monitoring based on MEMS accelerometers",
+   "url": "https://scispace.com/papers/vibration-monitoring-based-on-mems-accelerometers-1jhbqo6ui3",
+   "metadata": {
+    "authors": [
+     "Ibtissem Akacha Helal",
+     "Tan-Hoa Vuong",
+     "Jacques David",
+     "Najiba Mrabet Bellaaj",
+     "Maria Pietrzak-David"
+    ],
+    "year": 2015,
+    "doi": "10.1109/STA.2015.7505226"
+   }
+  }
+ }
+]
