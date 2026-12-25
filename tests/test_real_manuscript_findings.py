@@ -5,7 +5,7 @@ import sys
 
 import pytest
 from conftest import ROOT, Web, cr
-from cvp import report, styles
+from cvp import report, styles, verify
 from cvp.citations import find_citations, link, name_mismatches
 from cvp.common import same_words
 from cvp.extract import parse_reference
@@ -32,6 +32,27 @@ def test_cut_title_with_a_damaged_author_list_is_not_another_work(run):
     assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(r)
 
 
+@pytest.mark.parametrize("raw", ["Tanaka, C. (2011). Heat transfer in packed beds with. Journal of Heat Transfer, 12(3), 44–51.",
+                                 "Tanaka, C. (2011). Heat transfer in packed beds with. Journal of Other Things, 7(1), 44–51.",
+                                 "Tanaka, C. (2020). Heat transfer in packed beds with. Journal of Heat Transfer, 12(3), 44–51."])
+def test_a_few_first_words_do_not_prove_the_doi_right(run, raw):
+    gone = cr(title=LONG)
+    gone["updated-by"] = [{"type": "retraction", "DOI": "10.1000/r", "source": "publisher"}]
+    r = run(raw + DOI, Web([gone]))
+    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(r) and r["integrity"]["status"] != "RETRACTED"
+    assert "TITLE_CUT" not in [p["kind"] for p in problems({"results": [r], "citations": [], "issues": []}, "en")["refs"]["R1"]]
+
+
+def test_common_first_words_do_not_prove_the_doi_right(run):
+    r = run("Tanaka, C. (2020). A study of the. Journal of Heat Transfer, 7(1), 44–51." + DOI, Web([cr(title="A study of the flow of steam in long pipes")]))
+    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(r)
+
+
+def test_cut_title_with_one_right_author_and_a_wrong_year(run):
+    r = run("Smith A, Tanaka C. Heat transfer in packed beds with. Journal of Heat Transfer. 2011;12(3):1-9." + DOI, Web([cr(title=LONG)]))
+    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" not in codes(r) and {"authors", "year"} <= {m["field"] for m in r["mismatches"] if m["result"] == "major"}
+
+
 def test_retraction_counts_when_only_the_authors_are_damaged(run):
     gone = cr(title=LONG)
     gone["updated-by"] = [{"type": "retraction", "DOI": "10.1000/r", "source": "publisher"}]
@@ -45,7 +66,7 @@ def test_article_number_against_page_count_is_only_a_check(run):
     assert {m["field"]: m["result"] for m in r["mismatches"]} == {"pages": "minor"}
 
 
-@pytest.mark.parametrize("tail,n", [("vol. 12, no. 3, pp. 1–9, 2020.", 1), ("Universitas Contoh, 2020.", 0), ("Technical report 7, Contoh Laboratory, 2020.", 0)])
+@pytest.mark.parametrize("tail,n", [("vol. 12, no. 3, pp. 1–9, 2020.", 1), ("Universitas Contoh, 2020.", 0), ("Technical report 7, Contoh Laboratory, 2020.", 0), ("2020. https://repository.contoh.ac.id/id/eprint/12/", 0)])
 def test_entry_without_journal(tail, n):
     rs = [{"id": "R1", "label": "1", "raw": (raw := f"A. Smith and A. Jones, “{LONG},” {tail}"), **parse_reference(raw)}]
     got = [f for f in styles.validate({"refs": rs, "text": ""}, [], None) if f["code"] == "NO_CONTAINER"]
@@ -82,14 +103,15 @@ def refs(*rows):
 
 
 def found(body):
-    rs = refs("A. Smith, “Heat transfer in packed beds,” J. X, 2020.", "B. Tanaka, “Flow in rough pipes,” J. Y, 2018.")
+    rs = refs("A. Smith and B. Jones, “Heat transfer in packed beds,” J. X, 2020.", "B. Tanaka, “Flow in rough pipes,” J. Y, 2018.")
     c = find_citations(body, 2)
     link(c, rs)
     return name_mismatches(body, c, rs)
 
 
 @pytest.mark.parametrize("body,n", [("Menurut Wijaya dan Lestari [2] suhu naik.", 1), ("Penelitian oleh Wijaya dan Lestari [2] lain.", 1), ("Wijaya dan Lestari (2018) [2] meneliti.", 1),
-                                    ("Wijaya dan Lestari [2] melaporkan hal ini.", 1), ("Baja dan Tembaga [2] dipakai.", 0), ("Korelasi Dittus dan Boelter [2] dipakai.", 0), ("Menurut Smith dan Lestari [1] suhu naik.", 0)])
+                                    ("Wijaya dan Lestari [2] melaporkan hal ini.", 1), ("Baja dan Tembaga [2] dipakai.", 0), ("Smith dan Jones [1] serta Wijaya dan Lestari [2]\nMetode uji", 1), ("Wijaya dan Lestari [2] serta Smith dan Jones [1]", 1),
+                                    ("Smith dan Jones [1]\nBaja dan Tembaga [2]", 0), ("Smith dan Jones [1] memakai Baja dan Tembaga [2]", 0), ("Korelasi Dittus dan Boelter [2] dipakai.", 0), ("Menurut Smith dan Lestari [1] suhu naik.", 0)])
 def test_pair_that_is_in_no_entry(body, n):
     out = found(body)
     assert len(out) == n and all(not i["near"] for i in out)
@@ -107,3 +129,13 @@ def test_text_is_right_when_the_record_has_the_named_author(tmp_path):
     au = json.loads((tmp_path / "o/audit.json").read_text(encoding="utf-8"))
     assert [i["detail"].split(" et al.")[0] for i in au["issues"] if i["type"] == "NAME_NUMBER_MISMATCH"] == ["the text names Lestari"]
     assert "authors" in [m["field"] for m in au["results"][0]["mismatches"]]
+
+
+def test_journal_name_inside_the_doi_is_not_a_printed_name(run):
+    raw = f"A. Smith and A. Jones, “{LONG},” vol. 12, no. 3, pp. 1–9, 2020"
+    web = Web([cr(doi="10.9999/energies123", title=LONG, journal="Energies")])
+    for link in (", doi: 10.9999/energies123.", ". https://doi.org/10.9999/energies123"):
+        r = run(raw + link, web)
+        assert verify.missing_container(r["raw"], r) == "Energies" and not verify.holds_container(r)
+    r = run(raw + ", Energies, doi: 10.9999/energies123.", web)
+    assert not verify.missing_container(r["raw"], r) and verify.holds_container(r)

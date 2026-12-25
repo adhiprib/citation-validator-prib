@@ -109,7 +109,7 @@ def problems(audit, lang):
         for m in x["mismatches"]:
             if m["field"] == "doi" and "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes:
                 continue
-            if m["field"] == "title" and x["record"].get("doi") == x["cited"].get("doi") is not None and title_relation(m["cited"], m["recorded"]) == "truncated":
+            if m["field"] == "title" and x["record"].get("doi") == x["cited"].get("doi") is not None and m["result"] == "minor" and title_relation(m["cited"], m["recorded"]) == "truncated":
                 add("TITLE_CUT", url, found=short(m["recorded"]))
                 continue
             hard = m["result"] == "major" and not (soft and m["field"] == "title")

@@ -24,8 +24,9 @@ five fields were compared and agree.
   If the citation adds a subtitle absent from the matched record, report a minor mismatch
   (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
   The same holds when the recorded title stops inside the cited one while authors and year agree (`RECORD_TITLE_CUT`).
-  When the DOI leads to a record whose title starts with the cut-off one, it is the cited work even if the authors differ: the
-  authors are then the conflict, and notices of that record count.
+  When the DOI leads to a record whose title starts with the cut-off one, it is the cited work when one author and the
+  year, volume or pages agree, or without any agreeing author the pages and the year or volume. The rest is then the conflict, and
+  notices of that record count. Otherwise the DOI belongs to another work.
   A record with a title in two languages matches a citation with either one. A second title in the citation that the record lacks is
   treated like an added subtitle. If the identifier leads to a title in another language while
   authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented

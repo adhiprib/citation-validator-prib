@@ -70,7 +70,8 @@ def detect(cites, refs):
 
 # -- validation (read-only) --------------------------------------------------------
 # Theses and reports have an institution where an article has a journal.
-_NO_ARTICLE = re.compile(r"\b(?:universit\w+|institut\w*|polite[kc]h?ni[ck]\w*|sekolah tinggi|laborator\w+|laporan|technical report|tech\. rep|ph\.? ?d|m\.? ?sc|magister|sarjana)\b", re.I)
+_NO_ARTICLE = re.compile(r"\b(?:universit\w+|institut\w*|polite[kc]h?ni[ck]\w*|sekolah tinggi|laborator\w+|laporan|technical report|tech\. rep|ph\.? ?d|m\.? ?sc|magister|sarjana)\b"
+                         r"|//(?:repository|repositori|eprints?|etd|digilib|dspace)\.|/(?:eprints?|etd)/", re.I)
 
 
 def validate(doc, cites, style=None):

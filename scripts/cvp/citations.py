@@ -200,6 +200,7 @@ _LEAD = {norm(w) for w in "Menurut Oleh Penelitian Studi Hasil Kajian Karya Meto
 _BY = re.compile(r"\b(?:menurut|oleh|penelitian|studi|according to|by|work of|study of)\s*$", re.I)
 _DID = re.compile(r"\s*(?:juga |telah |sudah |have |has |also )?(?:meneliti|menyatakan|menunjukkan|melaporkan|menemukan|menyimpulkan|menjelaskan|melakukan|menyelidiki|mengkaji|menganalisis|mengusulkan|mengembangkan|membandingkan|menguji|"
                   r"studied|reported|showed|found|stated|concluded|investigated|proposed|examined|compared|analy[sz]ed|measured|developed|observed|explained)\b", re.I)
+_JOIN = re.compile(r"\s*[,;]?\s*(?:serta|dan|and|&|juga)?\s*", re.I)
 _SENTENCE_END = re.compile(r"\n|[.!?][\])\"”’]*\s+(?=[A-Z])")
 
 
@@ -217,6 +218,24 @@ def _mentioned(text):
 def _is_author(name, ref):
     toks = {t for t in norm(name).split() if len(t) > 1}
     return any(toks & name_tokens(a) for a in ref.get("authors") or [])
+
+
+def _beside_authors(body, mentions, k, nums, refs):
+    """'A and B [1] serta C and D [2]': the pair stands beside another pair, and that one consists of authors in the list."""
+    def after(m):
+        end = m.end()
+        for c in nums:
+            if c["start"] >= end and _JOIN.fullmatch(body[end:c["start"]]):
+                end = c["end"]
+        return end
+
+    def people(m):
+        names = _mentioned(m["strong"] or m["weak"])
+        return len(names) == 2 and all(any(_is_author(n, r) for r in refs) for n in names)
+    m = mentions[k]
+    prev, nxt = mentions[k - 1] if k else None, mentions[k + 1] if k + 1 < len(mentions) else None
+    joined = lambda a, b: "\n" not in body[after(a):b.start()] and _JOIN.fullmatch(body[after(a):b.start()])
+    return bool(prev and joined(prev, m) and people(prev) or nxt and joined(m, nxt) and people(nxt))
 
 
 def name_mismatches(body, cites, refs):
@@ -249,10 +268,10 @@ def name_mismatches(body, cites, refs):
             continue
         owner = [r for r in refs if any(_is_author(n, r) for n in names)]
         # A pair that is in no entry may be an equation or a method ("Dittus and Boelter [5]"). It counts as people only
-        # after a word such as "menurut", with a year, or before a verb that only people do.
+        # after a word such as "menurut", with a year, before a verb that only people do, or beside a pair of known authors.
         before = body[max(0, m.start() - 30):m.start()]  # the lead word itself may have been read as part of the name
         said = _BY.search(before) or _BY.search(before + (m["weak"] or "").split(" ")[0])
-        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap) or _DID.match(body, group[-1]["end"]))
+        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap) or _DID.match(body, group[-1]["end"]) or _beside_authors(body, mentions, k, nums, refs))
         if not strong and not owner and not pair:
             continue
         who = " and ".join(names) + (" et al." if strong else "")

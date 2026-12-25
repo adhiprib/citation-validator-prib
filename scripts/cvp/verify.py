@@ -90,9 +90,6 @@ def compare(ref, rec):
     if rel in ("truncated", "cut_record") and (known or _r(out, "authors") in ("ok", "minor")) and _r(out, "year") in ("ok", "minor"):
         # A cut-off title, not another work: the year and at least one author agree. A damaged author list stays a conflict of its own.
         out[0]["result"] = "minor"
-    elif rel == "truncated" and _same_doi(ref, rec):
-        # The registered DOI says which work this is. The authors still count as a conflict.
-        out[0]["result"] = "minor"
 
     c, rc = ref.get("container"), rec.get("container") or []
     event = ref.get("kind") == "proceedings" or "proceedings" in (rec.get("type") or "")
@@ -122,6 +119,11 @@ def compare(ref, rec):
     if name == "different" and ref.get("in_event") and any(map(is_series, rc)) and not is_series(c) and _r(out, "pages") == "ok" and _r(out, "volume") != "major":
         # The citation names the event, the record names the series that printed its papers: nothing to compare.
         out[slot].update(result="n/a", note="the citation names the conference, the record the series that printed it")
+    if rel == "truncated" and _same_doi(ref, rec) and out[0]["result"] == "major":
+        # The DOI is right only if more than the first words of a title says so. An invented entry can start like a real title.
+        fits = [f for f in ("pages", "volume", "year") if _r(out, f) == "ok" or f == "year" and _r(out, f) == "minor"]
+        if fits if known else "pages" in fits and len(fits) > 1:
+            out[0]["result"] = "minor"
     if ref.get("doi") and rec.get("doi"):
         add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
     k, t = ref.get("kind"), (rec.get("type") or "")
@@ -153,13 +155,19 @@ def _unchecked(cmp_):
     return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
 
 
+def _names_container(raw, names):
+    """The entry prints one of these names as whole words, not merely inside its DOI or a link."""
+    text = f" {norm(re.sub(r'(?:https?://|www[.]|doi:? *10[.]|10[.][0-9]{4,9}/)[^ ]+', ' ', raw, flags=re.I))} "
+    return any(norm(n) and f" {norm(n)} " in text for n in names or [])
+
+
 def missing_container(ref_raw, result):
     """The recorded journal, when an article entry names none. None if the entry seems to hold it after all."""
     rec = result.get("record") or {}
     c = next((c for c in result["comparison"] if c["field"] == "container"), None)
     if not c or c["cited"] or not c["recorded"] or rec.get("type") not in ("journal-article", "proceedings-article", None) or rec.get("isbn"):
         return None
-    if any(norm(n) in norm(ref_raw) for n in rec["container"]) or result["status"] not in ("VERIFIED", "METADATA_MISMATCH") or _r(result["comparison"], "title") == "major":
+    if _names_container(ref_raw, rec["container"]) or result["status"] not in ("VERIFIED", "METADATA_MISMATCH") or _r(result["comparison"], "title") == "major":
         return None
     return c["recorded"]
 
@@ -168,7 +176,7 @@ def holds_container(result):
     """True when an entry without a readable journal is no article on record, or holds the recorded name after all."""
     rec = result.get("record") or {}
     return bool(rec.get("isbn") or rec.get("type") not in ("journal-article", "proceedings-article", "", None)
-                or any(norm(n) and norm(n) in norm(result["raw"]) for n in rec.get("container") or []))
+                or _names_container(result["raw"], rec.get("container")))
 
 
 def names_fit_records(issue, results):
@@ -320,7 +328,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
             findings.append({"code": "UNCONFIRMED_SUBTITLE" if rel == "added_subtitle" else "RECORD_TITLE_CUT", "severity": "warning", "detail": detail})
         # The chosen record counts even when its title differs a little: its notices must not vanish. Other people's work does not.
         # With the same DOI and title it is the cited work, however damaged its author list is.
-        sure = rec and _same_doi(ref, rec) and best_title(ref, rec) in ("exact", "subtitle", "truncated")
+        sure = rec and _same_doi(ref, rec) and best_title(ref, rec) in ("exact", "subtitle", "truncated") and _r(cmp_, "title") != "major"
         same = ([rec] if rec and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
