@@ -218,12 +218,12 @@ def _append(xml, tag, new):
 
 # -- report ---------------------------------------------------------------------------------
 L = {
-    "id": dict(entry="Entri {name} di daftar pustaka:", title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
+    "id": dict(entry="Entri {name} di daftar pustaka:", title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", once="Tiap referensi dihitung sekali, menurut tindakan utamanya. Satu referensi bisa punya temuan lain di bawah ini.", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
                sums="Ringkasan masalah", none="Tidak ada masalah yang ditemukan.", no="No.", ref="Referensi", what="Temuan dan saran", text="Sitasi di teks", place="Sitasi", near="Potongan kalimat", entries="Daftar pustaka",
                src="Buka sumber", gaps="Sebagian isian tidak bisa dipastikan dari catatan sumber, jadi cek sendiri isian ini: ", unread="Sebagian isian tidak terbaca di entri, padahal ada di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
                limit="“Cocok dengan sumber” berarti karyanya ada dan data yang dibandingkan sama. Laporan ini tidak menilai isi atau mutu karya, dan “tidak ditemukan” tidak berarti karangan. "
                      "Rincian dan bukti tiap temuan bisa diminta kepada yang menjalankan pemeriksaan ini."),
-    "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
+    "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", once="Each reference is counted once, by its main action. It may have other findings below.", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
                sums="Summary of problems", none="No problems were found.", no="No.", ref="Reference", what="Findings and advice", text="Citations in the text", place="Citation", near="Passage", entries="Reference list",
                src="Open the source", gaps="The source's record does not confirm some details, so check these yourself: ", unread="Some details could not be read in the entry although the source has them, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
                limit="“Agrees with the source” means that the work exists and the compared details are the same. This report does not rate content or quality, and “not found” does not mean invented. "
@@ -286,6 +286,7 @@ def write_report(path, audit, lang="id"):
     b.append(d.p(d.run(f"{t['date']}: {audit['created'][:10]}  |  {len(res)} {t['refs']}"), after=160))
     b.append(d.table([3090] * 3, [[d.p(d.run(n[k], b=True, color=COLOUR[k][0], size=40), after=0, align="center") + d.p(d.run(t[k], color=COLOUR[k][0]), align="center") for k in n]],
                      fills=[COLOUR[k][1] for k in n]))
+    b.append(d.p(d.run(t["once"], color="555F6B", size=18), after=60))
     b.append(d.p(d.run(t["sums"]), style="Heading1"))
     by_cite = {c["id"]: c for c in audit["citations"]}
     kinds = {}

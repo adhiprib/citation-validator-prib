@@ -13,9 +13,11 @@ HEAD = 3000  # characters: a title further down may only be an entry in another 
 _ENGINES = re.compile(r"(?:^|\.)(?:google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|baidu\.com|ecosia\.org|startpage\.com|brave\.com"
                       r"|perplexity\.ai|chatgpt\.com|openai\.com|claude\.ai)$")
 # From here on the page lists other works.
-_LIST = re.compile(r"^\W*(?:\d+\W+)?(?:daftar pustaka|daftar rujukan|daftar referensi|referensi|rujukan|references?|reference list|bibliography|(?:works|literature) cited)\W*$", re.I | re.M)
+_LIST = re.compile(r"^\W*(?:\d+\W+)?(?:daftar pustaka|daftar rujukan|daftar referensi|referensi|rujukan|references?|reference list|bibliography|(?:works|literature) cited)\W*(?:\d+\W*)?$", re.I | re.M)
 # What stands before a title on the same line when the title is only cited: "(2019). ", "Lestari D. ", ", “".
 _CITED = re.compile(r"(?:(?:1[6-9]|20)\d{2}[a-z]?\)?[.,:;]\s*[“\"'‘]?|[^\W\d_]{2,} [^\W\d_]{1,3}\.\s*|[.,]\s*[“\"‘])$")
+# Lines before a title that stands on a line of its own: "[3] Santoso, B., & Lestari, D. (2019)." or "3. Santoso B, Lestari D."
+_CITED_ABOVE = re.compile(r"^\W*(?:\d+\W+)?(?:(?=[^\d\n]*(?:,| & | and | dan | et al|dkk|\b[^\W\d_]\.))[^\d\n]{2,}(?:\((?:1[6-9]|20)\d{2}[a-z]?\)|(?<=\. )(?:1[6-9]|20)\d{2}[a-z]?)[.,:;]|(?:[^\W\d_][\w'’-]+ (?:[^\W\d_][\w'’-]+ )?[^\W\d_]{1,3}(?:[,.] ?|$)){1,30}|[^\d\n]{2,},(?=\s*[“\"'‘]))\s*[“\"'‘]?$")
 BEFORE, AFTER = 400, 1500  # characters around the title in which its authors have to stand
 
 
@@ -23,10 +25,19 @@ def _squash(text):
     return norm(text).replace(" ", "")
 
 
+def _is_citation(text, at):
+    """True when the title at this place follows the authors or the year of a reference entry, on the same line or on up to three lines above."""
+    lines = text[:at].split("\n")
+    if _CITED.search(lines[-1]):
+        return True
+    above, tail = [x.strip() for x in lines[:-1] if x.strip()][-3:], lines[-1].strip()
+    return any(_CITED_ABOVE.search(" ".join(filter(None, [*above[-n:], tail]))) for n in range(1, len(above) + 1))
+
+
 def _near_title(text, title):
     """The text around the title, or None when the page only cites the work. title: squashed."""
     spots = list(re.finditer(r"[\W_]*".join(map(re.escape, title)), text))
-    if all(_CITED.search(text[text.rfind("\n", 0, m.start()) + 1:m.start()]) for m in spots):
+    if all(_is_citation(text, m.start()) for m in spots):
         return None
     return " \n ".join(text[max(0, m.start() - BEFORE):m.end() + AFTER] for m in spots)
 

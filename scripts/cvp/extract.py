@@ -208,16 +208,19 @@ _YEARLIKE_NO = re.compile(r"(?<![\w(–-])(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4
 # Notes in square brackets after a title, as whole phrases. Anything else there may be a second title.
 _LANGUAGE = (r"(?:indonesian?|inggris|english|melayu|malay|jawa|javanese|sunda|arab|arabic|belanda|dutch|jerman|german|perancis|prancis|french|spanyol|spanish|portugis|portuguese|"
              r"italia|italian|rusia|russian|ukrainian|polish|czech|turki|turkish|persian|farsi|jepang|japanese|korea|korean|mandarin|cina|tionghoa|chinese|thai|vietnam|vietnamese)")
+_DATE = r"(?:(?:\d{1,4}|jan\w*|feb\w*|peb\w*|mar\w*|apr\w*|mei|may|june?|juni|july?|juli|agu\w*|agt|aug\w*|sep\w*|o[kc]t\w*|nov\w*|de[sc]\w*|on|pada|tanggal|cited|updated)\b[\s.,;:/-]*)+"
 _NOTE = re.compile(
     r"(?:(?:un)?published |unpublished |(?:doctoral|doctor.?s?|master.?s?|bachelor.?s?|undergraduate|ph\.? ?d\.?|m\.? ?sc\.?|honou?rs) )*"
-    r"(?:skripsi|tesis|disertasi|thesis|dissertation)(?: (?:sarjana|magister|doktor(?:al)?|s[123]|program\b.*|universit.*|institut.*|politeknik.*|tidak (?:di)?(?:terbitkan|publikasikan)))?(?:\s*[,;:(].*)?"
-    r"|(?:raw )?data ?sets?|data|(?:computer |mobile |perangkat )?(?:software|lunak|programs?|code|apps?)(?: manual)?|(?:youtube |online )?video(?: file| recording)?|film|motion picture|(?:audio )?podcast(?: episode)?"
+    r"(?:skripsi|tesis|disertasi|thesis|dissertation)(?: (?:sarjana|magister|doktor(?:al)?|s[123]|program\b.*|universit.*|institut.*|politeknik.*|tidak (?:di)?(?:terbitkan|publikasikan)))?(?:\s*[,;(].*)?"
+    r"|(?:raw )?data ?sets?|data|(?:computer |mobile |perangkat )?(?:software|lunak|programs?|code|apps?)(?: manual)?(?:,? \(?(?:version|versi|ver\.?|v\.?) ?\d[\d.]*\)?)?|(?:youtube |online )?video(?: file| recording)?|film|motion picture|(?:audio )?podcast(?: episode)?"
     r"|audio(?: file)?|internet|online|on-?line|daring|preprints?|(?:unpublished |submitted )?manuscripts?(?: (?:submitted for publication|in preparation|in press))?|naskah"
     r"|(?:conference |oral )?(?:papers?|posters?|slides?|presentations?|sessions?|abstracts?|presentation|abstrak|makalah|presentasi)(?: presentation| session)?|(?:powerpoint|lecture) (?:slides|presentation|notes)|pdf"
     r"|review of the (?:book|film|article)\b.*|book review|resensi buku|review|editorial|letter(?: to the editor)?|(?:technical |annual )?report|laporan(?: teknis| tahunan| akhir)?"
-    r"|press release|siaran pers|web ?(?:page|site)|halaman web|blog post|erratum|corrigendum|retracted(?: article)?|withdrawn|in press|translated(?: from .*)?|terjemahan"
-    r"|(?:cited|accessed|diakses|updated)\b.*\d.*"
-    r"|(?:(?:article|artikel|text|paper|abstract)(?: ini)? )?(?:in|dalam|bahasa|dalam bahasa) " + _LANGUAGE + r"\b.*|" + _LANGUAGE
+    r"|(?:working|discussion|white) paper|kertas kerja|(?:supplementary|supplemental|supporting) (?:materials?|information|data|files?)|materi (?:pelengkap|tambahan)|technical note|catatan teknis"
+    r"|press release|siaran pers|web ?(?:page|site)|halaman web|blog post|erratum|corrigendum|retracted(?: article)?|withdrawn|in press|(?:translated|diterjemahkan)(?: (?:from|dari)(?: bahasa)? " + _LANGUAGE + r")?|terjemahan"
+    r"|(?:cited|accessed|diakses|updated|diperbarui)\b(?=.*\d)[\s:]*" + _DATE + r"|"
+    r"(?:(?:article|artikel|text|paper|abstract)(?: ini)? )?(?:(?:in|dalam|bahasa|dalam bahasa) )?" + _LANGUAGE
+    + r"(?:,?(?: with| and| dan| dengan)?(?: an?)?(?: abstrak| ringkasan)?(?: bahasa)? " + _LANGUAGE + r"(?: abstracts?| summary)?)?"
     + r"|[a-z]{1,2}(?:/[a-z]{2})?", re.I)
 
 

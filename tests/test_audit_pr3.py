@@ -66,7 +66,12 @@ def test_relationship_ids_stay_unique(tmp_path):
     "Artikel lain oleh Toto, 2025.\nDaftar Pustaka\n" + RAW,
     "Artikel lain oleh Toto, 2025.\n" + RAW,
     f"Artikel lain. [3] B. Santoso and D. Lestari, “{T},” Jurnal Pangan Contoh, vol. 7, no. 2, pp. 11–19, 2019.",
-    f"Artikel lain.\n3. Santoso B, Lestari D. {T}. Jurnal Pangan Contoh. 2019;7(2):11-19."])
+    f"Artikel lain.\n3. Santoso B, Lestari D. {T}. Jurnal Pangan Contoh. 2019;7(2):11-19.",
+    # wrapped lines, and headings with a count
+    "Artikel lain\nReferences (12)\n" + RAW, "Artikel lain\nReferences (12)\n" + RAW.replace("). ", ").\n"), "Artikel lain\n" + RAW.replace("). ", ").\n"),
+    "Artikel lain\nDaftar Pustaka [12]\n" + RAW, "Artikel lain\n" + RAW.replace(" (2019). ", "\n(2019).\n\n"), "Artikel lain\n[7]\n" + RAW.replace("). ", ").\n"),
+    f"Artikel lain.\n3. Santoso B, Lestari D.\n{T}. Jurnal Pangan Contoh. 2019;7(2):11-19.",
+    f"Artikel lain.\n[3] B. Santoso and D. Lestari,\n“{T},” Jurnal Pangan Contoh, vol. 7, no. 2, pp. 11–19, 2019."])
 def test_page_that_only_cites_the_work_is_no_evidence(page):
     assert web_record({**ITEM, "page_text": page})[0] is None
     assert check(items=[{**ITEM, "page_text": page}])["status"] != "VERIFIED"
@@ -74,7 +79,8 @@ def test_page_that_only_cites_the_work_is_no_evidence(page):
 
 @pytest.mark.parametrize("page", [
     PAGE + "\nCara mengutip: " + RAW + "\nReferensi\nToto (2001). Lain.",
-    "Beranda / Arsip / Vol 7 No 2 (2019) " + PAGE,
+    "Beranda / Arsip / Vol 7 No 2 (2019) " + PAGE, "Jurnal Pangan Contoh, Vol. 7, No. 2 (2019).\n" + PAGE, "Diterbitkan: 2019.\n" + PAGE, "Budi Santoso, Dewi Lestari\n" + PAGE,
+    RAW.replace("). ", ").\n") + "\n" + PAGE,
     "Beranda / Arsip / Vol 7 No 2 (2019)\n" + PAGE.replace(T, T.upper()),
     f"article title: “{T}”\nauthors: Budi Santoso, Dewi Lestari\nJurnal Pangan Contoh, volume 7, issue 2, 2019, pages 11-19"])
 def test_page_of_the_work_itself_still_counts(page):
@@ -109,7 +115,10 @@ def test_journal_name_that_is_not_on_record_is_named(run, journal):
     ("X Journal, Part II", "X Journal, Part I", "different"), ("X Journal (New Series 2)", "X Journal (New Series 1)", "different"),
     ("Acta Fict. B", "Acta Fictiva Section B", "same"), ("Acta Fict. A", "Acta Fictiva Section B", "different"), ("Acta Fictiva", "Acta Fictiva A", "variant"), ("Acta Fict. A", "Acta Fictiva A: Models", "variant"), ("Acta Fict. B", "Acta Fictiva Section B: Models and Data", "variant"), ("X Journal (Ser. B)", "X Journal (Series B)", "same"),
     ("X Journal", "X Journal (New Series A)", "variant"), ("X Journal", "X Journal (Series A)", "variant"), ("X Journal (New Series B)", "X Journal", "different"),
-    ("X Journal", "X Journal (New Series)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
+    ("X Journal", "X Journal (New Series)", "same"), ("Journal of Fictions (Series A)", "Journal of Fictions", "different"),
+    ("Journal of Fictions A", "Journal of Fictions", "variant"), ("Journal of Fictions B", "Journal of Fictions", "variant"), ("Journal of Fictions a", "Journal of Fictions", "variant"),
+    ("Journal of Fictions", "Journal of Fictions A", "variant"), ("Journal of Fictions", "Journal of Fictions Section B", "variant"), ("J. Fict. A", "Journal of Fictions B", "different"),
+    ("Journal of Fictions A", "Journal of Fictions A", "same"), ("X Journal", "X Journal (e-journal)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
 def test_series_marks(cited, recorded, want):
     assert container_relation(cited, recorded) == want
 
@@ -129,7 +138,8 @@ def test_second_title_in_brackets(run):
 
 
 @pytest.mark.parametrize("second", ["Harga saham", "Computer vision for turbulent flows", "Pengaruh kualitas video pada konsumen", "Experimental study of flow in pipes",
-                                    "Laporan keuangan dan harga saham", "Internet of things", "Data mining"])
+                                    "Laporan keuangan dan harga saham", "Internet of things", "Data mining", "Updated models for 3D flow",
+                                    "Bahasa Indonesia dalam pendidikan teknik", "In English classrooms"])
 def test_short_or_technical_second_title_is_kept(run, second):
     r = run(RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9").replace("beds.", f"beds [{second}]."), Web([cr()]))
     assert (r["status"], r["confidence"], r["unchecked"]) == ("VERIFIED", "medium", ["bracket_title"])
@@ -160,6 +170,7 @@ def test_unconfirmed_details_reach_the_reader(run, tmp_path, year):
     assert counts["fine"] == 0 and counts["check" if year == 2020 else "fix"] == 1 and "Tidak ada masalah" not in text
     for part in ("tertulis Journal of Heat Transfer: Fictional Reviews, di sumber Journal of Heat Transfer", "tertulis Pengaruh biaya terhadap harga jual di pasar, di sumber tidak ada"):
         assert part in text
+    assert "Tiap referensi dihitung sekali" in text
     assert "nama jurnal" in advice and "judul dalam kurung siku" in advice and "Tidak perlu perubahan" not in advice
     assert "No change needed" not in row["recommendation"] and "journal" in row["recommendation"] and "Journal of Heat Transfer: Fictional Reviews → " in row["differences"]
 
@@ -182,7 +193,8 @@ def test_clean_entry_needs_no_action(run, tmp_path):
     assert counts["fine"] == 1 and "No problems were found" in text and row["recommendation"] == "No change needed."
 
 
-@pytest.mark.parametrize("note", ["Internet", "Diakses 5 Januari 2020", "Tesis magister, Universitas Contoh", "Unpublished master’s thesis", "Computer software", "J", "PowerPoint slides",
+@pytest.mark.parametrize("note", ["Working paper", "Supplementary material", "Computer software, version 2.0", "updated 2020 Mar 3", "cited 2020 Jan 5; updated 2020 Mar 3", "in Indonesian with English abstract",
+                                  "Internet", "Diakses 5 Januari 2020", "Tesis magister, Universitas Contoh", "Unpublished master’s thesis", "Computer software", "J", "PowerPoint slides",
                                   "Doctoral dissertation, Universitas Contoh", "Skripsi, Universitas Contoh", "Data set", "in Indonesian", "Artikel ini dalam bahasa Indonesia"])
 def test_document_type_in_brackets_is_no_title(note):
     r = parse_reference(f"Smith, A. (2020). Heat transfer in packed beds [{note}]. Journal of Heat Transfer, 12(3), 1–9.")

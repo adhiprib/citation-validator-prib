@@ -178,34 +178,38 @@ def journal_match(a, b):
     return len(short) == len(long_)
 
 
-_PART = re.compile(r"\s*(?:section|series|part|seri|bagian|[a-z]\b)", re.I)  # "Acta X: Section B" is not "Acta X"
 _GENERIC = {"jurnal", "journal", "ilmiah", "majalah", "buletin", "berkala"}
 _EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "conferences", "conf", "konferensi", "international", "intl", "int", "annual", "expo",
           "internasional", "its"}
 
 
-_SERIES_MARK = re.compile(r"\b(?:sect(?:ion)?|sec|series?|ser|part|pt|seri|bagian)\s+([a-z]|[ivx]{2,4}|\d{1,2})\b")
-_SERIES_WORD = re.compile(r"\b(?:section|sect|sec|series|ser|part|pt|seri|bagian)\b\.?\s+(?=(?:[A-Z]|[IVX]{2,4}|\d{1,2})\b)", re.I)
+_SERIES_PART = re.compile(r"[(\[]?\s*\b(?:new\s+)?(?:section|sect|sec|series|serie|ser|part|pt|seri|bagian)\b\.?\s+([a-z]|[ivx]{2,4}|\d{1,2})\b\s*[)\]]?", re.I)
+_LETTER = re.compile(r"(?<=[\s(])([A-Za-z])\)?\s*(?=$|[:,(])")
 
 
-def _series_mark(text):
-    """The letter or number in "Series B", "(New Ser. B)", "Part II" or "Journal of Physics B: Atomic Physics"."""
-    m = _SERIES_MARK.search(norm(text)) or re.search(r"(?<=[\s(])([A-Z])\)?\s*(?:$|[:,])", str(text or ""))
-    return m[1].lower() if m else None
+def _split_series(text):
+    """(name without its series, series or None, True when a word such as "Series" announces it).
+    "X (New Ser. B)" and "X, Part II" announce it, "Journal of Physics B: Atomic Physics" does not. A number alone is no proof of a series."""
+    text = str(text or "")
+    m = _SERIES_PART.search(text)
+    said = bool(m) and not m[1].isdigit()
+    m = m or _LETTER.search(text)
+    rest = f"{text[:m.start()].rstrip(' (,')}{text[m.end():]}" if m else text
+    return (rest, m[1].lower(), said) if m and norm(rest) else (text, None, False)
 
 
-def _names_of(text, keep_series=False):
+def _names_of(text):
     """The name itself, plus its forms without a place in brackets or a parallel title."""
     text = str(text or "")
     out = {text}
     for t in [text, *re.split(r"\s=\s", text)]:
-        out.add(t if keep_series and _series_mark(t) else re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
+        out.add(re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
     return {t for t in out if norm(t)}
 
 
 def _without_subtitle(text):
-    head, sep, tail = str(text or "").partition(":")
-    return head if sep and norm(head) and not _PART.match(tail) and not _series_mark(tail) else None
+    head, sep, _ = str(text or "").partition(":")
+    return head if sep and norm(head) else None
 
 
 def _event_words(text):
@@ -229,17 +233,21 @@ def container_relation(cited, recorded, event=False):
     variant: the names differ only in a generic word ("Jurnal Ilmiah X" and "X"), a subtitle, or words in brackets or after "="
     that only the citation has. They may still be two journals, as "Journal of Physics" and "Journal of Physics: Condensed
     Matter" are, so other fields have to agree and the name stays unconfirmed.
-    partial: a long name that leaves out one or two words of the other."""
-    m = journal_match(cited, recorded)
-    if m is None:
+    partial: a long name that leaves out one or two words of the other.
+    A series that only the record has, or a lone letter that only one side has, leaves the name unconfirmed (variant)."""
+    if journal_match(cited, recorded) is None:
         return None
-    bare_mark = lambda t: _SERIES_WORD.sub("", str(t or ""))  # "Acta Cryst. B" is "Acta Crystallographica Section B"
-    m = m or journal_match(bare_mark(cited), bare_mark(recorded))
-    marks = _series_mark(cited), _series_mark(recorded)
-    if None not in marks and marks[0] != marks[1]:
-        return "different"  # Series A and Series B are two journals
-    if m or any(journal_match(cited, b) for b in _names_of(recorded)):
-        return "same" if marks[0] == marks[1] else "variant"  # one side leaves out the series
+    # The series is compared by itself, before short words go: the "A" of "Section A" is no article.
+    (cited, own, said), (recorded, theirs, _) = _split_series(cited), _split_series(recorded)
+    if own != theirs and (own and theirs or said):
+        return "different"  # two series, or one that the source does not have
+    relation = _name_relation(cited, recorded, event)
+    return "variant" if own != theirs and relation == "same" else relation
+
+
+def _name_relation(cited, recorded, event):
+    if any(journal_match(cited, b) for b in _names_of(recorded)):
+        return "same"
     if event:
         a, b = _event_words(cited), _event_words(recorded)
         if len(a & b) >= 2 and a == b:
@@ -247,12 +255,12 @@ def container_relation(cited, recorded, event=False):
         if len(a & b) >= 3 and (a <= b or b <= a):
             return "partial"
     bare = lambda t: [w for w in norm(t).split() if w not in _GENERIC | _STOP]
-    if any(journal_match(a, b) for a in _names_of(cited, True) for b in _names_of(recorded)) \
-            or bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited, True) for b in _names_of(recorded)):
+    if any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)) \
+            or bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
         return "variant"
     # One side against the other's short form, never short form against short form.
     short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)
-    if short_c and journal_match(bare_mark(short_c), bare_mark(recorded)) or short_r and journal_match(bare_mark(cited), bare_mark(short_r)):
+    if short_c and journal_match(short_c, recorded) or short_r and journal_match(cited, short_r):
         return "variant"
     a, b = ({w for w in norm(t).split() if w not in _STOP | {"series"}} for t in (cited, recorded))
     if min(len(a), len(b)) >= 5 and (a <= b or b <= a) and len(a ^ b) <= 2:
