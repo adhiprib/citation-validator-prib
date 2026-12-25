@@ -3,17 +3,21 @@ on:
   workflow_dispatch:
   push:
     branches: [benchmark/accuracy]
-    paths: ["benchmark/collect.py"]
+    paths: ["benchmark/answer_key.json"]
 permissions:
   contents: read
 jobs:
-  collect:
+  audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python benchmark/collect.py pool.json books
-      - name: Print the pool
-        run: echo BEGIN; gzip -9c pool.json | base64 -w 4000; echo END
+      - run: |
+          for f in apa ieee vancouver; do python scripts/cv.py audit benchmark/$f.md --list --lang id --out out/$f & done
+          wait
+          python benchmark/score.py out
+      - name: Print the audits
+        if: always()
+        run: echo BEGIN; tar cz --exclude cache out | base64 -w 4000; echo END
