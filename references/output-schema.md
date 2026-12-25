@@ -18,7 +18,8 @@ style, format[], claims[], warnings[], notes[]
 
 `unchecked[]` names the fields that the citation gives and the record lacks.
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
-`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE.
+`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE,
+RECORD_TITLE_CUT, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE.
 
 | Issue | Meaning |
 |---|---|

@@ -145,7 +145,7 @@ def proposals(results):
         if any(c["field"] == "title" and c["result"] == "major" for c in x["comparison"]):
             continue
         # Registry titles can be incomplete. Do not propose deleting an unconfirmed subtitle.
-        unconfirmed = any(f["code"] == "UNCONFIRMED_SUBTITLE" for f in x["findings"])
+        unconfirmed = any(f["code"] in ("UNCONFIRMED_SUBTITLE", "RECORD_TITLE_CUT") for f in x["findings"])
         for m in x["mismatches"]:
             if m["field"] == "title" and unconfirmed:
                 continue

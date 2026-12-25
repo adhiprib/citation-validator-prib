@@ -2,7 +2,7 @@
 import re
 
 from . import sources as S
-from .common import (container_relation, norm, number_norm, pages_norm, same_person, similarity, title_relation, clean_doi)
+from .common import (container_relation, language, norm, number_norm, pages_norm, same_person, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -12,9 +12,13 @@ HARD_TO_INDEX = {"thesis", "regulation", "report", "webpage"}
 
 
 def best_title(ref, rec):
-    order = {"exact": 0, "subtitle": 1, "added_subtitle": 2, "truncated": 3, "similar": 4, "different": 5, "unknown": 6}
+    order = {"exact": 0, "subtitle": 1, "added_subtitle": 2, "truncated": 3, "cut_record": 4, "similar": 5, "different": 6, "unknown": 7}
     titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
     rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
+    if rel not in ("exact", "subtitle"):  # one side gives the title in two languages
+        pairs = [(c, t) for c in title_parts(ref.get("title")) for t in titles] + [(ref.get("title"), p) for t in titles for p in title_parts(t)]
+        if any(title_relation(c, t) == "exact" for c, t in pairs):
+            return "exact"
     if rel in ("different", "unknown", "similar", "truncated") and not ref.get("structured"):
         # Parsing may have cut the title badly: a long recorded title that appears whole in the raw entry counts.
         raw = f" {norm(ref['raw'])} "
@@ -33,9 +37,10 @@ def compare(ref, rec):
 
     rel = best_title(ref, rec)
     add("title", ref.get("title"), rec.get("title"),
-        {"exact": "ok", "subtitle": "ok", "added_subtitle": "minor", "truncated": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
+        {"exact": "ok", "subtitle": "ok", "added_subtitle": "minor", "truncated": "major", "cut_record": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
         {"subtitle": "the citation omits a recorded subtitle", "similar": "wording differs slightly",
          "added_subtitle": "extra subtitle absent from this record. Check the publisher's full title before editing",
+         "cut_record": "the recorded title stops inside the cited one and may be incomplete. Check the publisher's full title before editing",
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
@@ -74,7 +79,7 @@ def compare(ref, rec):
         near = min(abs(y - k) for k in ys) == 1
         add("year", y, ys, "minor" if near else "major", "one year apart: online-first and print dates may differ" if near else "")
 
-    if rel == "truncated" and _r(out, "authors") in ("ok", "minor") and _r(out, "year") in ("ok", "minor"):
+    if rel in ("truncated", "cut_record") and _r(out, "authors") in ("ok", "minor") and _r(out, "year") in ("ok", "minor"):
         out[0]["result"] = "minor"  # a cut-off title, not another work: the people and the year agree
 
     c, rc = ref.get("container"), rec.get("container") or []
@@ -208,7 +213,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
     # Authors and year have to pass the same test as for any match: a retraction must not vanish behind a second small
     # error. Keep the title mismatch for judge(). Search hits alone never get this exception.
     if not good:
-        good = [(r, c) for r, c in scored if best_title(ref, r) == "added_subtitle"
+        good = [(r, c) for r, c in scored if best_title(ref, r) in ("added_subtitle", "cut_record")
                 and is_match([{**x, "result": "ok"} if x["field"] == "title" else x for x in c])]
     other = [x for x in scored if _r(x[1], "title") == "major"]
 
@@ -246,12 +251,23 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
         if status == "VERIFIED" and not (rec and ev and all(e["url"] and e["accessed"] for e in ev)):
             raise AssertionError("VERIFIED without evidence")  # invariant, covered by tests
         mism = [c for c in cmp_ if c["result"] in ("minor", "major")]
-        if _r(cmp_, "title") == "minor" and best_title(ref, rec) == "added_subtitle":
+        rel = best_title(ref, rec) if _r(cmp_, "title") == "minor" else None
+        if rel in ("added_subtitle", "cut_record"):
             detail = next(c["note"] for c in mism if c["field"] == "title")
-            findings.append({"code": "UNCONFIRMED_SUBTITLE", "severity": "warning", "detail": detail})
-        same = [r for r, c in good + strong if rec and _same_work(r, rec)]
+            findings.append({"code": "UNCONFIRMED_SUBTITLE" if rel == "added_subtitle" else "RECORD_TITLE_CUT", "severity": "warning", "detail": detail})
+        # The chosen record counts even when its title differs a little: its notices must not vanish. Other people's work does not.
+        same = ([rec] if rec and _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major" else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
+        if status == "AMBIGUOUS" and not rec:
+            seen = set()
+            for r, c in near:
+                mark = integrity([r], [])
+                key = r.get("doi") or r["evidence_url"]
+                if mark["status"] in ("RETRACTED", "EXPRESSION_OF_CONCERN") and key not in seen and _r(c, "title") in ("ok", "minor") and _r(c, "authors") != "major":
+                    seen.add(key)
+                    findings.append({"code": "CANDIDATE_HAS_NOTICE", "severity": "critical", "evidence_url": r["evidence_url"], "accessed": r["accessed"],
+                                     "detail": f"a possible match is marked {mark['status']}: {r['title']}. It is not certain that this is the cited work"})
         return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"],
                 "cited": {"title": ref.get("title"), "first_author": (ref.get("authors") or [{}])[0].get("family"), "doi": ref.get("doi")}, "status": status, "confidence": conf, "reason": why,
                 "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "findings": findings + list(extra), "evidence": ev,
@@ -283,7 +299,10 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
     if other or (scored and not good):
         wrong = (other or scored)[0]
         if _r(wrong[1], "title") == "major" and _r(wrong[1], "authors") == "ok" and _r(wrong[1], "year") == "ok" \
-                and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and _indonesian(ref) != _indonesian({"title": wrong[0]["title"], "raw": ""}):
+                and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and "major" not in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) \
+                and None not in (langs := [language(ref.get("title")), language(wrong[0]["title"])]) and langs[0] != langs[1]:
+            next(c for c in wrong[1] if c["field"] == "title")["note"] = "the two titles are in different languages, so one may be a translation"
+            findings.append({"code": "TITLE_IN_OTHER_LANGUAGE", "severity": "warning", "detail": f"recorded title: {wrong[0]['title']}"})
             return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
         if _r(wrong[1], "title") == "minor":
             return out("METADATA_MISMATCH", wrong, "medium", "The identifier leads to a record whose title differs slightly or continues where the cited one stops")

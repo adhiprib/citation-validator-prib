@@ -23,6 +23,10 @@ five fields were compared and agree.
 - **Title**: A citation may omit a recorded subtitle. Check the full title and alternate titles first.
   If the citation adds a subtitle absent from the matched record, report a minor mismatch
   (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
+  The same holds when the recorded title stops inside the cited one while authors and year agree (`RECORD_TITLE_CUT`).
+  A title printed in two languages matches a record with either one. If the identifier leads to a title in another language while
+  authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
+  title in the same language still counts as another work.
   A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.
   For other wording differences, 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
   A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
@@ -98,7 +102,8 @@ What was not fetched stays ACCESS_ERROR.
 ## Integrity
 
 Notices come from Crossref `updated-by` (publishers and Retraction Watch), PubMed and Europe PMC publication types, the
-OpenAlex flag, and a title that starts with "RETRACTED". Order: RETRACTED, EXPRESSION_OF_CONCERN, CORRECTED. A partial
+OpenAlex flag, and a title that starts with "RETRACTED". For an AMBIGUOUS entry, a notice on a possible match is shown as
+`CANDIDATE_HAS_NOTICE`; the entry's own integrity stays UNKNOWN because the match is not confirmed. Order: RETRACTED, EXPRESSION_OF_CONCERN, CORRECTED. A partial
 retraction is listed as CORRECTED with its notice, so read it. NO_NOTICE_FOUND means the named sources had none on the
 access date. For an important source, open the publisher page as well.
 
