@@ -18,11 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      # Run 2 keeps the stored replies and asks again only where a service failed.
+      # The cache is printed too, so that another version can be replayed on the same replies. Run 2 keeps the stored replies and asks again only where a service failed.
       - run: |
           for n in 1 2; do
             python scripts/cv.py audit benchmark/${{ matrix.list }}.md --list --lang id --cache cache --out out$n/${{ matrix.list }}
           done
       - name: Print the audits
         if: always()
-        run: echo BEGIN; tar cz out1 out2 | base64 -w 4000; echo END
+        run: echo BEGIN; tar c out1 out2 cache | xz -6 | base64 -w 4000; echo END
