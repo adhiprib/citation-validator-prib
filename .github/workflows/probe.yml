@@ -7,11 +7,19 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        list: [apa, ieee, vancouver, rules]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python benchmark/collect_series.py benchmark/set6/series.json 20261230
-      - run: python benchmark/collect.py benchmark/set6/pool.json 20261230
-      - run: echo BEGIN; tar c benchmark/set6 | xz -6 | base64 -w 4000; echo END
+      - run: |
+          git worktree add ../new v1.1.0
+          git -C ../new rev-parse HEAD
+          time python ../new/scripts/cv.py audit benchmark/set6/${{ matrix.list }}.md --list --cache cache --out new/${{ matrix.list }} || true
+      - run: echo BEGIN; tar c new cache | xz -6 | base64 -w 4000; echo END
