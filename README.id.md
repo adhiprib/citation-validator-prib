@@ -17,8 +17,8 @@ artikel baru dan tidak menyarankan apa yang perlu disitasi. Alat ini berguna unt
 - **Dosen, pembimbing, dan reviewer** yang memeriksa referensi pada tesis, artikel, atau proposal orang lain.
 - **Siapa pun yang ragu dengan sumber pada teks buatan AI** dan ingin tahu apakah sumbernya ada dan benar mendukung isinya.
 
-Kami belum mengukur persentase akurasinya. Perlakukan hasilnya sebagai bukti yang perlu dilihat, dan buka tautan catatannya sebelum
-menuduh seseorang mengarang referensi. Lihat [Keterbatasan](#keterbatasan).
+Perlakukan hasilnya sebagai bukti yang perlu dilihat, dan buka tautan catatannya sebelum menuduh seseorang mengarang referensi.
+Lihat [Tingkat kepercayaan](#tingkat-kepercayaan) dan [Keterbatasan](#keterbatasan).
 
 ## Contoh
 
@@ -38,6 +38,37 @@ jawaban layanan yang direkam pada 25 Desember 2026 (laporan lengkap: [`examples/
 | UU No. 10 Tahun 1997 | UNVERIFIABLE | undang-undang tidak ada di indeks ini |
 | Dibyo, tahun dan halaman salah | METADATA_MISMATCH | kedua isian disebut beserta nilai yang tercatat |
 | Parkevich 2018 | VERIFIED, CORRECTED | koreksinya terbit pada 2019 |
+
+## Tingkat kepercayaan
+
+**Status VERIFIED cukup bisa dipercaya. Status lain berarti "periksa dengan tangan", bukan "palsu".**
+
+Kami menguji audit otomatisnya pada 130 referensi yang jawabannya sudah diketahui, 25 Desember 2026 (versi `8fbe59e`):
+
+| Yang diuji | Hasil | Rentang keyakinan 95% |
+|---|---|---|
+| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 0 dari 60 | 0-6% |
+| Hasil VERIFIED yang memang benar | 37 dari 37 | 91-100% |
+| Referensi karangan yang tertangkap | 25 dari 30 (83%) | 66-93% |
+| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 24 dari 30 (80%) | 63-90% |
+| Artikel yang diretraksi dan dilaporkan | 10 dari 10 | 72-100% |
+| Referensi asli yang langsung VERIFIED | 29 dari 60 (48%) | 36-61% |
+
+Arti tiap status bagi Anda:
+
+| Status | Yang perlu dilakukan |
+|---|---|
+| VERIFIED | Karyanya ada dan metadatanya cocok. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
+| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 9 dari 60 referensi asli ditandai keliru, kebanyakan karena nama jurnal ditulis berbeda. |
+| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 3 dari 60 referensi asli dalam pengujian. |
+| AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |
+
+- **Artikel Indonesia tanpa DOI:** alat ini belum bisa membedakan yang asli dari yang karangan. Kelima referensi karangan berbahasa
+  Indonesia mendapat UNVERIFIABLE, begitu juga empat artikel asli. Periksa referensi seperti ini di GARUDA.
+- **Batas pengujian:** jumlah sampelnya kecil dan semua referensi karangan ditulis oleh satu model (Claude). Pemeriksaan klaim, SciSpace,
+  dan pengecekan lanjutan dengan tangan tidak diuji. OpenAlex dan Semantic Scholar menolak semua permintaan. Hasil di bidang Anda bisa berbeda.
+
+Cara uji, daftar referensi, dan kunci jawaban: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark) (bahasa Inggris).
 
 ## Pemasangan
 
