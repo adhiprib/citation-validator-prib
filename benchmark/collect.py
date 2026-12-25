@@ -1,15 +1,20 @@
 """Collect real works from catalogues that the validator does not search: PubMed, DOAJ, DBLP, the K10plus union catalogue
 and the arXiv listing. Writes a pool; build.py turns it into the test set. Seeded, no manual picking."""
+import collections
 import json
 import random
 import re
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
-rnd = random.Random(20261225)
+SEED = 20261225
+LOCAL = threading.local()  # one generator per source, so that parallel sources stay reproducible
+FAILS = collections.Counter()
 TOPICS = ["heat transfer", "corrosion", "nuclear reactor", "solar energy", "machine learning", "concrete", "nursing education", "water quality",
           "biomass", "vibration", "supply chain", "cancer screening", "soil erosion", "antibiotic resistance", "welding", "wind turbine"]
 ID_TOPICS = ["analisis", "pengaruh", "pembelajaran", "perancangan", "turbin", "reaktor", "kesehatan", "pertanian", "ekonomi", "mesin", "siswa", "limbah"]
@@ -17,14 +22,20 @@ ID_TOPICS = ["analisis", "pengaruh", "pembelajaran", "perancangan", "turbin", "r
 
 def get(url, **q):
     url += ("?" + urllib.parse.urlencode(q)) if q else ""
-    for i in range(4):
+    host = urllib.parse.urlparse(url).hostname
+    if FAILS[host] >= 4:
+        return None
+    for i in range(2):
         try:
             time.sleep(1)
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "citation-benchmark/1.0"}), timeout=40) as r:
-                return r.read().decode("utf-8", "replace")
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "citation-benchmark/1.0"}), timeout=20) as r:
+                text = r.read().decode("utf-8", "replace")
+                FAILS[host] = 0
+                return text
         except Exception as e:
             print("retry", url[:120], e, file=sys.stderr)
-            time.sleep(5 * (i + 1))
+            FAILS[host] += 1
+            time.sleep(3)
     return None
 
 
@@ -34,7 +45,7 @@ def pubmed(term, n):
     if not r:
         return []
     ids = json.loads(r)["esearchresult"]["idlist"]
-    ids = rnd.sample(ids, min(n, len(ids)))
+    ids = LOCAL.rnd.sample(ids, min(n, len(ids)))
     out = []
     for x in json.loads(get(base + "esummary.fcgi", db="pubmed", id=",".join(ids), retmode="json"))["result"].values():
         if not isinstance(x, dict) or not x.get("authors"):
@@ -47,12 +58,12 @@ def pubmed(term, n):
 
 
 def doaj(query, n):
-    r = get("https://doaj.org/api/search/articles/" + urllib.parse.quote(query), page=rnd.randint(1, 5), pageSize=60)
+    r = get("https://doaj.org/api/search/articles/" + urllib.parse.quote(query), page=LOCAL.rnd.randint(1, 5), pageSize=60)
     if not r:
         return []
     rows = json.loads(r).get("results", [])
     out = []
-    for x in rnd.sample(rows, min(n, len(rows))):
+    for x in LOCAL.rnd.sample(rows, min(n, len(rows))):
         b = x["bibjson"]
         j = b.get("journal") or {}
         out.append({"src": "doaj", "title": re.sub("<[^>]+>", "", b.get("title") or "").strip(), "authors": [a["name"] for a in b.get("author") or [] if a.get("name")], "year": b.get("year"),
@@ -75,7 +86,7 @@ def dblp(q, n):
         if i.get("type") in ("Journal Articles", "Conference and Workshop Papers") and a and i.get("pages") and i.get("venue") != "CoRR":
             out.append({"src": "dblp", "kind": i["type"], "title": i["title"].rstrip("."), "authors": [re.sub(r" \d{4}$", "", x["text"]) for x in a], "year": i["year"],
                         "journal": i["venue"] if isinstance(i["venue"], str) else i["venue"][0], "volume": i.get("volume"), "issue": i.get("number"), "pages": i["pages"], "doi": i.get("doi"), "url": i["url"]})
-    return rnd.sample(out, min(n, len(out)))
+    return LOCAL.rnd.sample(out, min(n, len(out)))
 
 
 def k10(topic, n):
@@ -98,32 +109,39 @@ def k10(topic, n):
             out.append({"src": "k10plus", "title": title[0].strip(" /:"), "subtitle": (f("245", "b") or [""])[0].strip(" /:"), "authors": author + others, "resp": f("245", "c"),
                         "year": yr[0], "publisher": pub[0].strip(" ,:"), "edition": (f("250", "a") or [""])[0], "isbn": (f("020", "a") or [None])[0],
                         "url": "https://kxp.k10plus.de/DB=2.1/PPNSET?PPN=" + rec.find("m:controlfield[@tag='001']", ns).text})
-    return rnd.sample(out, min(n, len(out)))
+    return LOCAL.rnd.sample(out, min(n, len(out)))
 
 
 def arxiv(q, n):
-    r = get("https://export.arxiv.org/api/query", search_query=f'all:"{q}"', start=rnd.randint(0, 100), max_results=30)
+    r = get("https://export.arxiv.org/api/query", search_query=f'all:"{q}"', start=LOCAL.rnd.randint(0, 100), max_results=30)
     if not r:
         return []
     a = {"a": "http://www.w3.org/2005/Atom"}
     out = [{"src": "arxiv", "title": " ".join(e.findtext("a:title", "", a).split()), "authors": [x.findtext("a:name", "", a) for x in e.findall("a:author", a)],
             "year": e.findtext("a:published", "", a)[:4], "arxiv": re.sub(r"v\d+$", "", e.findtext("a:id", "", a).split("/abs/")[-1]), "url": e.findtext("a:id", "", a)}
            for e in ET.fromstring(r).findall("a:entry", a)]
-    return rnd.sample(out, min(n, len(out)))
+    return LOCAL.rnd.sample(out, min(n, len(out)))
 
 
-pool = {k: [] for k in ("pubmed", "retracted", "doaj", "doaj_id", "dblp", "books", "arxiv")}
-for t in TOPICS:
-    for key, fn, arg, n in (("pubmed", pubmed, f'"{t}"[tiab] AND 2008:2023[dp] AND journal article[pt] AND english[la] NOT retracted publication[pt]', 5),
-                            ("doaj", doaj, f'bibjson.title:"{t}" AND NOT bibjson.journal.country:ID', 5), ("dblp", dblp, t, 6), ("books", k10, t, 4)):
+JOBS = {"pubmed": [(pubmed, f'"{t}"[tiab] AND 2008:2023[dp] AND journal article[pt] AND english[la] NOT retracted publication[pt]', 5) for t in TOPICS],
+        "retracted": [(pubmed, '"retracted publication"[pt] AND 2006:2022[dp] AND english[la]', 30)],
+        "doaj": [(doaj, f'bibjson.title:"{t}" AND NOT bibjson.journal.country:ID', 5) for t in TOPICS],
+        "doaj_id": [(doaj, f"bibjson.title:{t} AND bibjson.journal.country:ID", 8) for t in ID_TOPICS],
+        "dblp": [(dblp, t, 6) for t in TOPICS], "books": [(k10, t, 4) for t in TOPICS], "arxiv": [(arxiv, t, 3) for t in TOPICS[:8]]}
+
+
+def run(key):
+    LOCAL.rnd = random.Random(f"{SEED}-{key}")
+    out, t0 = [], time.time()
+    for fn, arg, n in JOBS[key]:
         try:
-            pool[key] += fn(arg, n)
+            out += fn(arg, n)
         except Exception as e:
-            print("FAILED", key, t, repr(e), file=sys.stderr)
-for t in TOPICS[:8]:
-    pool["arxiv"] += arxiv(t, 3)
-for t in ID_TOPICS:
-    pool["doaj_id"] += doaj(f"bibjson.title:{t} AND bibjson.journal.country:ID", 8)
-pool["retracted"] = pubmed('"retracted publication"[pt] AND 2006:2022[dp] AND english[la]', 30)
-print({k: len(v) for k, v in pool.items()}, file=sys.stderr)
+            print("FAILED", key, arg, repr(e), file=sys.stderr)
+    print(key, len(out), "records", round(time.time() - t0), "s", file=sys.stderr)
+    return key, out
+
+
+with ThreadPoolExecutor(len(JOBS)) as ex:
+    pool = dict(ex.map(run, JOBS))
 json.dump(pool, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
