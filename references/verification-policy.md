@@ -24,7 +24,8 @@ five fields were compared and agree.
   If the citation adds a subtitle absent from the matched record, report a minor mismatch
   (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
   The same holds when the recorded title stops inside the cited one while authors and year agree (`RECORD_TITLE_CUT`).
-  A title printed in two languages matches a record with either one. If the identifier leads to a title in another language while
+  A record with a title in two languages matches a citation with either one. A second title in the citation that the record lacks is
+  treated like an added subtitle. If the identifier leads to a title in another language while
   authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
   title in the same language still counts as another work.
   A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.

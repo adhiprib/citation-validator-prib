@@ -58,9 +58,21 @@ def test_invented_title_in_the_same_language_is_still_another_work(run):
     assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(run(RAW.format(t="Convolutional networks for the monitoring of pumps") + DOI, Web([cr(title=EN)])))
 
 
-@pytest.mark.parametrize("cited,recorded", [(ID, f"{ID} = {EN}"), (EN, f"{ID} / {EN}"), (f"{ID} = {EN}", EN), (ID, f"{ID} [{EN}]")])
+@pytest.mark.parametrize("cited,recorded", [(ID, f"{ID} = {EN}"), (EN, f"{ID} / {EN}"), (f"{ID} = {EN}", f"{ID} [{EN}]"), (ID, f"{ID} [{EN}]")])
 def test_title_printed_in_two_languages(run, cited, recorded):
     assert run(RAW.format(t=cited) + DOI, Web([cr(title=recorded)]))["status"] == "VERIFIED"
+
+
+INVENTED = "A novel method of predicting the price of gold with neural networks"
+
+
+@pytest.mark.parametrize("cited,recorded", [(f"{ID} = {EN}", EN), (f"{ID} = {EN}", ID), (f"{ID} = {INVENTED}", ID), (f"{INVENTED} = {ID}", ID),
+                                            (f"{ID} = {INVENTED}", f"{ID} = {EN}")])
+def test_second_title_that_is_not_on_record_is_not_verified(run, cited, recorded):
+    r = run(RAW.format(t=cited) + DOI, Web([cr(title=recorded, **{"updated-by": NOTICE})]))
+    assert r["status"] == "METADATA_MISMATCH" and codes(r) == ["UNCONFIRMED_SUBTITLE"] and r["integrity"]["status"] == "RETRACTED"
+    assert not report.proposals([r])
+    assert run(RAW.format(t=cited), Web(search=[cr(title=recorded)]))["status"] == "AMBIGUOUS"
 
 
 def test_only_two_languages_are_split():

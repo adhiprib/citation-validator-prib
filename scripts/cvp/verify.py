@@ -16,9 +16,12 @@ def best_title(ref, rec):
     titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
     rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
     if rel not in ("exact", "subtitle"):  # one side gives the title in two languages
-        pairs = [(c, t) for c in title_parts(ref.get("title")) for t in titles] + [(ref.get("title"), p) for t in titles for p in title_parts(t)]
-        if any(title_relation(c, t) == "exact" for c, t in pairs):
+        recorded = titles + [p for t in titles for p in title_parts(t)]
+        known = [any(title_relation(c, t) == "exact" for t in recorded) for c in title_parts(ref.get("title")) or [ref.get("title")]]
+        if all(known):
             return "exact"
+        if any(known):  # the second title is not on record, so it may be invented
+            return "added_subtitle"
     if rel in ("different", "unknown", "similar", "truncated") and not ref.get("structured"):
         # Parsing may have cut the title badly: a long recorded title that appears whole in the raw entry counts.
         raw = f" {norm(ref['raw'])} "
@@ -39,7 +42,7 @@ def compare(ref, rec):
     add("title", ref.get("title"), rec.get("title"),
         {"exact": "ok", "subtitle": "ok", "added_subtitle": "minor", "truncated": "major", "cut_record": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
         {"subtitle": "the citation omits a recorded subtitle", "similar": "wording differs slightly",
-         "added_subtitle": "extra subtitle absent from this record. Check the publisher's full title before editing",
+         "added_subtitle": "extra subtitle or second title absent from this record. Check the publisher's full title before editing",
          "cut_record": "the recorded title stops inside the cited one and may be incomplete. Check the publisher's full title before editing",
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
