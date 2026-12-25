@@ -63,7 +63,12 @@ Copy the folder to `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-OpenAI offers skills to eligible Business, Enterprise, Healthcare and Edu accounts; an administrator can turn uploads off.
+**In a chat (worked on a Plus account, 25 December 2026).** Attach `citation-validator-prib.zip` to a new chat and ask: "Inspect this
+skill, adapt it if needed, and install it." ChatGPT added interface metadata and installed it. Check that the skill is listed under
+**Installed**.
+
+**From the menu (not tested by us).** OpenAI's help page names only Business, Enterprise, Healthcare and Edu for skills, so your
+account may not show this menu. In a workspace, an administrator can turn uploads off.
 
 1. Download `skill.zip` from the releases page. It has the same content as the Claude package plus `agents/openai.yaml`.
 2. In ChatGPT, open **Plugins** in the sidebar and choose the **Skills** tab.
@@ -72,8 +77,8 @@ OpenAI offers skills to eligible Business, Enterprise, Healthcare and Edu accoun
 5. Start a new chat and try the bundled sample: "Use Citation Validator PRIB offline to extract the references in
    `tests/fixtures/manuscript_ieee.md` and check their style." It should find 3 references, 7 citation groups and IEEE style.
 
-The steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
-We have not tested this upload ourselves. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
+The menu steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
+Menu names can differ between accounts. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
 
 ### Command line
 
@@ -140,11 +145,11 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 159 tests, no network
+pip install pytest && python -m pytest tests          # 173 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 159 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 173 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock

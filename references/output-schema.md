@@ -17,7 +17,7 @@ style, format[], claims[], warnings[], notes[]
 ```
 
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
-`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS.
+`findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE.
 
 | Issue | Meaning |
 |---|---|

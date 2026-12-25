@@ -63,7 +63,12 @@ Salin foldernya ke `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-OpenAI menyediakan skill untuk akun Business, Enterprise, Healthcare, dan Edu yang memenuhi syarat; admin dapat mematikan fitur unggah.
+**Lewat percakapan (berhasil di akun Plus, 25 Desember 2026).** Lampirkan `citation-validator-prib.zip` di percakapan baru, lalu minta:
+"Periksa skill ini, sesuaikan bila perlu, lalu pasang." ChatGPT menambahkan metadata antarmuka lalu memasangnya. Pastikan skill-nya
+muncul di **Installed**.
+
+**Lewat menu (belum kami uji).** Halaman bantuan OpenAI hanya menyebut Business, Enterprise, Healthcare, dan Edu untuk skill, jadi menu
+ini mungkin tidak tampil di akun Anda. Di ruang kerja, admin dapat mematikan fitur unggah.
 
 1. Unduh `skill.zip` dari halaman rilis. Isinya sama dengan paket Claude, ditambah `agents/openai.yaml`.
 2. Di ChatGPT, buka **Plugins** di bilah sisi, lalu pilih tab **Skills**.
@@ -72,8 +77,8 @@ OpenAI menyediakan skill untuk akun Business, Enterprise, Healthcare, dan Edu ya
 5. Buka percakapan baru dan coba contoh bawaan: "Pakai Citation Validator PRIB secara luring untuk mengekstrak referensi di
    `tests/fixtures/manuscript_ieee.md` dan memeriksa gayanya." Hasilnya seharusnya 3 referensi, 7 kelompok sitasi, dan gaya IEEE.
 
-Langkah ini mengikuti [halaman bantuan OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), dibaca pada 25 Desember 2026.
-Kami belum menguji sendiri pengunggahan ini. Jika lingkungan ChatGPT tidak punya akses internet, pemeriksaan DOI memerlukan jawaban dari peramban.
+Langkah lewat menu mengikuti [halaman bantuan OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), dibaca pada 25 Desember 2026.
+Nama menu bisa berbeda antarakun. Jika lingkungan ChatGPT tidak punya akses internet, pemeriksaan DOI memerlukan jawaban dari peramban.
 
 ### Baris perintah
 
@@ -139,11 +144,11 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 159 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 173 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 159 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 173 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di

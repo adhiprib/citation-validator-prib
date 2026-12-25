@@ -20,7 +20,11 @@ five fields were compared and agree.
 
 ## Field comparison
 
-- **Title**: `exact` and `subtitle` count as the same. 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
+- **Title**: A citation may omit a recorded subtitle. Check the full title and alternate titles first.
+  If the citation adds a subtitle absent from the matched record, report a minor mismatch
+  (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
+  A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.
+  For other wording differences, 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
   A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
 - **Authors**: first author, unknown names, and the count when there is no "et al.". Accents and ä/ae spellings are equal.
   Family and given name in swapped places, or other initials with the same family name, is a minor mismatch. Many Indonesian,

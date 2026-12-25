@@ -143,7 +143,11 @@ def proposals(results):
         # A record whose own title conflicts is another work, never a source of corrections.
         if any(c["field"] == "title" and c["result"] == "major" for c in x["comparison"]):
             continue
+        # Registry titles can be incomplete. Do not propose deleting an unconfirmed subtitle.
+        unconfirmed = any(f["code"] == "UNCONFIRMED_SUBTITLE" for f in x["findings"])
         for m in x["mismatches"]:
+            if m["field"] == "title" and unconfirmed:
+                continue
             if m["field"] != "type":
                 v = m["recorded"]
                 out.append({"id": x["id"], "field": m["field"], "original": m["cited"], "proposed": v[0] if isinstance(v, list) else v,
