@@ -1,5 +1,5 @@
-"""Collect real works from catalogues that the validator does not search: PubMed, DOAJ, DBLP, the K10plus union catalogue
-and the arXiv listing. Writes a pool; build.py turns it into the test set. Seeded, no manual picking."""
+"""Collect real works from catalogues that the validator does not search: PubMed, DOAJ, HAL (conference
+papers), the German National Library and the arXiv listing. Writes a pool; build.py turns it into the test set. Seeded, no manual picking."""
 import collections
 import json
 import random
@@ -74,41 +74,39 @@ def doaj(query, n):
     return out
 
 
-def dblp(q, n):
-    r = get("https://dblp.org/search/publ/api", q=q, format="json", h=200)
+def hal(q, n):
+    r = get("https://api.archives-ouvertes.fr/search/", q=f'title_t:"{q}"', fq="docType_s:COMM AND language_s:en AND producedDateY_i:[2008 TO 2023]", wt="json", rows=100,
+            fl="title_s,authFullName_s,producedDateY_i,conferenceStartDateY_i,conferenceTitle_s,page_s,doiId_s,uri_s,proceedings_s")
     if not r:
         return []
-    out = []
-    for h in json.loads(r)["result"]["hits"].get("hit", []):
-        i = h["info"]
-        a = (i.get("authors") or {}).get("author") or []
-        a = [a] if isinstance(a, dict) else a
-        if i.get("type") in ("Journal Articles", "Conference and Workshop Papers") and a and i.get("pages") and i.get("venue") != "CoRR":
-            out.append({"src": "dblp", "kind": i["type"], "title": i["title"].rstrip("."), "authors": [re.sub(r" \d{4}$", "", x["text"]) for x in a], "year": i["year"],
-                        "journal": i["venue"] if isinstance(i["venue"], str) else i["venue"][0], "volume": i.get("volume"), "issue": i.get("number"), "pages": i["pages"], "doi": i.get("doi"), "url": i["url"]})
+    out = [{"src": "hal", "title": x["title_s"][0], "authors": x["authFullName_s"], "year": str(x.get("conferenceStartDateY_i") or x["producedDateY_i"]), "journal": x["conferenceTitle_s"],
+            "volume": None, "issue": None, "pages": x.get("page_s") or "", "doi": x.get("doiId_s"), "url": x["uri_s"]}
+           for x in json.loads(r)["response"]["docs"] if x.get("conferenceTitle_s") and x.get("authFullName_s")]
     return LOCAL.rnd.sample(out, min(n, len(out)))
 
 
-def k10(topic, n):
-    r = get("https://sru.k10plus.de/opac-de-627", version="1.1", operation="searchRetrieve", recordSchema="marcxml", maximumRecords=100,
-            query=f'pica.tit="{topic}" and pica.spr=eng and pica.bbg=Aa*')
+def dnb(topic, n):
+    r = get("https://services.dnb.de/sru/dnb", version="1.1", operation="searchRetrieve", recordSchema="MARC21-xml", maximumRecords=100,
+            query=f'tit="{topic}" and spr=eng')
     if not r:
         return []
     ns, out = {"m": "http://www.loc.gov/MARC21/slim"}, []
     for rec in ET.fromstring(r).iter("{http://www.loc.gov/MARC21/slim}record"):
         def f(tag, codes):
             for d in rec.findall(f"m:datafield[@tag='{tag}']", ns):
-                v = [s.text for c in codes for s in d.findall(f"m:subfield[@code='{c}']", ns) if s.text]
+                v = [re.sub("[\x98\x9c]", "", s.text) for c in codes for s in d.findall(f"m:subfield[@code='{c}']", ns) if s.text]
                 if v:
                     return v
             return []
         yr = re.search(r"(19|20)\d\d", " ".join(f("264", "c") + f("260", "c")))
         author, title, pub = f("100", "a"), f("245", "a"), f("264", "b") + f("260", "b")
+        if rec.find("m:datafield[@tag='502']", ns) is not None:  # a thesis, not a book
+            continue
         if author and title and yr and pub and int(yr[0]) >= 1980:
             others = [s.text for d in rec.findall("m:datafield[@tag='700']", ns) for s in d.findall("m:subfield[@code='a']", ns)]
-            out.append({"src": "k10plus", "title": title[0].strip(" /:"), "subtitle": (f("245", "b") or [""])[0].strip(" /:"), "authors": author + others, "resp": f("245", "c"),
+            out.append({"src": "dnb", "title": title[0].strip(" /:"), "subtitle": (f("245", "b") or [""])[0].strip(" /:"), "authors": author + others, "resp": f("245", "c"),
                         "year": yr[0], "publisher": pub[0].strip(" ,:"), "edition": (f("250", "a") or [""])[0], "isbn": (f("020", "a") or [None])[0],
-                        "url": "https://kxp.k10plus.de/DB=2.1/PPNSET?PPN=" + rec.find("m:controlfield[@tag='001']", ns).text})
+                        "url": "https://d-nb.info/" + rec.find("m:controlfield[@tag='001']", ns).text})
     return LOCAL.rnd.sample(out, min(n, len(out)))
 
 
@@ -127,7 +125,7 @@ JOBS = {"pubmed": [(pubmed, f'"{t}"[tiab] AND 2008:2023[dp] AND journal article[
         "retracted": [(pubmed, '"retracted publication"[pt] AND 2006:2022[dp] AND english[la]', 30)],
         "doaj": [(doaj, f'bibjson.title:"{t}" AND NOT bibjson.journal.country:ID', 5) for t in TOPICS],
         "doaj_id": [(doaj, f"bibjson.title:{t} AND bibjson.journal.country:ID", 8) for t in ID_TOPICS],
-        "dblp": [(dblp, t, 6) for t in TOPICS], "books": [(k10, t, 4) for t in TOPICS], "arxiv": [(arxiv, t, 3) for t in TOPICS[:8]]}
+        "hal": [(hal, t, 3) for t in TOPICS], "books": [(dnb, t, 4) for t in TOPICS], "arxiv": [(arxiv, t, 3) for t in TOPICS[:8]]}
 
 
 def run(key):
