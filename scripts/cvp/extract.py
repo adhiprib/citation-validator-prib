@@ -205,6 +205,11 @@ _ARTICLE_NO = re.compile(r"(?:(?<![\w(–-])(?<!no\. )(?<!no\.)(?P<vol>(?!(?:1[6
 _YEARLIKE_NO = re.compile(r"(?<![\w(–-])(?P<vol>(?!(?:1[6-9]|20)\d{2}\b)\d{1,4})(?P<art>, ?(?P<a>(?!))?(?P<b>(?:1[6-9]|20)\d{2}))[.\s]*$")
 
 
+_FORMAT = re.compile(r"\b(?:skripsi|tesis|disertasi|thesis|dissertation|laporan|report|data ?set|software|perangkat lunak|computer|app|video|film|podcast|audio|internet|online|"
+                     r"daring|preprint|manuscript|naskah|paper|makalah|poster|presentation|presentasi|conference|slides?|powerpoint|abstract|abstrak|review of|editorial|letter|"
+                     r"article in|artikel dalam|in [a-z]+$|dalam bahasa|translated|unpublished|tidak diterbitkan|press release|siaran pers|web ?(?:page|site)|halaman web|erratum|retracted)\b", re.I)
+
+
 def kind_of(raw):
     r = raw.lower()
     if re.search(r"\b(skripsi|tesis|disertasi|thesis|dissertation)\b", r):
@@ -290,7 +295,10 @@ def parse_reference(raw):
         head = ", ".join(p.strip() for p in head.split(",") if p.strip() and not _GRADE.fullmatch(p.strip()))
     # Before a quoted title IEEE writes a comma, Chicago a full stop.
     f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
-    f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
+    m = re.search(r"\s*\[([^\]]*)\]$", f["title"] or "")
+    f["title"] = (f["title"] or "")[:m.start() if m else None].strip(" .,") or None
+    if m and len(m[1].split()) >= 3 and not _FORMAT.search(m[1]):  # a second title, not "[Doctoral dissertation, ...]"
+        f["bracket_title"] = m[1].strip(" .,")
 
     # "25, 101058", "25, Article 101058", "vol. 25, Art. no. 101058": an article number after the volume, no issue, no page range.
     number = _ARTICLE_NO.search(rest)
@@ -303,6 +311,8 @@ def parse_reference(raw):
          or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
     if not m and not number and f["kind"] in ("article", "proceedings"):  # "Journal, 25."
         m = re.search(r"[^\W\d_].*, ?((?!(?:1[6-9]|20)\d{2}\b)\d{1,4})[.\s]*$", rest)
+    if not m and not number and f["kind"] in ("article", "proceedings"):  # "Journal, 99, 2019.": 2019 may be a year or an article number, 99 is the volume
+        m = re.search(r"[^\W\d_].*, ?((?!(?:1[6-9]|20)\d{2}\b)\d{1,4}), ?(?:1[6-9]|20)\d{2}[.\s]*$", rest)
     f["volume"] = m[1] if m else number["vol"] if number else None
     m = re.search(r"\b(?:no|issue|nomor)(?![a-z])\.?\s*(suppl(?:ement)?\.?\s?\w+|\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\)|pp?\.|hlm|hal)[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None

@@ -57,13 +57,13 @@ sebelum versi 1.1.0. Referensi ini belum pernah dipakai untuk memperbaiki kodeny
 
 **Angka 0 dari 75 bukan jaminan.** Dalam uji kedua dengan 35 referensi salah yang sengaja dibuat sulit, 9 lolos sebagai VERIFIED: nomor
 artikel yang salah, nama konferensi yang salah, dan jurnal yang di catatan sumber ditulis dalam aksara lain. Pada kesembilannya, laporan
-menyebut isian yang salah itu sebagai "tidak diperiksa". Jadi, baca juga keterangan itu, bukan hanya statusnya.
+menyebut isian yang salah itu sebagai "tidak bisa dipastikan dari catatan sumber". Jadi, baca juga keterangan itu, bukan hanya statusnya.
 
 Arti tiap status bagi Anda:
 
 | Status | Yang perlu dilakukan |
 |---|---|
-| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak diperiksa", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
+| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak bisa dipastikan dari catatan sumber", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
 | METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 6 dari 60 referensi asli ditandai keliru. Lima di antaranya punya sebab yang sama, dan sebab itu sudah diperbaiki. |
 | NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 2 dari 60 referensi asli dalam pengujian. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |

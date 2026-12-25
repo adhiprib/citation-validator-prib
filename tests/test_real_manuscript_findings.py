@@ -143,7 +143,7 @@ def test_journal_name_inside_the_doi_is_not_a_printed_name(run):
 
 @pytest.mark.parametrize("tail,want", [
     ("J. Heat, 25, 101058.", ("25", None, "101058")), ("J. Heat, 25, Article 101058.", ("25", None, "101058")), ("J. Heat, 25(2), Article 12.", ("25", "2", "12")),
-    ("J. Heat, 25, e10105.", ("25", None, "e10105")), ("J. Heat, 25, 101-108.", ("25", None, "101-108")), ("J. Heat, 12, 2019.", (None, None, None))])
+    ("J. Heat, 25, e10105.", ("25", None, "e10105")), ("J. Heat, 25, 101-108.", ("25", None, "101-108")), ("J. Heat, 12, 2019.", ("12", None, None))])
 def test_article_number_after_a_volume_without_issue(tail, want):
     r = parse_reference(f"Smith, A., & Jones, B. (2020). {LONG}. {tail}")
     assert (r["container"], r["volume"], r["issue"], r["pages"]) == ("J. Heat", *want)
@@ -232,7 +232,7 @@ def test_archive_in_openalex_is_not_the_journal():
     assert sources._openalex_record(w("repository"), e)["container"] == [] and sources._openalex_record(w("journal"), e)["container"] == ["HAL"]
 
 
-@pytest.mark.parametrize("tail,want", [("13, 1864.", ("13", "1864")), ("13, 2098.", ("13", "2098")), ("13, 2019.", (None, None)), ("13, 1998.", (None, None))])
+@pytest.mark.parametrize("tail,want", [("13, 1864.", ("13", "1864")), ("13, 2098.", ("13", "2098")), ("13, 2019.", ("13", None)), ("13, 1998.", ("13", None))])
 def test_article_number_that_looks_like_a_year(tail, want):
     r = parse_reference(f"Smith, A., & Jones, B. (2023). {LONG}. J. Heat, {tail}")
     assert (r["year"], r["volume"], r["pages"]) == (2023, *want)

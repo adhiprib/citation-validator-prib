@@ -46,6 +46,11 @@ def compare(ref, rec):
          "cut_record": "the recorded title stops inside the cited one and may be incomplete. Check the publisher's full title before editing",
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
+    second = ref.get("bracket_title")
+    if second and not any(title_relation(second, t) in ("exact", "subtitle") for r in [rec.get("title"), *rec.get("alt_titles", [])] if r for t in [r, *title_parts(r)]):
+        # APA asks the writer to add a translation in brackets, so it is often absent from the record. It is named, not counted as an error.
+        add("bracket_title", second, None, "n/a", "the title in brackets is not on record")
+
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
     known = 0  # cited authors that are on record
     # Some journals register the authors' affiliation as an extra author.
@@ -97,7 +102,7 @@ def compare(ref, rec):
     name = next((k for k in ("same", "variant", "partial", "different") if k in names), None)
     slot = len(out)
     add("container", c, rc[0] if rc else None, {"same": "ok", None: "n/a", "different": "major"}.get(name, "minor"),
-        {"variant": "the names differ in a generic word or a subtitle", "partial": "one name leaves out words of the other"}.get(name, ""))
+        {"variant": "the names differ in a generic word, a subtitle or an addition", "partial": "one name leaves out words of the other"}.get(name, ""))
     for f in ("volume", "issue"):
         a, b = number_norm(ref.get(f)), number_norm(rec.get(f))
         add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if number_match(ref.get(f), rec.get(f)) else "major")
@@ -115,7 +120,8 @@ def compare(ref, rec):
         else:
             add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
     if name == "variant" and all(_r(out, f) != "major" for f in ("volume", "issue", "pages")) and "ok" in (_r(out, "volume"), _r(out, "pages")):
-        out[slot]["result"] = "ok"  # same volume or pages as well: one journal under two spellings
+        # Same volume or pages as well: most likely one journal under two spellings, but the record does not confirm the printed name.
+        out[slot].update(result="n/a", note="the record has a slightly different name; volume or pages agree")
     if name == "different" and other_script(c) and not all(map(other_script, rc)):
         out[slot].update(result="minor", note="the record also has the name in Latin letters, so this may be the same journal in another language")
     if name == "different" and ref.get("in_event") and any(map(is_series, rc)) and not is_series(c) and _r(out, "pages") == "ok" and _r(out, "volume") != "major":
@@ -369,11 +375,13 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         sure = rec and _same_doi(ref, rec) and best_title(ref, rec) in ("exact", "subtitle", "truncated") and _r(cmp_, "title") != "major"
         # A nearly equal title at another volume and other pages may be a twin paper of the same authors.
         twin = rec and _r(cmp_, "title") == "minor" and _r(cmp_, "volume") == _r(cmp_, "pages") == "major"
-        same = ([rec] if rec and not (twin and not sure) and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
+        # The same goes for an article under a title in another language that only a search led to.
+        translated = any(f["code"] == "TITLE_IN_OTHER_LANGUAGE" for f in findings)
+        guess = rec and translated and not any(r is rec for r in resolved)
+        same = ([rec] if rec and not (twin and not sure) and not guess and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
         # A notice of a record that may be the cited work is named, though it does not count as the integrity of this entry.
-        translated = any(f["code"] == "TITLE_IN_OTHER_LANGUAGE" for f in findings)
         maybe = []
         if status == "AMBIGUOUS" and not rec:
             maybe = [r for r, c in near if _r(c, "title") in ("ok", "minor") and _r(c, "authors") != "major"]
@@ -404,8 +412,8 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         compared = [c["field"] for c in chosen[1] if c["result"] == "ok"]
         if chosen[0]["source"] == "web":
             via = "on a web page that the assistant opened"
-        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and chosen[0]["source"] != "web" and not set(gaps + unread) & {"container", "volume", "pages"} else "medium",
-                   f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not checked, because the record has nothing to compare: " + ", ".join(gaps) if gaps else "")
+        return out("VERIFIED", chosen, "high" if len(compared) >= 5 and chosen[0]["source"] != "web" and not set(gaps + unread) & {"container", "volume", "pages", "bracket_title"} else "medium",
+                   f"Found {via}; fields that agree: " + ", ".join(compared) + (". Not confirmed by the record: " + ", ".join(gaps) if gaps else "")
                    + (". Not checked, because no value could be read in the entry: " + ", ".join(unread) if unread else ""))
 
     if good:

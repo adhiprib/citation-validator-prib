@@ -12,7 +12,7 @@ TITLE = "Heat transfer in packed beds"
 
 @pytest.mark.parametrize("a,b,event,want", [
     ("Polymers", "Polymers (Basel, Switzerland)", False, "same"), ("Science", "Science (New York, N.Y.)", False, "same"),
-    ("Gornyi zhurnal = Mining Journal", "Mining Journal", False, "same"), ("Jurnal Ilmiah TEKNO", "TEKNO", False, "variant"),
+    ("Gornyi zhurnal = Mining Journal", "Mining Journal", False, "variant"), ("Mining Journal", "Gornyi zhurnal = Mining Journal", False, "same"), ("Jurnal Ilmiah TEKNO", "TEKNO", False, "variant"),
     ("Jurnal Lentera: Jurnal Kimia dan Terapannya", "JURNAL LENTERA", False, "variant"),
     ("Journal of Physics: Condensed Matter", "Journal of Physics: Conference Series", False, "different"),
     ("Journal of Physics: Condensed Matter", "Journal of Physics", False, "variant"),
@@ -151,6 +151,6 @@ def test_fields_the_record_lacks_are_named(run):
     from cvp import report
     raw = RAW.format(j="Journal of Heat Transfer", p="485–494")
     r = run(raw, Web([cr(page=None)]))
-    assert r["status"] == "VERIFIED" and r["unchecked"] == ["pages"] and r["confidence"] == "medium" and "Not checked" in r["reason"]
-    assert "not checked (absent from the record): pages" in report._diff(r, report.T["en"])
+    assert r["status"] == "VERIFIED" and r["unchecked"] == ["pages"] and r["confidence"] == "medium" and "Not confirmed" in r["reason"]
+    assert "not confirmed by the record: pages" in report._diff(r, report.T["en"])
     assert run(RAW.format(j="Journal of Heat Transfer", p="1–9"), Web([cr()]))["unchecked"] == []

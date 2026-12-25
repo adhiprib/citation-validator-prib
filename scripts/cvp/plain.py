@@ -3,8 +3,8 @@
 from .common import title_relation
 from .verify import missing_container
 
-FIELD = {"id": dict(title="Judul", authors="Penulis", year="Tahun", container="Nama jurnal atau penerbitan", volume="Volume", issue="Nomor", pages="Halaman", doi="DOI", type="Jenis dokumen"),
-         "en": dict(title="Title", authors="Authors", year="Year", container="Journal or publication", volume="Volume", issue="Issue", pages="Pages", doi="DOI", type="Document type")}
+FIELD = {"id": dict(title="Judul", authors="Penulis", year="Tahun", container="Nama jurnal atau penerbitan", volume="Volume", issue="Nomor", pages="Halaman", doi="DOI", type="Jenis dokumen", bracket_title="Judul dalam kurung siku"),
+         "en": dict(title="Title", authors="Authors", year="Year", container="Journal or publication", volume="Volume", issue="Issue", pages="Pages", doi="DOI", type="Document type", bracket_title="Title in brackets")}
 # kind -> (bucket, heading in the summary, sentence, advice)
 S = {
     "id": {

@@ -46,14 +46,16 @@ five fields were compared and agree.
   An Open Library record with fewer authors is minor too, because library catalogues are often incomplete.
 - **Volume and issue**: leading zeros and labels are ignored, so `06` and `Nr. 6` equal `6`, and `Suppl 1` equals `S1`.
 - **Year**: any of the record's print, online and issue years. One year apart is minor.
-- **Journal**: equal, or an abbreviation that covers every significant word. A place in brackets and a parallel title after "="
-  are ignored. A name that differs only in a generic word or a subtitle ("Jurnal Ilmiah X" and "X") counts as the same when the volume
-  or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. For conferences, years, ordinals and words such as
+- **Journal**: equal, or an abbreviation that covers every significant word. A place in brackets or a parallel title after "="
+  that only the record has is ignored. When the printed name differs in a generic word ("Jurnal Ilmiah X" and "X"), a subtitle, words in
+  brackets or a parallel title that is not on record, it is listed under `unchecked` and the confidence is at most `medium`, provided the
+  volume or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. A series or section ("Series B") is another journal. For conferences, years, ordinals and words such as
   "International Conference on" are ignored.
 - **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`; any other single number against `1-8` is a minor difference.
 - **Type**: a preprint and its journal version are separate records.
 - A field missing on either side is not compared and never counts as agreement. If the citation gives it and the record does not,
   it is listed under `unchecked` and in the report. Without journal, volume or pages the confidence is at most `medium`. Tell the user.
+- A second title in square brackets, such as the translation that APA asks for, is listed under `unchecked` as `bracket_title` when it is not on record.
 
 ## Sources
 
@@ -115,7 +117,8 @@ Only the assistant can search the web; the script checks what the assistant foun
    at most 100 characters, one part per line, nothing left out, no labels), all authors, journal name, volume, issue, year, pages,
    DOI. Write 'not shown' for anything absent." Do not put the cited details in that question. Fill the other fields from the page,
    never from the citation. If your web search worked and showed no page of the work, save `{"ref_id", "accessed", "result": "none"}`.
-4. Run `audit --web FILE`. A field that does not occur in the first 3000 characters of `page_text` is left out. The record is then a
+4. Run `audit --web FILE`. A field that does not occur in the first 3000 characters of `page_text` is left out. Text after a heading such as
+   "References" or "Daftar Pustaka" does not count, a page that only cites the title is refused, and the authors have to stand near the title. The record is then a
    search candidate and passes the same comparison as any other. The authors have to agree, and confidence is at most
    `medium`. If the page shows a DOI, the tool reads it at Crossref too. If the page has the title in another language only, but the
    journal, year, volume, pages and authors agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`).

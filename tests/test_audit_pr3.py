@@ -1,0 +1,138 @@
+"""Findings of the second audit of version 1.1.0 (pull request 3 and issue 1). All works are made up."""
+import re
+import subprocess
+import sys
+import zipfile
+
+import pytest
+from conftest import ROOT, Web, cr
+from cvp.extract import parse_reference
+from cvp.web import web_record
+from test_web_search import ITEM, PAGE, RAW, T, check
+from test_word import RELS, audit, make
+
+RAW_X = "Smith, A., & Jones, A. (2020). Heat transfer in packed beds. {j}, {n}. https://doi.org/10.1000/x"
+
+
+# -- input files stay as they are
+def cli(*args):
+    return subprocess.run([sys.executable, str(ROOT / "scripts/cv.py"), *map(str, args)], capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("name", ["report.docx", "ms.docx"])
+@pytest.mark.parametrize("flags", [(), ("--no-comments",)])
+def test_manuscript_is_never_overwritten(tmp_path, name, flags):
+    src = make(tmp_path / name)
+    original = src.read_bytes()
+    p = cli("audit", src, "--out", tmp_path, "--offline", *flags)
+    assert src.read_bytes() == original
+    assert (p.returncode == 0) == (name == "ms.docx")
+    if p.returncode:
+        assert "choose another output folder" in p.stderr and [f.name for f in tmp_path.iterdir()] == [name]
+
+
+@pytest.mark.parametrize("name", ["report.md", "audit.json", "audit.csv"])
+def test_other_inputs_are_not_overwritten_either(tmp_path, name):
+    (tmp_path / name).write_text(RAW, encoding="utf-8")
+    (tmp_path / "in.md").write_text(RAW, encoding="utf-8")
+    assert cli("audit", tmp_path / "in.md", "--list", "--refs", tmp_path / name, "--out", tmp_path, "--offline").returncode
+    assert (tmp_path / name).read_text(encoding="utf-8") == RAW
+
+
+def test_link_to_the_manuscript_and_single_file_output(tmp_path):
+    src = tmp_path / "in.md"
+    src.write_text(RAW, encoding="utf-8")
+    (tmp_path / "o").mkdir()
+    (tmp_path / "o/report.md").symlink_to(src)
+    assert cli("audit", src, "--list", "--out", tmp_path / "o", "--offline").returncode
+    assert cli("extract", src, "--list", "--out", src).returncode
+    assert src.read_text(encoding="utf-8") == RAW
+
+
+def test_relationship_ids_stay_unique(tmp_path):
+    rels = RELS.replace("/>", '><Relationship Id="rIdCitationValidator" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
+                              'Target="https://example.org" TargetMode="External"/></Relationships>')
+    audit(make(tmp_path / "ms.docx", extra={"word/_rels/document.xml.rels": rels}), tmp_path / "out")
+    with zipfile.ZipFile(tmp_path / "out/ms-comments.docx") as z:
+        ids = re.findall(r'\bId="([^"]+)"', z.read("word/_rels/document.xml.rels").decode())
+    assert len(ids) == len(set(ids)) == 2
+
+
+# -- web pages
+@pytest.mark.parametrize("page", [
+    "Artikel lain oleh Toto, 2025.\nDaftar Pustaka\n" + RAW,
+    "Artikel lain oleh Toto, 2025.\n" + RAW,
+    f"Artikel lain. [3] B. Santoso and D. Lestari, “{T},” Jurnal Pangan Contoh, vol. 7, no. 2, pp. 11–19, 2019.",
+    f"Artikel lain.\n3. Santoso B, Lestari D. {T}. Jurnal Pangan Contoh. 2019;7(2):11-19."])
+def test_page_that_only_cites_the_work_is_no_evidence(page):
+    assert web_record({**ITEM, "page_text": page})[0] is None
+    assert check(items=[{**ITEM, "page_text": page}])["status"] != "VERIFIED"
+
+
+@pytest.mark.parametrize("page", [
+    PAGE + "\nCara mengutip: " + RAW + "\nReferensi\nToto (2001). Lain.",
+    "Beranda / Arsip / Vol 7 No 2 (2019) " + PAGE,
+    "Beranda / Arsip / Vol 7 No 2 (2019)\n" + PAGE.replace(T, T.upper()),
+    f"article title: “{T}”\nauthors: Budi Santoso, Dewi Lestari\nJurnal Pangan Contoh, volume 7, issue 2, 2019, pages 11-19"])
+def test_page_of_the_work_itself_still_counts(page):
+    assert check(items=[{**ITEM, "page_text": page}])["status"] == "VERIFIED"
+
+
+def test_authors_have_to_stand_near_the_title():
+    far = f"{T}\nToto Sutoto\nJurnal Pangan Contoh Vol 7, No 2 (2019) hal. 11-19\n" + "kata " * 350 + "Budi Santoso; Dewi Lestari"
+    assert web_record({**ITEM, "page_text": far})[0]["authors"] == []
+
+
+@pytest.mark.parametrize("family", ["Li", "Ng"])
+def test_short_family_name_needs_evidence(family):
+    raw = f"{family}, B. (2019). {T}. Jurnal Pangan Contoh, 7(2), 11–19."
+    item = {**ITEM, "authors": [{"family": family, "given": "B"}]}
+    assert check(raw, items=[{**item, "page_text": T + "\nDewi Sari (2019)"}])["status"] != "VERIFIED"
+    assert check(raw, items=[{**item, "page_text": f"{T}\nB. {family}\nJurnal Pangan Contoh 7(2), 2019, 11-19"}])["status"] == "VERIFIED"
+
+
+# -- names and titles that the record does not confirm
+@pytest.mark.parametrize("journal", ["Journal of Heat Transfer: Fictional Reviews", "Journal of Heat Transfer (Clinical Oncology)",
+                                     "Journal of Heat Transfer = Fictional Research", "Heat Transfer"])
+def test_journal_name_that_is_not_on_record_is_named(run, journal):
+    r = run(RAW_X.format(j=journal, n="12(3), 1–9"), Web([cr()]))
+    assert (r["status"], r["confidence"], r["unchecked"]) == ("VERIFIED", "medium", ["container"])
+    r = run(RAW_X.format(j=journal, n="14(3), 1–9"), Web([cr()]))
+    assert {m["field"] for m in r["mismatches"]} == {"container", "volume"}
+
+
+@pytest.mark.parametrize("journal", ["Journal of Heat Transfer (Series B)", "Journal of Heat Transfer: Section B"])
+def test_other_series_is_another_journal(run, journal):
+    r = run(RAW_X.format(j=journal, n="12(3), 1–9"), Web([cr()]))
+    assert [(m["field"], m["result"]) for m in r["mismatches"]] == [("container", "major")]
+
+
+def test_second_title_in_brackets(run):
+    t, second = "Effect of temperature on heat transfer in packed beds", "Pengaruh biaya terhadap harga jual di pasar"
+    raw = RAW_X.format(j="Journal of Heat Transfer", n="12(3), 1–9").replace("Heat transfer in packed beds", f"{t} [{second}]")
+    r = run(raw, Web([cr(title=t)]))
+    assert (r["status"], r["confidence"], r["unchecked"]) == ("VERIFIED", "medium", ["bracket_title"])
+    assert run(raw, Web([cr(title=f"{t} = {second}")]))["unchecked"] == []
+
+
+@pytest.mark.parametrize("note", ["Doctoral dissertation, Universitas Contoh", "Skripsi, Universitas Contoh", "Data set", "in Indonesian", "Artikel ini dalam bahasa Indonesia"])
+def test_document_type_in_brackets_is_no_title(note):
+    r = parse_reference(f"Smith, A. (2020). Heat transfer in packed beds [{note}]. Journal of Heat Transfer, 12(3), 1–9.")
+    assert r["title"] == "Heat transfer in packed beds" and "bracket_title" not in r
+
+
+def test_notice_of_an_uncertain_translation_is_only_a_lead(run):
+    raw = "Smith, A., & Jones, A. (2020). Pengaruh suhu terhadap aliran air di dalam pipa. Journal of Heat Transfer, 12(3), 1–9."
+    r = run(raw, Web(search=[cr(title="Effect of temperature on heat transfer in packed beds", **{"updated-by": [{"type": "retraction", "DOI": "10.1000/notice"}]})]))
+    assert r["integrity"]["status"] == "UNKNOWN" and [f["code"] for f in r["findings"]] == ["TITLE_IN_OTHER_LANGUAGE", "CANDIDATE_HAS_NOTICE"]
+
+
+# -- volume before a number that looks like a year
+def test_wrong_volume_before_a_yearlike_number(run):
+    r = run(RAW_X.format(j="Journal of Heat Transfer", n="99, 2019"), Web([cr(page="123456")]))
+    assert r["status"] == "METADATA_MISMATCH" and [m["field"] for m in r["mismatches"]] == ["volume"] and r["unread"] == ["pages"]
+
+
+@pytest.mark.parametrize("tail,volume", [("12, 2020", "12"), ("pp. 45, 2020", None), ("12(3), 45, 2020", "12"), ("vol. 12, no. 3, 2020", "12"), ("no. 3, 2020", None)])
+def test_only_a_volume_is_read_as_volume(tail, volume):
+    assert parse_reference(f"[1] A. Smith, “Heat transfer in packed beds,” J. Heat, {tail}.")["volume"] == volume

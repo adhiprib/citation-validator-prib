@@ -21,7 +21,7 @@ citations[] in-text citations with location and linked ref_ids
 style, format[], claims[], warnings[], notes[]
 ```
 
-`unchecked[]` names the fields that the citation gives and the record lacks. `unread[]` names volume and pages when the record has them and none could be read in the entry.
+`unchecked[]` names the fields that the citation gives and the record lacks or does not confirm (`container` under a slightly different name, `bracket_title` for a second title in square brackets). `unread[]` names volume and pages when the record has them and none could be read in the entry.
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
 `findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE,
 RECORD_TITLE_CUT, RECORD_IS_A_SET, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE.

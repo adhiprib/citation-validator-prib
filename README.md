@@ -57,13 +57,13 @@ version 1.1.0. None of the references had been used to improve the code:
 
 **The 0 of 75 is not a guarantee.** In a second test with 35 faulty references that we made hard on purpose, 9 came out VERIFIED: wrong
 article numbers, conference names, and journals that the record names in another script. In all 9 the report named the wrong field as
-"not checked", so read that note as well as the status.
+"not confirmed by the record", so read that note as well as the status.
 
 What each status means for you:
 
 | Status | What to do |
 |---|---|
-| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not checked"; look at it yourself. Whether it supports the claim is a separate check. |
+| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared. The report names it as "not confirmed by the record"; look at it yourself. Whether it supports the claim is a separate check. |
 | METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 6 of the 60 genuine references were flagged by mistake. Five had the same cause, which has since been fixed. |
 | NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 2 of the 60 genuine references were. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |

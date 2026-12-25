@@ -33,6 +33,26 @@ def dump(obj, path=None):
         print(s)
 
 
+def protect_inputs(a):
+    """Stop before anything is written when an output file is one of the input files."""
+    if not a.out:
+        return
+    out = pathlib.Path(a.out)
+    if a.cmd == "audit":
+        targets = [out / n for n in ("audit.json", "audit.csv", "report.md", "report.docx", "web_search.json", "pending_urls.json", commented_copy(a).name)]
+    else:
+        targets = [out, pathlib.Path(f"{out}.mapping.json")]
+    given = [a.input] + [getattr(a, k, None) for k in ("refs", "manual", "scispace", "web", "claims", "responses")]
+    for src in map(pathlib.Path, filter(None, given)):
+        for t in targets:
+            if t.resolve() == src.resolve() or t.exists() and src.exists() and t.samefile(src):  # samefile: links, and names that differ in case only
+                sys.exit(f"choose another output {'folder' if a.cmd == 'audit' else 'file'}: {src} would be overwritten")
+
+
+def commented_copy(a):
+    return pathlib.Path(a.out) / f"{pathlib.Path(a.input).stem}-{'komentar' if a.lang == 'id' else 'comments'}.docx"
+
+
 def cmd_extract(a):
     doc, cites, issues = load(a)
     dump({"source": doc["source"], "notes": doc["notes"], "warnings": doc["warnings"], "refs": doc["refs"], "citations": cites, "issues": issues,
@@ -99,9 +119,7 @@ def cmd_audit(a):
     files = worddoc.write_report(out / "report.docx", au, a.lang) and [str(out / "report.docx")]
     src = pathlib.Path(a.input)
     if src.suffix.lower() == ".docx" and not a.no_comments:
-        copy = out / f"{src.stem}-{'komentar' if a.lang == 'id' else 'comments'}.docx"
-        if copy.resolve() == src.resolve():
-            sys.exit("choose another output folder: the original is never overwritten")
+        copy = commented_copy(a)
         part = copy.with_name(copy.name + ".part")
         copy.unlink(missing_ok=True)  # from an earlier run
         try:
@@ -149,8 +167,6 @@ def cmd_convert(a):
     if src.suffix.lower() not in (".txt", ".md"):
         sys.exit("convert works on .txt and .md. For Word, change the style in Zotero, Mendeley or EndNote, or export the text and use the result as a proposal")
     out = pathlib.Path(a.out)
-    if out.resolve() == src.resolve():
-        sys.exit("choose another output file: the original is never overwritten")
     doc, cites, _ = load(a)
     r = styles.convert(doc, cites, a.style, a.i_confirm_conversion)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -192,6 +208,7 @@ def main(argv=None):
     p.add_argument("--style", required=True)
     p.add_argument("--i-confirm-conversion", action="store_true", help="only after the user has agreed")
     a = ap.parse_args(argv)
+    protect_inputs(a)
     try:
         a.fn(a)
     except styles.StyleError as e:

@@ -5,17 +5,30 @@ counts only if it occurs in the stored page text, and a search engine's own resu
 import re
 from urllib.parse import urlparse
 
-from .common import clean_doi, norm, norm_title
+from .common import clean_doi, fold, norm, norm_title
 from .sources import rec
 
 PAGE_KINDS = ("journal", "index", "repository", "publisher", "library", "official")
 HEAD = 3000  # characters: a title further down may only be an entry in another paper's reference list
 _ENGINES = re.compile(r"(?:^|\.)(?:google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|baidu\.com|ecosia\.org|startpage\.com|brave\.com"
                       r"|perplexity\.ai|chatgpt\.com|openai\.com|claude\.ai)$")
+# From here on the page lists other works.
+_LIST = re.compile(r"^\W*(?:\d+\W+)?(?:daftar pustaka|daftar rujukan|daftar referensi|referensi|rujukan|references?|reference list|bibliography|(?:works|literature) cited)\W*$", re.I | re.M)
+# What stands before a title on the same line when the title is only cited: "(2019). ", "Lestari D. ", ", “".
+_CITED = re.compile(r"(?:(?:1[6-9]|20)\d{2}[a-z]?\)?[.,:;]\s*[“\"'‘]?|[^\W\d_]{2,} [^\W\d_]{1,3}\.\s*|[.,]\s*[“\"‘])$")
+BEFORE, AFTER = 400, 1500  # characters around the title in which its authors have to stand
 
 
 def _squash(text):
     return norm(text).replace(" ", "")
+
+
+def _near_title(text, title):
+    """The text around the title, or None when the page only cites the work. title: squashed."""
+    spots = list(re.finditer(r"[\W_]*".join(map(re.escape, title)), text))
+    if all(_CITED.search(text[text.rfind("\n", 0, m.start()) + 1:m.start()]) for m in spots):
+        return None
+    return " \n ".join(text[max(0, m.start() - BEFORE):m.end() + AFTER] for m in spots)
 
 
 def web_record(item):
@@ -30,10 +43,16 @@ def web_record(item):
     if _ENGINES.search(host):
         return None, [f"{host} is a search engine or an assistant, not a source; open the page it lists"]
     head = str(item["page_text"])[:HEAD]
+    listed = _LIST.search(head)
+    head = head[:listed.start()] if listed else head
     flat, words = _squash(head), f" {norm(head)} "
     title = _squash(norm_title(item["title"]))
     if len(title) < 10 or title not in flat:  # spaces are ignored: text from a PDF often has "biofi lter"
         return None, ["the title does not occur in the stored page text"]
+    near = _near_title(fold(head), title)
+    if near is None:
+        return None, ["the page only cites this title; open the page of the work itself"]
+    near_flat, near_words = _squash(near), set(norm(near).split())
     dropped = []
 
     def keep(field, value, there):
@@ -46,7 +65,12 @@ def web_record(item):
         return f" {norm(v)} " in words
 
     people = [a for a in item.get("authors") or [] if a.get("family") or a.get("given")]
-    named = lambda a: all(len(w) < 3 or w in flat for w in norm(a.get("family") or a.get("given")).split())
+
+    def named(a):
+        """The name stands near the title. Short names such as Li have to be whole words; a lone initial proves nothing."""
+        parts = norm(a.get("family") or a.get("given")).split()
+        parts = [w for w in parts if len(w) > 1] or parts
+        return bool(parts) and all(w in near_words if len(w) < 4 else w in near_flat for w in parts)
     authors = [{"family": a.get("family") or "", "given": a.get("given") or ""} for a in people if named(a)]
     if len(authors) < len(people):
         dropped.append("authors")

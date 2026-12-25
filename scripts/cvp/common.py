@@ -15,11 +15,16 @@ _SPECIAL = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th"
 _NOTICE_PREFIX = re.compile(r"^\s*(?:(?:retracted(?:\s+article)?|withdrawn|expression of concern)\s*[:\-–]|\[(?:retracted(?:\s+article)?|withdrawn)\])\s*", re.I)
 
 
-def norm(text):
-    """Lower-case, accent-free, punctuation-free form of a string."""
+def fold(text):
+    """Lower-case, accent-free form that keeps punctuation and line ends."""
     text = html.unescape(re.sub(r"<[^>]+>", " ", str(text or "")))
     text = unicodedata.normalize("NFKD", text.lower().translate(_SPECIAL))
-    text = "".join(c for c in text if not unicodedata.combining(c)).replace("'", "")
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def norm(text):
+    """Lower-case, accent-free, punctuation-free form of a string."""
+    text = fold(text).replace("'", "")
     return " ".join(re.sub(r"[^\w]+", " ", text).replace("_", " ").split())
 
 
@@ -179,12 +184,15 @@ _EVENT = {"proceedings", "proceeding", "prosiding", "proc", "conference", "confe
           "internasional", "its"}
 
 
+_PART_IN_BRACKETS = re.compile(r"\(\s*(?:section|series|part|seri|bagian|[a-z])\b", re.I)
+
+
 def _names_of(text):
-    """The name itself, plus its forms without a place in brackets or a parallel title."""
+    """The name itself, plus its forms without a place in brackets or a parallel title. "(Series B)" is no place."""
     text = str(text or "")
     out = {text}
     for t in [text, *re.split(r"\s=\s", text)]:
-        out.add(re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
+        out.add(t if _PART_IN_BRACKETS.search(t) else re.sub(r"\s*\([^()]{3,}\)\s*$", "", t))
     return {t for t in out if norm(t)}
 
 
@@ -211,13 +219,14 @@ INSTITUTION = re.compile(r"\b(?:universit\w*|institut\w*|department|departemen|f
 
 def container_relation(cited, recorded, event=False):
     """same | variant | partial | different, or None when one side is missing.
-    variant: the names differ only in a generic word ("Jurnal Ilmiah X" and "X") or a subtitle. They may still be two
-    journals, as "Journal of Physics" and "Journal of Physics: Condensed Matter" are, so other fields have to agree.
+    variant: the names differ only in a generic word ("Jurnal Ilmiah X" and "X"), a subtitle, or words in brackets or after "="
+    that only the citation has. They may still be two journals, as "Journal of Physics" and "Journal of Physics: Condensed
+    Matter" are, so other fields have to agree and the name stays unconfirmed.
     partial: a long name that leaves out one or two words of the other."""
     m = journal_match(cited, recorded)
     if m is None:
         return None
-    if m or any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)):
+    if m or any(journal_match(cited, b) for b in _names_of(recorded)):
         return "same"
     if event:
         a, b = _event_words(cited), _event_words(recorded)
@@ -226,7 +235,8 @@ def container_relation(cited, recorded, event=False):
         if len(a & b) >= 3 and (a <= b or b <= a):
             return "partial"
     bare = lambda t: [w for w in norm(t).split() if w not in _GENERIC | _STOP]
-    if bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
+    if any(journal_match(a, b) for a in _names_of(cited) for b in _names_of(recorded)) \
+            or bare(cited) and any(bare(a) == bare(b) for a in _names_of(cited) for b in _names_of(recorded)):
         return "variant"
     # One side against the other's short form, never short form against short form.
     short_c, short_r = _without_subtitle(cited), _without_subtitle(recorded)

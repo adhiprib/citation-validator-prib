@@ -21,7 +21,7 @@ T = {
                     "NOT_FOUND tidak sama dengan palsu, dan ACCESS_ERROR bukan hasil negatif.",
                     "NO_NOTICE_FOUND tidak menjamin karya bebas dari retraksi.",
                     "OpenAlex dan Semantic Scholar memakai data Crossref, jadi kecocokan di antaranya bukan konfirmasi independen."],
-               unchecked="tidak diperiksa (tidak ada di catatan sumber)", unread="tidak diperiksa (tidak terbaca di entri)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
+               unchecked="tidak bisa dipastikan dari catatan sumber", unread="tidak diperiksa (tidak terbaca di entri)", noclaims="Dukungan klaim belum dinilai.", srcfail="Sumber yang gagal diakses"),
     "en": dict(title="Reference audit report", source="Source", made="Created", summary="Summary", total="References", bib="Bibliographic status",
                integ="Integrity status", crit="Critical findings", none="None.", links="Citation consistency", fmt="Format check", per="Reference table",
                claims="Claim audit", limits="Limits of this audit", prop="Proposed corrections (not applied)", cand="Candidates to check",
@@ -35,7 +35,7 @@ T = {
                     "NOT_FOUND is not the same as fabricated, and ACCESS_ERROR is not a negative result.",
                     "NO_NOTICE_FOUND does not guarantee that a work has never been retracted.",
                     "OpenAlex and Semantic Scholar re-use Crossref data, so agreement between them is not independent confirmation."],
-               unchecked="not checked (absent from the record)", unread="not checked (no value read in the entry)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
+               unchecked="not confirmed by the record", unread="not checked (no value read in the entry)", noclaims="Claim support was not assessed.", srcfail="Sources that could not be reached"),
 }
 
 
