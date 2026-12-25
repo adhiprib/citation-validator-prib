@@ -99,6 +99,27 @@ def test_extra_subtitle_preserves_doi_notice(run):
     assert r["integrity"]["status"] == "RETRACTED"
 
 
+@pytest.mark.parametrize("change,field", [(("2020", "2021"), "year"), (("Smith, A.", "Smith, B."), "authors"), (("Smith, A., & Jones, A.", "Smith, A."), "authors")])
+def test_second_small_error_does_not_hide_a_retraction(run, change, field):
+    work = cr(**{"updated-by": [{"type": "retraction", "DOI": "10.1000/notice"}]})
+    r = run(GOOD.replace("beds.", "beds: Trials on 320 pumps.").replace(*change), Web([work]))
+    assert r["status"] == "METADATA_MISMATCH" and [m["field"] for m in r["mismatches"]] == ["title", field]
+    assert r["integrity"]["status"] == "RETRACTED"
+
+
+def test_extra_subtitle_with_pmid_only_keeps_the_notice(run, monkeypatch):
+    from cvp import sources
+    work = sources._crossref_record(cr(**{"updated-by": [{"type": "retraction", "DOI": "10.1000/notice"}]}), {"url": "https://pubmed.ncbi.nlm.nih.gov/1/", "accessed": "2026-12-25"})
+    monkeypatch.setattr(sources, "pubmed_id", lambda c, pmid: {**work, "source": "pubmed"})
+    r = run(NODOI.replace("beds.", "beds: Trials on 320 pumps."), pmid="1")
+    assert r["status"] == "METADATA_MISMATCH" and r["integrity"]["status"] == "RETRACTED"
+
+
+def test_extra_subtitle_by_other_people_is_not_the_cited_work(run):
+    r = run(GOOD.replace("beds.", "beds: Trials on 320 pumps."), Web([cr(authors=("Tanaka", "Sato"))]))
+    assert r["status"] == "METADATA_MISMATCH" and r["integrity"]["status"] == "UNKNOWN"
+
+
 def test_separately_recorded_subtitle_is_valid(run):
     raw = GOOD.replace("beds.", "beds: Trials on 320 pumps.")
     r = run(raw, Web([cr(subtitle=["Trials on 320 pumps"])]))

@@ -186,12 +186,12 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=()):
 
     scored = [(r, compare(ref, r)) for r in resolved]
     good = [x for x in scored if is_match(x[1])]
-    # A matching DOI, authors and year still identify the work for notices.
-    # Keep the title mismatch for judge(). Search hits alone never get this exception.
+    # A record reached by its identifier is still the cited work when only a subtitle was added, so its notices count.
+    # Authors and year have to pass the same test as for any match: a retraction must not vanish behind a second small
+    # error. Keep the title mismatch for judge(). Search hits alone never get this exception.
     if not good:
-        good = [(r, c) for r, c in scored if _r(c, "title") == "minor"
-                and all(_r(c, k) == "ok" for k in ("doi", "authors", "year"))
-                and best_title(ref, r) == "added_subtitle"]
+        good = [(r, c) for r, c in scored if best_title(ref, r) == "added_subtitle"
+                and is_match([{**x, "result": "ok"} if x["field"] == "title" else x for x in c])]
     other = [x for x in scored if _r(x[1], "title") == "major"]
 
     # 2. search, when no identifier led to the cited work
