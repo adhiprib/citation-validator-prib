@@ -190,7 +190,7 @@ _LETTER = re.compile(r"(?<=[\s(])([A-Za-z])\)?\s*(?=$|[:,(])")
 def _split_series(text):
     """(name without its series, series or None, True when a word such as "Series" announces it).
     "X (New Ser. B)" and "X, Part II" announce it, "Journal of Physics B: Atomic Physics" does not. A number alone is no proof of a series."""
-    text = str(text or "")
+    text = str(text or "").rstrip(" .")  # "Phys. Rev. X."
     m = _SERIES_PART.search(text)
     said = bool(m) and not m[1].isdigit()
     m = m or _LETTER.search(text)

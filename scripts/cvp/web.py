@@ -13,7 +13,7 @@ HEAD = 3000  # characters: a title further down may only be an entry in another 
 _ENGINES = re.compile(r"(?:^|\.)(?:google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|baidu\.com|ecosia\.org|startpage\.com|brave\.com"
                       r"|perplexity\.ai|chatgpt\.com|openai\.com|claude\.ai)$")
 # From here on the page lists other works.
-_LIST = re.compile(r"^\W*(?:\d+\W+)?(?:daftar pustaka|daftar rujukan|daftar referensi|referensi|rujukan|references?|reference list|bibliography|(?:works|literature) cited)\W*(?:\d+\W*)?$", re.I | re.M)
+_LIST = re.compile(r"^\W*(?:\d+\W+)?(?:daftar pustaka|daftar rujukan|daftar referensi|referensi|rujukan|references?|reference list|bibliography|(?:works|literature) cited)(?:\W*(?:\d+\W*)?$|\s*(?:[(\[]\d+[)\]]\s*)?:)", re.I | re.M)
 # What stands before a title on the same line when the title is only cited: "(2019). ", "Lestari D. ", ", “".
 _CITED = re.compile(r"(?:(?:1[6-9]|20)\d{2}[a-z]?\)?[.,:;]\s*[“\"'‘]?|[^\W\d_]{2,} [^\W\d_]{1,3}\.\s*|[.,]\s*[“\"‘])$")
 # Lines before a title that stands on a line of its own: "[3] Santoso, B., & Lestari, D. (2019)." or "3. Santoso B, Lestari D."
@@ -25,19 +25,23 @@ def _squash(text):
     return norm(text).replace(" ", "")
 
 
-def _is_citation(text, at):
+def _is_citation(text, at, families):
     """True when the title at this place follows the authors or the year of a reference entry, on the same line or on up to three lines above."""
     lines = text[:at].split("\n")
     if _CITED.search(lines[-1]):
         return True
+    if families:  # one of the authors, then the year or a full stop, then the title: "Lestari, D (2019) ", "Santoso & Lestari. "
+        name = r"\b(?:" + "|".join(map(re.escape, families)) + r")\b"
+        if re.search(name + r"[^\d\n]{0,60}\n?[^\d\n]{0,20}\b(?:1[6-9]|20)\d{2}[a-z]?\b[\W_]*$", text[:at]) or re.search(name + r"\s*[.,:;]\s*[“\"'‘]?$", lines[-1]):
+            return True
     above, tail = [x.strip() for x in lines[:-1] if x.strip()][-3:], lines[-1].strip()
     return any(_CITED_ABOVE.search(" ".join(filter(None, [*above[-n:], tail]))) for n in range(1, len(above) + 1))
 
 
-def _near_title(text, title):
+def _near_title(text, title, families=()):
     """The text around the title, or None when the page only cites the work. title: squashed."""
     spots = list(re.finditer(r"[\W_]*".join(map(re.escape, title)), text))
-    if all(_is_citation(text, m.start()) for m in spots):
+    if all(_is_citation(text, m.start(), families) for m in spots):
         return None
     return " \n ".join(text[max(0, m.start() - BEFORE):m.end() + AFTER] for m in spots)
 
@@ -60,7 +64,8 @@ def web_record(item):
     title = _squash(norm_title(item["title"]))
     if len(title) < 10 or title not in flat:  # spaces are ignored: text from a PDF often has "biofi lter"
         return None, ["the title does not occur in the stored page text"]
-    near = _near_title(fold(head), title)
+    families = [f for f in (fold(a.get("family") or a.get("given")).strip() for a in item.get("authors") or []) if len(f) > 1]
+    near = _near_title(fold(head), title, families)
     if near is None:
         return None, ["the page only cites this title; open the page of the work itself"]
     near_flat, near_words = _squash(near), set(norm(near).split())

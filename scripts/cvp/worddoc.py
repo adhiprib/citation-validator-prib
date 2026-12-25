@@ -9,7 +9,7 @@ from xml.parsers import expat
 from xml.sax.saxutils import escape, quoteattr
 
 from .extract import _docx
-from .verify import open_fields
+from .verify import open_fields, web_only
 from .plain import FIELD, bucket, describe, problems, short
 
 NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -220,12 +220,12 @@ def _append(xml, tag, new):
 L = {
     "id": dict(entry="Entri {name} di daftar pustaka:", title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", once="Tiap referensi dihitung sekali, menurut tindakan utamanya. Satu referensi bisa punya temuan lain di bawah ini.", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
                sums="Ringkasan masalah", none="Tidak ada masalah yang ditemukan.", no="No.", ref="Referensi", what="Temuan dan saran", text="Sitasi di teks", place="Sitasi", near="Potongan kalimat", entries="Daftar pustaka",
-               src="Buka sumber", gaps="Sebagian isian tidak bisa dipastikan dari catatan sumber, jadi cek sendiri isian ini: ", unread="Sebagian isian tidak terbaca di entri, padahal ada di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
+               src="Buka sumber", gaps="Sebagian isian tidak bisa dipastikan dari catatan sumber, jadi cek sendiri isian ini: ", unread="Sebagian isian tidak terbaca di entri, padahal ada di sumber, jadi tidak ikut diperiksa: ", web="Buktinya hanya halaman web, jadi buka sekali dan pastikan itu halaman karyanya: ", general="Catatan umum", para="paragraf", places="{n} tempat",
                limit="“Cocok dengan sumber” berarti karyanya ada dan data yang dibandingkan sama. Laporan ini tidak menilai isi atau mutu karya, dan “tidak ditemukan” tidak berarti karangan. "
                      "Rincian dan bukti tiap temuan bisa diminta kepada yang menjalankan pemeriksaan ini."),
     "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", once="Each reference is counted once, by its main action. It may have other findings below.", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
                sums="Summary of problems", none="No problems were found.", no="No.", ref="Reference", what="Findings and advice", text="Citations in the text", place="Citation", near="Passage", entries="Reference list",
-               src="Open the source", gaps="The source's record does not confirm some details, so check these yourself: ", unread="Some details could not be read in the entry although the source has them, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
+               src="Open the source", gaps="The source's record does not confirm some details, so check these yourself: ", unread="Some details could not be read in the entry although the source has them, so they were not checked: ", web="The only evidence is a web page, so open it once and make sure that it is the page of the work: ", general="General notes", para="paragraph", places="{n} places",
                limit="“Agrees with the source” means that the work exists and the compared details are the same. This report does not rate content or quality, and “not found” does not mean invented. "
                      "Ask the person who ran this check for the details and the evidence."),
 }
@@ -338,6 +338,12 @@ def write_report(path, audit, lang="id"):
         gaps = [f"{names[x['id']]} ({', '.join(map(label, left(x)))})" for x in res if left(x)]
         if gaps:
             b.append(d.p(d.run(t[key] + "; ".join(gaps) + ".", color="555F6B", size=18)))
+    web = [x for x in res if web_only(x)]
+    if web:
+        runs = [d.run(t["web"], color="555F6B", size=18)]
+        for x in web:
+            runs += [d.run(names[x["id"]] + " ", color="555F6B", size=18), d.run(t["src"], size=18, link=x["evidence"][0]["url"]), d.run("; " if x is not web[-1] else ".", color="555F6B", size=18)]
+        b.append(d.p(*runs))
     _pack(path, d, t["title"])
     return n
 

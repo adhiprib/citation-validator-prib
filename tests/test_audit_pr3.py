@@ -70,17 +70,22 @@ def test_relationship_ids_stay_unique(tmp_path):
     # wrapped lines, and headings with a count
     "Artikel lain\nReferences (12)\n" + RAW, "Artikel lain\nReferences (12)\n" + RAW.replace("). ", ").\n"), "Artikel lain\n" + RAW.replace("). ", ").\n"),
     "Artikel lain\nDaftar Pustaka [12]\n" + RAW, "Artikel lain\n" + RAW.replace(" (2019). ", "\n(2019).\n\n"), "Artikel lain\n[7]\n" + RAW.replace("). ", ").\n"),
+    # flattened text
+    "Artikel lain\nDaftar Pustaka: " + RAW.replace("). ", ") "), "Artikel lain\nReferences (12): " + RAW, "Artikel lain. Pendahuluan. Daftar Pustaka " + RAW.replace("). ", ") "),
+    "Artikel lain " + RAW.replace("(2019). ", "2019 "), "Artikel lain " + RAW.replace("). ", ") "), "Artikel lain\n" + RAW.replace(" (2019). ", "\n(2019) "), f"Artikel lain. Santoso & Lestari. {T}. Jurnal Pangan Contoh 7(2), 2019, 11-19",
+    f"Artikel lain\nSantoso B, Lestari D (2019) {T}. Jurnal Pangan Contoh 7(2):11-19",
     f"Artikel lain.\n3. Santoso B, Lestari D.\n{T}. Jurnal Pangan Contoh. 2019;7(2):11-19.",
     f"Artikel lain.\n[3] B. Santoso and D. Lestari,\n“{T},” Jurnal Pangan Contoh, vol. 7, no. 2, pp. 11–19, 2019."])
 def test_page_that_only_cites_the_work_is_no_evidence(page):
     assert web_record({**ITEM, "page_text": page})[0] is None
-    assert check(items=[{**ITEM, "page_text": page}])["status"] != "VERIFIED"
+    x = check(items=[{**ITEM, "page_text": page}])
+    assert x["status"] != "VERIFIED" and "No change needed" not in report._advice(x, report.T["en"])
 
 
 @pytest.mark.parametrize("page", [
     PAGE + "\nCara mengutip: " + RAW + "\nReferensi\nToto (2001). Lain.",
     "Beranda / Arsip / Vol 7 No 2 (2019) " + PAGE, "Jurnal Pangan Contoh, Vol. 7, No. 2 (2019).\n" + PAGE, "Diterbitkan: 2019.\n" + PAGE, "Budi Santoso, Dewi Lestari\n" + PAGE,
-    RAW.replace("). ", ").\n") + "\n" + PAGE,
+    RAW.replace("). ", ").\n") + "\n" + PAGE, "Jurnal Pangan Contoh (2019) " + PAGE, "Beranda Arsip Vol 7 No 2 (2019) " + PAGE.replace("\n", " "), "Budi Santoso\nDewi Lestari\n2019-01-05\n" + PAGE,
     "Beranda / Arsip / Vol 7 No 2 (2019)\n" + PAGE.replace(T, T.upper()),
     f"article title: “{T}”\nauthors: Budi Santoso, Dewi Lestari\nJurnal Pangan Contoh, volume 7, issue 2, 2019, pages 11-19"])
 def test_page_of_the_work_itself_still_counts(page):
@@ -118,7 +123,7 @@ def test_journal_name_that_is_not_on_record_is_named(run, journal):
     ("X Journal", "X Journal (New Series)", "same"), ("Journal of Fictions (Series A)", "Journal of Fictions", "different"),
     ("Journal of Fictions A", "Journal of Fictions", "variant"), ("Journal of Fictions B", "Journal of Fictions", "variant"), ("Journal of Fictions a", "Journal of Fictions", "variant"),
     ("Journal of Fictions", "Journal of Fictions A", "variant"), ("Journal of Fictions", "Journal of Fictions Section B", "variant"), ("J. Fict. A", "Journal of Fictions B", "different"),
-    ("Journal of Fictions A", "Journal of Fictions A", "same"), ("X Journal", "X Journal (e-journal)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
+    ("Physical Review X", "Phys. Rev. X.", "same"), ("Physical Review X", "Phys. Rev. E.", "different"), ("Journal of Fictions A", "Journal of Fictions A", "same"), ("X Journal", "X Journal (e-journal)", "same"), ("Polymers", "Polymers (Basel, Switzerland)", "same"), ("J. Heat Transf.", "Journal of Heat Transfer", "same")])
 def test_series_marks(cited, recorded, want):
     assert container_relation(cited, recorded) == want
 
@@ -186,6 +191,16 @@ def test_fields_of_another_work_are_not_listed(run, tmp_path):
     x = run(RAW_X.format(j="Journal of Heat Transfer: Fictional Reviews", n="12(3), 1–9"), Web([cr(title="Growth of maize under drought", authors=("Toto",), page=None)]))
     counts, text, row, _ = reports(x, tmp_path, "en")
     assert counts["fix"] == 1 and "The work was found" not in text and "Check by hand" not in row["recommendation"]
+
+
+@pytest.mark.parametrize("lang,note,tip", [("id", "Buktinya hanya halaman web", "Buka tautannya"), ("en", "The only evidence is a web page", "Open the link")])
+def test_reader_is_asked_to_open_the_only_web_page(run, tmp_path, lang, note, tip):
+    counts, text, row, advice = reports(check(items=[ITEM]), tmp_path, lang)
+    assert counts["fine"] == 1 and note in text and tip in advice and "No change needed" not in row["recommendation"]
+    with zipfile.ZipFile(tmp_path / "r.docx") as z:
+        assert ITEM["evidence_url"] in z.read("word/_rels/document.xml.rels").decode()
+    full = cr(title=T, authors=("Santoso", "Lestari"), year=2019, journal="Jurnal Pangan Contoh", volume="7", issue="2", page="11-19")
+    assert note not in reports(check(web=Web(search=[full]), items=[ITEM]), tmp_path, lang)[1]
 
 
 def test_clean_entry_needs_no_action(run, tmp_path):

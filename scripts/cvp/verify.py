@@ -199,6 +199,11 @@ def open_fields(result, *kinds):
     return [f for k in kinds or ("unchecked", "unread") for f in result.get(k) or []] if _r(result["comparison"], "title") != "major" else []
 
 
+def web_only(result):
+    """True when the work is confirmed by nothing but a web page that the assistant opened. A person should open that page once."""
+    return result["status"] == "VERIFIED" and bool(result["evidence"]) and all(e["source"] == "web" for e in result["evidence"])
+
+
 def to_confirm(result):
     """Comparison rows of a printed journal name or second title that the record does not confirm. The work was found, yet a person has to look at these."""
     return [c for c in result["comparison"] if c["field"] in ("container", "bracket_title") and c["field"] in open_fields(result, "unchecked")]

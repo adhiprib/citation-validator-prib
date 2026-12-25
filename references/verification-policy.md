@@ -120,7 +120,8 @@ Only the assistant can search the web; the script checks what the assistant foun
    DOI. Write 'not shown' for anything absent." Do not put the cited details in that question. Fill the other fields from the page,
    never from the citation. If your web search worked and showed no page of the work, save `{"ref_id", "accessed", "result": "none"}`.
 4. Run `audit --web FILE`. A field that does not occur in the first 3000 characters of `page_text` is left out. Text after a heading such as
-   "References" or "Daftar Pustaka" does not count, a page that only cites the title is refused, and the authors have to stand near the title. The record is then a
+   "References" or "Daftar Pustaka" does not count, a page that only cites the title is refused, and the authors have to stand near the title.
+   When a web page is the only evidence, the reports ask the reader to open it once. Repeat that when you sum up. The record is then a
    search candidate and passes the same comparison as any other. The authors have to agree, and confidence is at most
    `medium`. If the page shows a DOI, the tool reads it at Crossref too. If the page has the title in another language only, but the
    journal, year, volume, pages and authors agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`).
