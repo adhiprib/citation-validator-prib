@@ -148,3 +148,21 @@ def test_no_comments_option_and_hostile_text(tmp_path):
             z.writestr(n, raw if n == "word/document.xml" else b)
     assert len(audit(src, tmp_path / "o")["word"]) == 2
     assert len(audit(src, tmp_path / "p", "--no-comments")["word"]) == 1 and not (tmp_path / "p/ms-comments.docx").exists()
+
+
+def test_generated_bibliography_is_commented_at_the_citation(tmp_path):
+    ch = '<w:r><w:fldChar w:fldCharType="{}"/></w:r>'
+    dead = [REFS[0], REFS[1], "[3] C. Wijaya, “Steam in smooth tubes,” Journal of Pipes, vol. 3, no. 1, pp. 5–9, 2019."]
+    body = [*BODY, r("References"), ch.format("begin") + "<w:r><w:instrText> ADDIN ZOTERO_BIBL {} </w:instrText></w:r>" + ch.format("separate") + r(dead[0]), r(dead[1]), r(dead[2]) + ch.format("end")]
+    src = make(tmp_path / "ms.docx")
+    doc = part(src, "word/document.xml").decode()
+    start = doc.index("<w:p ")
+    doc = doc[:start] + "".join(f"<w:p>{p}</w:p>" for p in body) + "</w:body></w:document>"
+    with zipfile.ZipFile(src, "w") as z:
+        for k, v in {"[Content_Types].xml": CTYPES, "word/_rels/document.xml.rels": RELS, "word/document.xml": doc}.items():
+            z.writestr(k, v)
+    audit(src, tmp_path / "o")
+    copy = tmp_path / "o/ms-comments.docx"
+    x, c = part(copy, "word/document.xml").decode(), re.sub(r"<[^>]+>", "\n", part(copy, "word/comments.xml").decode())
+    assert "comment" not in x[x.index("ZOTERO_BIBL"):]
+    assert "Entry [2] in the reference list:" in c and "Entry [3] in the reference list:" in c  # [3] is never cited

@@ -1,5 +1,7 @@
 """The audit in plain sentences, sorted into: fix, check, fine. Shared by the Word report and the comments in the manuscript."""
 
+from .verify import missing_container
+
 FIELD = {"id": dict(title="Judul", authors="Penulis", year="Tahun", container="Nama jurnal atau penerbitan", volume="Volume", issue="Nomor", pages="Halaman", doi="DOI", type="Jenis dokumen"),
          "en": dict(title="Title", authors="Authors", year="Year", container="Journal or publication", volume="Volume", issue="Issue", pages="Pages", doi="DOI", type="Document type")}
 # kind -> (bucket, heading in the summary, sentence, advice)
@@ -18,6 +20,7 @@ S = {
         "CORRECTED": ("check", "Ada koreksi resmi", "Artikel ini punya koreksi resmi.", "Baca koreksinya. Bisa jadi data yang dikutip ikut berubah."),
         "CANDIDATE_HAS_NOTICE": ("check", "Mungkin sudah ditarik", "Ada karya yang mirip dan sudah ditarik atau diberi pernyataan kekhawatiran. Belum pasti karya yang sama.", "Pastikan dulu karya mana yang dimaksud."),
         "MINOR": ("check", "Beda kecil dengan sumber", "{field}: tertulis {cited}, di sumber {found}.", "Bandingkan dengan artikel aslinya. Catatan di sumber bisa juga yang kurang lengkap."),
+        "NO_JOURNAL": ("check", "Nama jurnal tidak tertulis", "Nama jurnal tidak terbaca di entri ini. Di sumber: {found}.", "Tambahkan nama jurnalnya bila memang belum ada."),
         "AMBIGUOUS": ("check", "Belum pasti karya yang mana", "Ada karya yang mirip, tetapi belum pasti sama.{candidate}", "Tambahkan DOI atau ISBN bila ada."),
         "NOT_FOUND": ("check", "Tidak ditemukan", "Tidak ditemukan di indeks yang dicari. Ini belum tentu karangan.", "Minta salinan artikel atau tautannya dari penulis."),
         "UNVERIFIABLE": ("check", "Belum bisa dipastikan", "Tidak ada di indeks yang dicari. Ini belum tentu salah.", "Minta salinan atau tautannya dari penulis."),
@@ -45,6 +48,7 @@ S = {
         "CORRECTED": ("check", "Official correction", "This article has an official correction.", "Read it. The data you cite may have changed."),
         "CANDIDATE_HAS_NOTICE": ("check", "Possibly retracted", "A similar work was retracted or carries an expression of concern. It is not certain that it is the same work.", "First settle which work is meant."),
         "MINOR": ("check", "Small differences from the source", "{field}: cited as {cited}, on record {found}.", "Compare with the article itself. The record may also be incomplete."),
+        "NO_JOURNAL": ("check", "No journal name", "No journal name could be read in this entry. On record: {found}.", "Add the journal if it is missing."),
         "AMBIGUOUS": ("check", "Not certain which work is meant", "Similar works exist, but none is certain to be the same.{candidate}", "Add a DOI or ISBN if there is one."),
         "NOT_FOUND": ("check", "Not found", "Not found in the indexes that were searched. That does not prove that it is invented.", "Ask the author for a copy or a link."),
         "UNVERIFIABLE": ("check", "Could not be confirmed", "Not in the indexes that were searched. That does not make it wrong.", "Ask the author for a copy or a link."),
@@ -101,6 +105,9 @@ def problems(audit, lang):
                 continue
             hard = m["result"] == "major" and not (soft and m["field"] == "title")
             add("MISMATCH" if hard else "MINOR", url, field=FIELD[lang][m["field"]], cited=short(m["cited"]), found=short(m["recorded"]))
+        journal = missing_container(x["raw"], x)
+        if journal:
+            add("NO_JOURNAL", url, found=short(journal))
         if x["status"] in ("AMBIGUOUS", "NOT_FOUND", "UNVERIFIABLE", "ACCESS_ERROR"):
             c = (x["candidates"] or [None])[0] if x["status"] == "AMBIGUOUS" else None
             add(x["status"], ("https://doi.org/" + c["doi"] if c["doi"] else c["evidence_url"]) if c else None, candidate=s["candidate"].format(t=short(c["title"])) if c else "")

@@ -3,8 +3,8 @@
 `audit` writes `report.docx`, `report.md`, `audit.csv`, `audit.json`, `cache/` and, if something could not be fetched, `pending_urls.json`.
 `web_search.json` lists the open entries whose titles the assistant should search on the web.
 For a .docx manuscript it also writes a commented copy, unless `--no-comments` is given. The copy is the original with comment marks
-inserted: text, layout and citation fields stay as they are, and existing comments are kept. Comments inside a bibliography
-made by Zotero or Mendeley disappear when that program refreshes the list, so keep the copy for reading and correct the original.
+inserted: text, layout and citation fields stay as they are, and existing comments are kept. Zotero and Mendeley rewrite
+the bibliography and would delete comments inside it, so a comment on such an entry stands at its first citation in the text.
 Text boxes cannot carry comments; the command says how many places were left out, and the report lists them.
 The cache holds only service replies. Do not publish the output of a confidential manuscript.
 
@@ -28,7 +28,7 @@ RECORD_TITLE_CUT, RECORD_IS_A_SET, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE
 
 | Issue | Meaning |
 |---|---|
-| NAME_NUMBER_MISMATCH | The sentence names a researcher, but the number leads to an entry by other people. "In the same sentence" is a weaker lead than "at [9]". Read the sentence. |
+| NAME_NUMBER_MISMATCH | The sentence names a researcher, but the number leads to an entry by other people. "In the same sentence" is a weaker lead than "at [9]". Read the sentence. It is dropped when the matched record names that researcher, because then the entry is wrong. |
 | TYPED_NUMBER | DOCX only: the number is plain text while the document uses a reference manager, so it does not renumber. |
 | SAME_TITLE_OTHER_AUTHORS | Two entries share a title but not the first author. One of them is probably wrong. |
 | NOT_AN_AUTHOR | A membership grade such as "S. Member" or "IEEE" stands in the author list. |

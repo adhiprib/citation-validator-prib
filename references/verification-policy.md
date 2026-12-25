@@ -30,7 +30,8 @@ five fields were compared and agree.
   title in the same language still counts as another work.
   A search result with only this partial match is a lead. A record reached by its identifier, with fitting authors and year, still has its notices checked.
   For other wording differences, 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
-  A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
+  A cited title that stops in the middle of the recorded one is minor when the year and at least one author agree.
+  Titles with the same words in another order, or two titles run together, only make a candidate (AMBIGUOUS).
 - **Container and numbers**: a conference name against the series that printed the papers (such as "Journal of Physics: Conference Series") is not compared when
   the pages agree; the container is then listed as unchecked. A double number ("7-8") agrees with either half. Affiliations that a
   journal registered as authors are ignored.

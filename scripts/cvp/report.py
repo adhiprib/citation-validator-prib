@@ -5,6 +5,7 @@ import json
 import re
 
 from .common import BIB_STATUS, INTEGRITY_STATUS
+from .verify import missing_container
 
 T = {
     "id": dict(title="Laporan audit referensi", source="Sumber", made="Dibuat", summary="Ringkasan", total="Jumlah referensi", bib="Status bibliografi",
@@ -146,6 +147,9 @@ def proposals(results):
             continue
         # Registry titles can be incomplete. Do not propose deleting an unconfirmed subtitle.
         unconfirmed = any(f["code"] in ("UNCONFIRMED_SUBTITLE", "RECORD_TITLE_CUT") for f in x["findings"])
+        journal = missing_container(x["raw"], x)
+        if journal:
+            out.append({"id": x["id"], "field": "container", "original": None, "proposed": journal, "evidence_url": x["record"]["evidence_url"]})
         for m in x["mismatches"]:
             if m["field"] == "title" and unconfirmed:
                 continue

@@ -2,7 +2,7 @@
 import re
 
 from . import sources as S
-from .common import (INSTITUTION, container_relation, is_series, language, norm, number_match, number_norm, pages_norm, same_person, similarity, title_parts, title_relation, clean_doi)
+from .common import (INSTITUTION, container_relation, is_series, language, name_tokens, norm, number_match, number_norm, pages_norm, same_person, same_words, similarity, title_parts, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "doaj": S.doaj_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -47,6 +47,7 @@ def compare(ref, rec):
          "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
+    known = 0  # cited authors that are on record
     # Some journals register the authors' affiliation as an extra author.
     if not any(INSTITUTION.search(a["family"]) for a in ca):
         ra = [a for a in ra if not INSTITUTION.search(f"{a['given']} {a['family']}")] or ra
@@ -59,6 +60,7 @@ def compare(ref, rec):
         order = ("match", "order", "initials", "no")
         best = [min((same_person(a, r) for r in ra), key=order.index) for a in ca]
         unknown = [a["family"] for a, b in zip(ca, best) if b == "no"]
+        known = len(ca) - len(unknown)
         full = lambda a: " ".join(filter(None, (a["given"], a["family"])))
         parts = [f"{text}: {', '.join(names)}" for text, names in (
             ("family and given name have changed places", [full(a) for a, b in zip(ca, best) if b == "order"]),
@@ -85,8 +87,9 @@ def compare(ref, rec):
         near = min(abs(y - k) for k in ys) == 1
         add("year", y, ys, "minor" if near else "major", "one year apart: online-first and print dates may differ" if near else "")
 
-    if rel in ("truncated", "cut_record") and _r(out, "authors") in ("ok", "minor") and _r(out, "year") in ("ok", "minor"):
-        out[0]["result"] = "minor"  # a cut-off title, not another work: the people and the year agree
+    if rel in ("truncated", "cut_record") and (known or _r(out, "authors") in ("ok", "minor")) and _r(out, "year") in ("ok", "minor"):
+        # A cut-off title, not another work: the year and at least one author agree. A damaged author list stays a conflict of its own.
+        out[0]["result"] = "minor"
 
     c, rc = ref.get("container"), rec.get("container") or []
     event = ref.get("kind") == "proceedings" or "proceedings" in (rec.get("type") or "")
@@ -139,6 +142,28 @@ def _is_volume_of(ref, rec):
 def _unchecked(cmp_):
     """Fields that the citation gives and the record cannot confirm. Agreement elsewhere says nothing about them."""
     return [c["field"] for c in cmp_ if c["result"] == "n/a" and c["cited"]]
+
+
+def missing_container(ref_raw, result):
+    """The recorded journal, when an article entry names none. None if the entry seems to hold it after all."""
+    rec = result.get("record") or {}
+    c = next((c for c in result["comparison"] if c["field"] == "container"), None)
+    if not c or c["cited"] or not c["recorded"] or rec.get("type") not in ("journal-article", "proceedings-article", None) or rec.get("isbn"):
+        return None
+    if any(norm(n) in norm(ref_raw) for n in rec["container"]) or result["status"] not in ("VERIFIED", "METADATA_MISMATCH") or _r(result["comparison"], "title") == "major":
+        return None
+    return c["recorded"]
+
+
+def names_fit_records(issue, results):
+    """True when the researcher named in the text is an author on record, so that the list has the wrong authors, not the text."""
+    ids = {i for i, _ in issue.get("entries", [])}
+    for x in results:
+        if x["id"] in ids and x["record"] and _r(x["comparison"], "title") in ("ok", "minor"):
+            on_record = set().union(*(name_tokens(a) for a in x["record"]["authors"] or [{}]))
+            if any({t for t in norm(n).split() if len(t) > 1} & on_record for n in issue["names"]):
+                return True
+    return False
 
 
 def is_match(cmp_):
@@ -295,7 +320,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
                 "record": rec, "comparison": cmp_, "mismatches": mism, "unchecked": _unchecked(cmp_), "findings": findings + list(extra), "evidence": ev,
                 "independent_families": sorted({e["family"].replace("-derived", "") for e in ev}),
                 "candidates": [{k: r.get(k) for k in ("title", "doi", "years", "container", "type", "source", "evidence_url", "accessed")}
-                               for r, _ in near[:3] if similarity(ref.get("title") or "", r.get("title") or "") > 0.6],
+                               for r, _ in near[:3] if similarity(ref.get("title") or "", r.get("title") or "") > 0.6 or same_words(ref.get("title"), r.get("title"))],
                 "integrity": integ, "search_log": log, "parse_notes": ref.get("parse_notes", [])}
 
     def judge(chosen, via):
@@ -364,7 +389,8 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
         return r
 
     # 3. nothing certain
-    near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and x not in strong)]
+    near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and x not in strong)
+            or (_r(x[1], "authors") in ("ok", "minor") and _r(x[1], "year") in ("ok", "minor") and same_words(ref.get("title"), x[0].get("title")))]
     if near:
         return out("AMBIGUOUS", None, "low", "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand")
     asked = [x for x in log if x["source"] in {name + " (search)" for name in use}]

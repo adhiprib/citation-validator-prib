@@ -83,6 +83,7 @@ def cmd_audit(a):
     if not a.offline and cl.answered:  # what was answered is cached or kept, so only the gaps are asked again
         cl.recheck()
         results = [check(r) if x["status"] == "ACCESS_ERROR" else x for r, x in zip(doc["refs"], results)]
+    issues = [i for i in issues if not (i["type"] == "NAME_NUMBER_MISMATCH" and verify.names_fit_records(i, results))]
     st = styles.detect(cites, doc["refs"])
     au = {"tool": f"citation-validator-prib {__version__}", "source": doc["source"], "created": now(), "results": results, "issues": issues,
           "citations": cites, "style": st, "format": styles.validate(doc, cites, a.style or (st["style"] if st["confidence"] != "low" else None)),

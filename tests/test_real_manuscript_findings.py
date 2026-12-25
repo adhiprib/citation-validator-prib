@@ -1,0 +1,82 @@
+"""Findings from an audit of a real thesis. Every name and title here is made up."""
+import json
+import subprocess
+import sys
+
+import pytest
+from conftest import ROOT, Web, cr
+from cvp import report
+from cvp.citations import find_citations, link, name_mismatches
+from cvp.common import same_words
+from cvp.extract import parse_reference
+from cvp.plain import problems
+
+LONG = "Heat transfer in packed beds with coated copper spheres and steam"
+DOI = " doi: 10.1000/x"
+
+
+def codes(r):
+    return [f["code"] for f in r["findings"]]
+
+
+def test_cut_title_with_a_damaged_author_list_is_not_another_work(run):
+    raw = "Smith A, Hartono B. Heat transfer in packed beds with. Journal of Heat Transfer. 2020;12(3):1-9." + DOI
+    r = run(raw, Web([cr(title=LONG)]))
+    assert r["status"] == "METADATA_MISMATCH" and "IDENTIFIER_POINTS_TO_OTHER_WORK" not in codes(r)
+    assert next(m for m in r["mismatches"] if m["field"] == "authors")["result"] == "major"
+    r = run(raw.replace("Smith A, ", "Tanaka C, "), Web([cr(title=LONG)]))
+    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(r)
+
+
+def test_missing_journal_is_proposed(run):
+    raw = f"A. Smith and A. Jones, “{LONG},” vol. 12, no. 3, pp. 1–9, 2020."
+    r = run(raw + DOI, Web([cr(title=LONG)]))
+    assert [(p["field"], p["proposed"]) for p in report.proposals([r])] == [("container", "Journal of Heat Transfer")]
+    kinds = [p["kind"] for p in problems({"results": [r], "citations": [], "issues": []}, "id")["refs"]["R1"]]
+    assert kinds == ["NO_JOURNAL"]
+    r = run(raw.replace(" vol. 12", " Journal of Heat Transfer, vol. 12") + DOI, Web([cr(title=LONG)]))
+    assert not report.proposals([r])
+
+
+@pytest.mark.parametrize("cited", ["Coated copper spheres and steam with heat transfer in packed beds", f"{LONG} Perpindahan panas unggun tetap dengan bola tembaga berlapis"])
+def test_mixed_up_titles_are_ambiguous_not_missing(run, cited):
+    raw = f"Smith, A., & Jones, A. (2020). {cited}. Journal of Heat Transfer, 12(3), 1–9."
+    r = run(raw, Web(search=[cr(title=LONG)]))
+    assert r["status"] == "AMBIGUOUS" and r["candidates"]
+    assert run(raw.replace("Smith, A., & Jones, A.", "Tanaka, C."), Web(search=[cr(title=LONG)]))["status"] == "NOT_FOUND"
+
+
+def test_same_words_needs_enough_words():
+    assert not same_words("heat transfer in beds", "beds in heat transfer") and not same_words(LONG, "Flow of cold water in long rough pipes under load")
+
+
+def refs(*rows):
+    return [{"id": f"R{i}", "label": str(i), "raw": r, **parse_reference(r)} for i, r in enumerate(rows, 1)]
+
+
+def found(body):
+    rs = refs("A. Smith, “Heat transfer in packed beds,” J. X, 2020.", "B. Tanaka, “Flow in rough pipes,” J. Y, 2018.")
+    c = find_citations(body, 2)
+    link(c, rs)
+    return name_mismatches(body, c, rs)
+
+
+@pytest.mark.parametrize("body,n", [("Menurut Wijaya dan Lestari [2] suhu naik.", 1), ("Penelitian oleh Wijaya dan Lestari [2] lain.", 1), ("Wijaya dan Lestari (2018) [2] meneliti.", 1),
+                                    ("Korelasi Dittus dan Boelter [2] dipakai.", 0), ("Menurut Smith dan Lestari [1] suhu naik.", 0)])
+def test_pair_that_is_in_no_entry(body, n):
+    out = found(body)
+    assert len(out) == n and all(not i["near"] for i in out)
+
+
+def test_text_is_right_when_the_record_has_the_named_author(tmp_path):
+    # The list gives the wrong author. The entry is reported, the sentence is not.
+    ms = ("Hartono et al. [1] measured this. Lestari et al. [2] did too.\n\n# References\n\n"
+          "[1] B. Tanaka, “" + LONG + ",” Journal of Heat Transfer, vol. 12, no. 3, pp. 1–9, 2020, doi: 10.1000/x.\n"
+          "[2] C. Wijaya, “Flow in rough pipes,” J. Y, 2018.\n")
+    (tmp_path / "in.md").write_text(ms, encoding="utf-8")
+    rows = [{"url": "https://api.crossref.org/works/10.1000/x", "status": 200, "accessed": "2026-12-25T00:00:00Z", "body": {"message": cr(title=LONG, authors=("Hartono", "Jones"))}}]
+    (tmp_path / "r.json").write_text(json.dumps(rows), encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "scripts/cv.py"), "audit", str(tmp_path / "in.md"), "--out", str(tmp_path / "o"), "--offline", "--responses", str(tmp_path / "r.json")], check=True)
+    au = json.loads((tmp_path / "o/audit.json").read_text(encoding="utf-8"))
+    assert [i["detail"].split(" et al.")[0] for i in au["issues"] if i["type"] == "NAME_NUMBER_MISMATCH"] == ["the text names Lestari"]
+    assert "authors" in [m["field"] for m in au["results"][0]["mismatches"]]

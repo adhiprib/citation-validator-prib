@@ -89,6 +89,18 @@ def title_relation(cited, recorded):
     return "similar" if similarity(a, b) >= 0.90 else "different"
 
 
+def same_words(cited, recorded):
+    """The titles share their words but not their order, or one title sits inside the other (two titles run together).
+    Only a lead for a person: it never confirms a title."""
+    a, b = norm_title(cited).split(), norm_title(recorded).split()
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    if len(set(short)) < 5:
+        return False
+    if f" {' '.join(short)} " in f" {' '.join(long_)} ":
+        return True
+    return len(set(a) & set(b)) / len(set(a) | set(b)) >= 0.85
+
+
 def clean_doi(text):
     """Return a bare lower-case DOI, or None."""
     m = re.search(r"10\.\d{4,9}/[^\s\"<>“”]+", str(text or ""))

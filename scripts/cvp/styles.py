@@ -138,6 +138,8 @@ def validate(doc, cites, style=None):
                     add("ENTRY_UNLIKE_STYLE", f"{r['id']} does not look like {style}", ref=r["id"])
     for r in refs:
         lack = [k for k in ("authors", "title", "year") if not r.get(k)]
+        if r.get("kind") == "article" and not r.get("container"):
+            lack.append("journal")
         if lack:
             add("INCOMPLETE_ENTRY", f"{r['id']} lacks: {', '.join(lack)} (not filled in)", ref=r["id"])
     return out

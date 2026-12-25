@@ -197,6 +197,7 @@ def _other_people(a, b):
 _MENTION = re.compile(rf"(?P<strong>{_NAME}(?={_ETAL}))(?P<etal>{_ETAL})|(?P<weak>{_NAME}(?:,? (?:&|and|dan) {_NAME})?)(?= ?(?:\((?:1[6-9]|20)\d{{2}}[a-z]?\) ?)?[\[(^<])")
 _LEAD = {norm(w) for w in "Menurut Oleh Penelitian Studi Hasil Kajian Karya Metode Pada Dalam Dari Sementara Selanjutnya Kemudian Sedangkan Namun "
          "Berdasarkan Seperti According By In The Study Work Research Later However While As From And Dan".split()}
+_BY = re.compile(r"\b(?:menurut|oleh|penelitian|studi|according to|by|work of|study of)\s*$", re.I)
 _SENTENCE_END = re.compile(r"\n|[.!?][\])\"”’]*\s+(?=[A-Z])")
 
 
@@ -245,11 +246,16 @@ def name_mismatches(body, cites, refs):
         if any(_is_author(n, by_id[i]) for p in nums if start <= p["start"] < m.start() for it in p["items"] for i in it.get("ref_ids", []) for n in names):
             continue
         owner = [r for r in refs if any(_is_author(n, r) for n in names)]
-        if not strong and not owner:
+        # A pair that is in no entry may be an equation or a method ("Dittus and Boelter [5]"). It counts as people only
+        # after a word such as "menurut" or with a year.
+        before = body[max(0, m.start() - 30):m.start()]  # the lead word itself may have been read as part of the name
+        said = _BY.search(before) or _BY.search(before + (m["weak"] or "").split(" ")[0])
+        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap))
+        if not strong and not owner and not pair:
             continue
         who = " and ".join(names) + (" et al." if strong else "")
         what = "; ".join(f"{r['id']} is by {_first(r)}" + (" et al." if len(r["authors"]) > 1 or r.get("authors_truncated") else "") for r in entries[:4])
-        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "tag": c["text"], "who": who, "near": near, "entries": [[r["id"], _first(r)] for r in entries[:4]],
+        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "tag": c["text"], "who": who, "names": names, "near": near and bool(strong or owner), "entries": [[r["id"], _first(r)] for r in entries[:4]],
                     "others": [r["id"] for r in owner[:4]], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
                     + (f"; {names[0]} is an author of {', '.join(r['id'] for r in owner[:4])}" if owner else "")})
     return out

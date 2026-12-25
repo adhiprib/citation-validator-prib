@@ -31,7 +31,9 @@ def _x(s):
 
 # -- comments in a copy of the manuscript -------------------------------------------------
 def _layout(xml):
-    """Byte positions: for each w:r, in document order, (start, end) of the paragraph child that has to be marked."""
+    """Byte positions: for each w:r, in document order, (start, end, paragraph, generated).
+    start and end enclose the paragraph child that has to be marked. generated: the run belongs to a bibliography that a
+    reference manager writes, a field or box that holds whole paragraphs."""
     prefixes = re.findall(rb'xmlns:([\w.\-]+)=["\']' + NS.encode() + rb'["\']', xml)
     if not prefixes or len(set(prefixes)) > 1:
         raise WordError("unusual namespace prefixes in document.xml")
@@ -41,7 +43,8 @@ def _layout(xml):
 
     def start(name, attrs):
         at = p.CurrentByteIndex
-        node = {"name": name, "start": at, "para": None, "child": None, "box": bool(stack and stack[-1]["box"]) or name == w + "txbxContent"}
+        node = {"name": name, "start": at, "para": None, "child": None, "box": bool(stack and stack[-1]["box"]) or name == w + "txbxContent",
+                "boxed": bool(stack and stack[-1]["boxed"]) or name == w + "sdt" and not (stack and stack[-1]["para"])}
         if name == w + "p":
             node["para"] = node
             paras.append(node)
@@ -75,7 +78,8 @@ def _layout(xml):
             if f["to"] and f["para"] is f["end_para"] is r["para"]:
                 a, b = f["from"], f["to"]
                 break
-        out.append((a["start"], b["end"], id(r["para"])))
+        wide = any(f["to"] and f["para"] is not f["end_para"] for f in r["fields"])
+        out.append((a["start"], b["end"], id(r["para"]), wide or r["boxed"]))
     return w[:-1], out
 
 
@@ -88,7 +92,19 @@ def _span(runs, layout, start, end):
     """Union of the marked places for the text from start to end, inside the first paragraph that has any."""
     got = [layout[no] for a, b, no, _ in runs if a < end and b > start and no < len(layout) and layout[no]]
     got = [g for g in got if g[2] == got[0][2]]
-    return (min(g[0] for g in got), max(g[1] for g in got)) if got else None
+    return (min(g[0] for g in got), max(g[1] for g in got), any(g[3] for g in got)) if got else None
+
+
+def _instead(rid, start, audit, runs, layout):
+    """Another place for an entry of a generated bibliography: its first citation, or else the text before the list.
+    The reference manager would delete a comment inside the list, and LibreOffice shows it empty."""
+    for c in audit["citations"]:
+        if any(rid in it.get("ref_ids", []) for it in c["items"]):
+            sp = _span(runs, layout, c["start"], c["end"])
+            if sp:
+                return sp
+    before = [r for r in runs if r[1] <= start and r[2] < len(layout) and layout[r[2]] and not layout[r[2]][3]]
+    return _span(runs, layout, before[-1][0], before[-1][1]) if before else None
 
 
 def locate(refs, text, span):
@@ -125,15 +141,20 @@ def annotate(source, target, audit, doc, lang="id"):
         if not ps:
             continue
         sp = _span(runs, layout, *where[key]) if key in where else None
+        moved = bool(sp and sp[2] and key[0] == "ref")
+        if moved:
+            sp = _instead(key[1], where[key][0], audit, runs, layout)
         if not sp:
             lost += 1
             continue
-        said = marks.setdefault(sp, [])
+        said = []
         for p in ps:
             for t in (p["text"] + (f" {p['url']}" if p["url"] else ""), "→ " + p["advice"]):
                 if t in said:
                     said.remove(t)  # one piece of advice for several differences, at the end
                 said.append(t)
+        head = [L[lang]["entry"].format(name=pr["names"][key[1]])] if moved else []
+        marks.setdefault(sp[:2], []).extend(head + said)
     if not marks:
         return 0, lost
 
@@ -192,12 +213,12 @@ def _append(xml, tag, new):
 
 # -- report ---------------------------------------------------------------------------------
 L = {
-    "id": dict(title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
+    "id": dict(entry="Entri {name} di daftar pustaka:", title="Laporan pemeriksaan referensi", file="Naskah", date="Tanggal periksa", fix="Perlu diperbaiki", check="Perlu dicek", fine="Cocok dengan sumber", refs="referensi diperiksa",
                sums="Ringkasan masalah", none="Tidak ada masalah yang ditemukan.", no="No.", ref="Referensi", what="Temuan dan saran", text="Sitasi di teks", place="Sitasi", near="Potongan kalimat", entries="Daftar pustaka",
                src="Buka sumber", gaps="Sebagian isian tidak tercatat di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
                limit="“Cocok dengan sumber” berarti karyanya ada dan data yang dibandingkan sama. Laporan ini tidak menilai isi atau mutu karya, dan “tidak ditemukan” tidak berarti karangan. "
                      "Rincian dan bukti lengkap ada di report.md."),
-    "en": dict(title="Reference check report", file="Manuscript", date="Date checked", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
+    "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
                sums="Summary of problems", none="No problems were found.", no="No.", ref="Reference", what="Findings and advice", text="Citations in the text", place="Citation", near="Passage", entries="Reference list",
                src="Open the source", gaps="Some details are not in the source's record, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
                limit="“Agrees with the source” means that the work exists and the compared details are the same. This report does not rate content or quality, and “not found” does not mean invented. "
