@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cvp import __version__, claims, report, styles, verify  # noqa: E402
-from cvp.citations import find_citations, link  # noqa: E402
+from cvp.citations import find_citations, link, name_mismatches, typed_numbers  # noqa: E402
 from cvp.extract import extract  # noqa: E402
 from cvp.net import Client, now  # noqa: E402
 
@@ -19,7 +19,8 @@ def load(a):
         for r in doc["refs"]:
             r.update({k: v for k, v in fixed.get(r["id"], {}).items() if k not in ("id", "raw", "label")})
     cites = find_citations(doc["body"], len(doc["refs"]), any(r.get("label") for r in doc["refs"]))
-    return doc, cites, link(cites, doc["refs"])
+    issues = link(cites, doc["refs"])
+    return doc, cites, name_mismatches(doc["body"], cites, doc["refs"]) + issues + typed_numbers(cites, doc.get("fields"))
 
 
 def dump(obj, path=None):

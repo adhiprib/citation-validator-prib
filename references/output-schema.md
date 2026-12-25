@@ -10,13 +10,21 @@ tool, source, created
 results[]   id, label, raw, status, confidence, reason, record, comparison[], mismatches[], findings[],
             evidence[] {source, family, url, accessed}, independent_families[], candidates[],
             integrity {status, notices[], checked[], note}, search_log[], parse_notes[]
-issues[]    ORPHAN_CITATION, UNCITED_REFERENCE, AMBIGUOUS_CITATION, DUPLICATE_REFERENCE, POSSIBLE_VERSION_PAIR, SIMILAR_TITLE
+issues[]    ORPHAN_CITATION, UNCITED_REFERENCE, AMBIGUOUS_CITATION, DUPLICATE_REFERENCE, POSSIBLE_VERSION_PAIR, SIMILAR_TITLE,
+            SAME_TITLE_OTHER_AUTHORS, NAME_NUMBER_MISMATCH, TYPED_NUMBER, NOT_AN_AUTHOR
 citations[] in-text citations with location and linked ref_ids
 style, format[], claims[], warnings[], notes[]
 ```
 
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
 `findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS.
+
+| Issue | Meaning |
+|---|---|
+| NAME_NUMBER_MISMATCH | The sentence names a researcher, but the number leads to an entry by other people. "In the same sentence" is a weaker lead than "at [9]". Read the sentence. |
+| TYPED_NUMBER | DOCX only: the number is plain text while the document uses a reference manager, so it does not renumber. |
+| SAME_TITLE_OTHER_AUTHORS | Two entries share a title but not the first author. One of them is probably wrong. |
+| NOT_AN_AUTHOR | A membership grade such as "S. Member" or "IEEE" stands in the author list. |
 
 ## --manual: records read by hand
 

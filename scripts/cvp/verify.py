@@ -1,6 +1,6 @@
 """Existence, metadata and publication-integrity checks. No status is given without recorded evidence."""
 from . import sources as S
-from .common import (journal_match, norm, pages_norm, same_person, similarity, title_relation, clean_doi)
+from .common import (journal_match, norm, number_norm, pages_norm, same_person, similarity, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -10,10 +10,10 @@ HARD_TO_INDEX = {"thesis", "regulation", "report", "webpage"}
 
 
 def best_title(ref, rec):
-    order = {"exact": 0, "subtitle": 1, "similar": 2, "different": 3, "unknown": 4}
+    order = {"exact": 0, "subtitle": 1, "truncated": 2, "similar": 3, "different": 4, "unknown": 5}
     titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
     rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
-    if rel in ("different", "unknown", "similar") and not ref.get("structured"):
+    if rel in ("different", "unknown", "similar", "truncated") and not ref.get("structured"):
         # Parsing may have cut the title badly: a long recorded title that appears whole in the raw entry counts.
         raw = f" {norm(ref['raw'])} "
         guessed = rel == "unknown" or "author/title boundary guessed" in ref.get("parse_notes", [])
@@ -30,8 +30,9 @@ def compare(ref, rec):
         out.append({"field": field, "cited": cited, "recorded": found, "result": result, "note": note})
 
     rel = best_title(ref, rec)
-    add("title", ref.get("title"), rec.get("title"), {"exact": "ok", "subtitle": "ok", "similar": "minor", "different": "major"}.get(rel, "n/a"),
-        {"subtitle": "one side omits the subtitle", "similar": "wording differs slightly"}.get(rel, ""))
+    add("title", ref.get("title"), rec.get("title"), {"exact": "ok", "subtitle": "ok", "truncated": "major", "similar": "minor", "different": "major"}.get(rel, "n/a"),
+        {"subtitle": "one side omits the subtitle", "similar": "wording differs slightly",
+         "truncated": "the cited title is the start of a longer one on record"}.get(rel, ""))
 
     ca, ra = ref.get("authors") or [], rec.get("authors") or []
     cited = "; ".join(a["family"] for a in ca) + (" et al." if ref.get("authors_truncated") else "")
@@ -40,17 +41,25 @@ def compare(ref, rec):
         add("authors", cited, found, "n/a")
     else:
         first = same_person(ca[0], ra[0])
-        unknown = [a["family"] for a in ca if all(same_person(a, r) == "no" for r in ra)]
+        order = ("match", "order", "initials", "no")
+        best = [min((same_person(a, r) for r in ra), key=order.index) for a in ca]
+        unknown = [a["family"] for a, b in zip(ca, best) if b == "no"]
+        full = lambda a: " ".join(filter(None, (a["given"], a["family"])))
+        parts = [f"{text}: {', '.join(names)}" for text, names in (
+            ("family and given name have changed places", [full(a) for a, b in zip(ca, best) if b == "order"]),
+            ("same family name, other initials", [full(a) for a, b in zip(ca, best) if b == "initials"])) if names]
         if first == "no" and len(unknown) == len(ca):
             add("authors", cited, found, "major", "no cited author is on record")
         elif first == "no":
             add("authors", cited, found, "major", "first author differs")
+        elif unknown and rec.get("source") == "openlibrary" and len(ra) < len(ca) and all(b != "no" for b in best[:len(ra)]):
+            add("authors", cited, found, "minor", "the library catalogue lists fewer authors and may be incomplete; not on record: " + ", ".join(unknown))
         elif unknown:
             add("authors", cited, found, "major", "not on record: " + ", ".join(unknown))
         elif not ref.get("authors_truncated") and len(ca) != len(ra):
             add("authors", cited, found, "minor", f"{len(ca)} cited, {len(ra)} on record")
         else:
-            add("authors", cited, found, "ok", "name parts are in another order" if first == "order" else "")
+            add("authors", cited, found, "minor" if parts else "ok", "; ".join(parts))
 
     y, ys = ref.get("year"), rec.get("years") or []
     if not y or not ys:
@@ -61,11 +70,14 @@ def compare(ref, rec):
         near = min(abs(y - k) for k in ys) == 1
         add("year", y, ys, "minor" if near else "major", "one year apart: online-first and print dates may differ" if near else "")
 
+    if rel == "truncated" and _r(out, "authors") in ("ok", "minor") and _r(out, "year") in ("ok", "minor"):
+        out[0]["result"] = "minor"  # a cut-off title, not another work: the people and the year agree
+
     c, rc = ref.get("container"), rec.get("container") or []
     hits = [journal_match(c, k) for k in rc] if c else []
     add("container", c, rc[0] if rc else None, "n/a" if not hits or all(h is None for h in hits) else "ok" if any(hits) else "major")
     for f in ("volume", "issue"):
-        a, b = norm(ref.get(f)), norm(rec.get(f))
+        a, b = number_norm(ref.get(f)), number_norm(rec.get(f))
         add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if a == b else "major")
     a, b = pages_norm(ref.get("pages")), pages_norm(rec.get("pages"))
     if not a or not b:
@@ -232,7 +244,7 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=()):
                 and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and _indonesian(ref) != _indonesian({"title": wrong[0]["title"], "raw": ""}):
             return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
         if _r(wrong[1], "title") == "minor":
-            return out("METADATA_MISMATCH", wrong, "medium", "The identifier leads to a record with a slightly different title")
+            return out("METADATA_MISMATCH", wrong, "medium", "The identifier leads to a record whose title differs slightly or continues where the cited one stops")
         if _r(wrong[1], "title") in ("ok", "n/a"):
             if _r(wrong[1], "title") == "n/a":
                 return out("AMBIGUOUS", wrong, "low", "The identifier resolves, but the cited title could not be read, so identity is not confirmed")

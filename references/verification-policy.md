@@ -21,8 +21,12 @@ five fields were compared and agree.
 ## Field comparison
 
 - **Title**: `exact` and `subtitle` count as the same. 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
+  A cited title that stops in the middle of the recorded one is minor when the authors and year agree.
 - **Authors**: first author, unknown names, and the count when there is no "et al.". Accents and ä/ae spellings are equal.
-  Many Indonesian names have no family name, so indexes split them differently; a shared full name part counts.
+  Family and given name in swapped places, or other initials with the same family name, is a minor mismatch. Many Indonesian,
+  Vietnamese and Chinese names are split differently by indexes, so look at the paper before changing the entry.
+  An Open Library record with fewer authors is minor too, because library catalogues are often incomplete.
+- **Volume and issue**: leading zeros are ignored, so `06` equals `6`.
 - **Year**: any of the record's print, online and issue years. One year apart is minor.
 - **Journal**: equal, or an abbreviation that covers every significant word.
 - **Pages**: `637-41` equals `637-641`. A first page alone is accepted.

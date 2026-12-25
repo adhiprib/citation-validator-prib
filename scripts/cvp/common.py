@@ -33,7 +33,8 @@ def similarity(a, b):
 
 
 def title_relation(cited, recorded):
-    """exact | subtitle | similar | different. Only exact and subtitle count as the same title."""
+    """exact | subtitle | truncated | similar | different. Only exact and subtitle count as the same title.
+    truncated: the cited title stops in the middle of the recorded one."""
     a, b = norm_title(cited), norm_title(recorded)
     if not a or not b:
         return "unknown"
@@ -46,6 +47,8 @@ def title_relation(cited, recorded):
         for m in re.finditer(r"[:.?!—–]|\s-\s", long_raw):
             if norm_title(long_raw[:m.start()]) == short:
                 return "subtitle"
+        if short == a and len(short.split()) >= 4:
+            return "truncated"
     return "similar" if similarity(a, b) >= 0.90 else "different"
 
 
@@ -65,8 +68,14 @@ def clean_doi(text):
     return doi.lower()
 
 
+def number_norm(text):
+    """Volume or issue for comparison: "06" equals "6"."""
+    return re.sub(r"\b0+(?=\d)", "", norm(text))
+
+
 def pages_norm(text):
     p = re.sub(r"\s+", "", str(text or "")).replace("–", "-").replace("—", "-").replace("--", "-").lower()
+    p = re.sub(r"\b0+(?=\d)", "", p)
     m = re.fullmatch(r"(\d+)-(\d+)", p)
     if m and len(m[2]) < len(m[1]):
         p = f"{m[1]}-{m[1][:len(m[1]) - len(m[2])]}{m[2]}"
@@ -116,18 +125,35 @@ def name_tokens(name):
     return out
 
 
+def _initials(name):
+    return {t[0] for t in norm(name).split()}
+
+
 def same_person(cited, recorded):
-    """match | order | no. Many Indonesian names have no family name, so indexes split them
-    differently; a shared full token in another position is reported as 'order'."""
-    fam_c, fam_r = (cited.get("family") or ""), (recorded.get("family") or recorded.get("given") or "")
-    if norm(fam_c) and (norm(fam_c) == norm(fam_r) or norm(fam_c).replace(" ", "") == norm(fam_r).replace(" ", "")):
-        return "match"
-    a = {t for t in name_tokens({"family": fam_c}) if len(t) > 2}
-    if a & {t for t in name_tokens({"family": fam_r}) if len(t) > 2}:
-        return "match"
-    b = {t for t in name_tokens(recorded) if len(t) > 2}
-    full = {t for t in name_tokens(cited) if len(t) > 2}
-    return "order" if full & b else "no"
+    """match | initials | order | no.
+    initials: the family name agrees but the given names cannot be the same.
+    order: family and given name have changed places. Many Indonesian, Vietnamese and Chinese names are
+    split differently by indexes, so this is a difference to check, not another person."""
+    fam_c, giv_c = norm(cited.get("family")), norm(cited.get("given"))
+    fam_r, giv_r = norm(recorded.get("family")), norm(recorded.get("given"))
+    if not fam_r:
+        fam_r, giv_r = giv_r, ""
+    if not fam_c or not fam_r:
+        return "no"
+    big = lambda s: {t for t in s.split() if len(t) > 2}
+    own = lambda n, f: {t for t in name_tokens({"family": n.get("family") or n.get("given")}) if len(t) > 2} or big(f)
+    if fam_c == fam_r or fam_c.replace(" ", "") == fam_r.replace(" ", "") or own(cited, fam_c) & own(recorded, fam_r):
+        # The first cited initial may be a middle name on record. A surname split in another place moves
+        # name parts between the fields, so both sides are also compared as a whole.
+        if not giv_c or not giv_r or giv_c[0] in _initials(giv_r) or giv_r[0] in _initials(giv_c):
+            return "match"
+        extra = _initials(fam_r) if fam_r != fam_c else set()
+        return "order" if giv_c[0] in extra else "initials"
+    swapped = f" {fam_c} " in f" {giv_r} " or big(fam_c) & big(giv_r) or f" {fam_r} " in f" {giv_c} " or big(fam_r) & big(giv_c)
+    # "J. Michael" is not "Michael Brown": the remaining name part has to fit too.
+    if swapped and (not giv_c or giv_c[0] in _initials(f"{fam_r} {giv_r}")):
+        return "order"
+    return "no"
 
 
 INJECTION = re.compile(

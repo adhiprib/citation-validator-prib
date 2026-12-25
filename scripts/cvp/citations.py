@@ -1,7 +1,7 @@
 """In-text citations: extraction and matching with the reference list."""
 import re
 
-from .common import norm, norm_title, similarity
+from .common import name_tokens, norm, norm_title, same_person, similarity
 
 _N = r"\d{1,3}"
 _LIST = rf"{_N}(?:\s*[,;–—-]\s*{_N})*"
@@ -12,7 +12,7 @@ CARET = re.compile(rf"(?:\^|<sup>)\s?(?P<n>{_LIST})\s?(?:\((?P<loc>(?:pp?|hlm|ha
 _SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 USUP = re.compile(rf"(?<=[A-Za-z.,;:)”\"])(?P<n>[{_SUPS}]+(?:[˒,⁻–-][{_SUPS}]+)*)")
 _NAME = r"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin)[ -])*[^\W\d_a-z][\w'’\-]+(?: [^\W\d_a-z][\w'’\-]+){0,2}"
-_ETAL = r"(?:,? (?:et al|dkk|and others|dan kawan-kawan)\.?,?)"
+_ETAL = r"(?:,? (?:et\.? al|dkk|and others|dan kawan-kawan)\.?,?)"
 _YEAR = r"(?:1[6-9]|20)\d{2}[a-z]?"
 _WHO = rf"{_NAME}(?:{_ETAL}|(?:, {_NAME})*,? (?:&|and|dan) {_NAME})?"
 NARR = re.compile(rf"(?P<who>{_WHO})(?:'s|’s)? \((?P<yrs>{_YEAR}(?:, {_YEAR})*)(?:, (?P<loc>[^()]{{2,25}}))?\)")
@@ -35,6 +35,21 @@ def expand(spec):
     return out
 
 
+_SET_WORD = re.compile(r"(?:[=∈]|\b(?:himpunan(?: fuzzy)?|(?:fuzzy )?sets?|domain|membership function|(?:fungsi )?keanggotaan):?)\s*$", re.I)
+_RANGE_WORD = re.compile(r"\b(?:range|interval|rentang|selang)(?: (?:of|dari|antara|between))?:?\s*$", re.I)
+
+
+def _is_value_set(spec, nums, before):
+    """Numbers in brackets that are data, such as the fuzzy set [0, 0,5, 1] or x = [1, 5]."""
+    if 0 in nums:
+        return True
+    if len(nums) > 1 and _SET_WORD.search(before) or len(nums) == 2 and _RANGE_WORD.search(before):
+        return True
+    # Decimal commas mix "1,5" with ", ". A citation list that does so still never repeats or goes back.
+    mixed = re.search(r"\d,\d", spec) and re.search(r"\d\s*,\s+\d|\d\s+,|;", spec)
+    return bool(mixed) and any(a >= b for a, b in zip(nums, nums[1:]))
+
+
 def _numeric(body, rx, form, limit):
     out = []
     for m in rx.finditer(body):
@@ -47,6 +62,8 @@ def _numeric(body, rx, form, limit):
         if m.groupdict().get("n2"):
             spec += "-" + m["n2"]
         nums = expand(spec)
+        if _is_value_set(spec, nums, body[max(0, m.start() - 40):m.start()]):
+            continue
         if form == "paren" and (_NOTCITE.search(body[max(0, m.start() - 14):m.start()]) or max(nums) > limit
                                 or re.search(r"(?:^|\n|\s{3,})\s*$", body[:m.start()]) or re.match(r"\s*(?:\n|$)", body[m.end():])):
             continue
@@ -163,7 +180,94 @@ def link(cites, refs):
     if cites:
         issues += [{"type": "UNCITED_REFERENCE", "ref": r["id"], "detail": "in the list but never cited in the text"}
                    for r in refs if r["id"] not in used]
-    return issues + duplicates(refs)
+    return issues + not_authors(refs) + duplicates(refs)
+
+
+def _first(ref):
+    a = ref["authors"][0]
+    return " ".join(filter(None, (a.get("given"), a.get("family"))))
+
+
+def _other_people(a, b):
+    return bool(a.get("authors") and b.get("authors")) and same_person(a["authors"][0], b["authors"][0]) == "no"
+
+
+# A name with "et al." is a researcher. A bare name or a pair may be a product or a term, so it needs more proof.
+_MENTION = re.compile(rf"(?P<strong>{_NAME}(?={_ETAL}))(?P<etal>{_ETAL})|(?P<weak>{_NAME}(?:,? (?:&|and|dan) {_NAME})?)(?= ?(?:\((?:1[6-9]|20)\d{{2}}[a-z]?\) ?)?[\[(^<])")
+_LEAD = {norm(w) for w in "Menurut Oleh Penelitian Studi Hasil Kajian Karya Metode Pada Dalam Dari Sementara Selanjutnya Kemudian Sedangkan Namun "
+         "Berdasarkan Seperti According By In The Study Work Research Later However While As From And Dan".split()}
+_SENTENCE_END = re.compile(r"\n|[.!?][\])\"”’]*\s+(?=[A-Z])")
+
+
+def _mentioned(text):
+    names = []
+    for w in re.split(r",? (?:&|and|dan) ", text):
+        w = w.split()
+        while len(w) > 1 and norm(w[0]) in _LEAD:
+            w = w[1:]
+        if w and norm(w[0]) not in _LEAD | _NOTNAME:
+            names.append(" ".join(w))
+    return names
+
+
+def _is_author(name, ref):
+    toks = {t for t in norm(name).split() if len(t) > 1}
+    return any(toks & name_tokens(a) for a in ref.get("authors") or [])
+
+
+def name_mismatches(body, cites, refs):
+    """'Bezza et al. [9]' while entry 9 is by other people. The next number in the same sentence belongs to the name."""
+    out, by_id = [], {r["id"]: r for r in refs}
+    nums = [c for c in cites if c["system"] == "numeric"]
+    mentions = list(_MENTION.finditer(body)) if nums else []
+    for k, m in enumerate(mentions):
+        strong = bool(m["strong"])
+        names = _mentioned(m["strong"] or m["weak"])
+        c = next((c for c in nums if c["start"] >= m.end()), None)
+        if not c or not names:
+            continue
+        gap = body[m.end():c["start"]]
+        near = re.fullmatch(r"\s*(?:\((?:1[6-9]|20)\d{2}[a-z]?\))?\s*", gap) is not None
+        if not near and (not strong or len(gap) > 250 or _SENTENCE_END.search(gap)
+                         or any(n["strong"] and n.end() <= c["start"] for n in mentions[k + 1:])):
+            continue
+        group = [c]  # "[1], [2]" is one cluster
+        for d in nums[nums.index(c) + 1:]:
+            if not re.fullmatch(r"\s*[,;–-]?\s*(?:and|dan|&)?\s*", body[group[-1]["end"]:d["start"]]):
+                break
+            group.append(d)
+        entries = [by_id[i] for d in group for it in d["items"] for i in it.get("ref_ids", [])]
+        if not entries or not all(r.get("authors") for r in entries) or any(_is_author(n, r) for n in names for r in entries):
+            continue
+        # "In [5], Bezza et al. ... better than [9]": the number before the name already explains it.
+        start = max([0] + [e.end() for e in _SENTENCE_END.finditer(body, 0, m.start())])
+        if any(_is_author(n, by_id[i]) for p in nums if start <= p["start"] < m.start() for it in p["items"] for i in it.get("ref_ids", []) for n in names):
+            continue
+        owner = [r for r in refs if any(_is_author(n, r) for n in names)]
+        if not strong and not owner:
+            continue
+        who = " and ".join(names) + (" et al." if strong else "")
+        what = "; ".join(f"{r['id']} is by {_first(r)}" + (" et al." if len(r["authors"]) > 1 or r.get("authors_truncated") else "") for r in entries[:4])
+        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
+                    + (f"; {names[0]} is an author of {', '.join(r['id'] for r in owner[:4])}" if owner else "")})
+    return out
+
+
+def typed_numbers(cites, fields):
+    """Numbers typed by hand in a DOCX whose other citations are live fields: they do not renumber."""
+    if not fields or not fields["managers"]:
+        return []
+    typed = [c for c in cites if c["system"] == "numeric" and not any(a < c["end"] and c["start"] < b for a, b in fields["live"])]
+    total = sum(c["system"] == "numeric" for c in cites)
+    if typed and len(typed) == total:
+        return [{"type": "TYPED_NUMBER", "citation": typed[0]["id"], "detail": f"none of the {total} citation numbers in the text is a live field"}]
+    return [{"type": "TYPED_NUMBER", "citation": c["id"], "detail": f"{c['text']} is typed text, not a {'/'.join(fields['managers'])} field, so it will not renumber: {c['context']}"}
+            for c in typed]
+
+
+def not_authors(refs):
+    return [{"type": "NOT_AN_AUTHOR", "ref": r["id"], "detail": f"the author list holds a membership grade, not a person: {', '.join(r['not_authors'])}"}
+            for r in refs if r.get("not_authors")]
 
 
 def duplicates(refs):
@@ -171,8 +275,12 @@ def duplicates(refs):
     for i, a in enumerate(refs):
         for b in refs[i + 1:]:
             if a.get("doi") and a["doi"] == b.get("doi"):
-                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "detail": f"same DOI as {a['id']}"})
+                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "detail": f"same DOI as {a['id']}" + (", but the authors differ" if _other_people(a, b) else "")})
             elif a.get("title") and b.get("title") and norm_title(a["title"]) == norm_title(b["title"]):
+                if _other_people(a, b):
+                    out.append({"type": "SAME_TITLE_OTHER_AUTHORS", "ref": b["id"], "detail": f"same title as {a['id']} but another first author "
+                                f"({_first(b)}, not {_first(a)}): one of the two entries probably has the wrong authors"})
+                    continue
                 same = a.get("year") == b.get("year") and norm(a.get("container")) == norm(b.get("container"))
                 out.append({"type": "DUPLICATE_REFERENCE" if same else "POSSIBLE_VERSION_PAIR", "ref": b["id"],
                             "detail": f"same title as {a['id']}" + ("" if same else " but another year or venue (preprint, edition or reprint?)")})

@@ -17,7 +17,15 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 # -- documents ------------------------------------------------------------------
+_MANAGERS = (("ZOTERO", "Zotero"), ("CSL_CITATION", "Mendeley/CSL"), ("MENDELEY_CITATION", "Mendeley/CSL"), ("EN.CITE", "EndNote"), ("CITATION ", "Word"))
+
+
+def _manager(code):
+    return next((name for tag, name in _MANAGERS if tag in code), None)
+
+
 def _docx(path):
+    """Return (text, notes, fields); fields = {"managers", "live": [start, end] of text inside citation or REF fields}."""
     notes = []
     with zipfile.ZipFile(path) as z:
         info = z.getinfo("word/document.xml")
@@ -26,25 +34,47 @@ def _docx(path):
         xml = z.read(info)
     if b"<!DOCTYPE" in xml or b"<!ENTITY" in xml:
         raise ValueError("DOCX contains a DTD; refused")
-    lines, managers = [], set()
-    for p in ET.fromstring(xml).iter(W + "p"):
-        buf = []
+    root = ET.fromstring(xml)
+    lines, masks, managers, boxed = [], [], set(), set()
+    for el in root.iter():  # Mendeley Cite uses content controls, some tools use simple fields
+        code = el.get(W + "instr", "") if el.tag == W + "fldSimple" else ""
+        if el.tag == W + "sdt":
+            tag = el.find(f"{W}sdtPr/{W}tag")
+            code = tag.get(W + "val", "") if tag is not None else ""
+        if _manager(code) or re.match(r"\s*REF\s", code):
+            managers.update(filter(None, [_manager(code)]))
+            boxed.update(id(r) for r in el.iter(W + "r"))
+    stack = []  # open complex fields; they may span runs and paragraphs
+    for p in root.iter(W + "p"):
+        buf, mask = [], []
         for r in p.iter(W + "r"):
-            code = "".join(t.text or "" for t in r.iter(W + "instrText"))
-            for tag, name in (("ZOTERO", "Zotero"), ("CSL_CITATION", "Mendeley/CSL"), ("EN.CITE", "EndNote"), ("CITATION ", "Word")):
-                if tag in code:
-                    managers.add(name)
+            for x in r:
+                if x.tag == W + "fldChar" and x.get(W + "fldCharType") == "begin":
+                    stack.append("")
+                elif x.tag == W + "fldChar" and x.get(W + "fldCharType") == "end" and stack:
+                    stack.pop()
+                elif x.tag == W + "instrText":
+                    if stack:
+                        stack[-1] += x.text or ""
+                    managers.update(filter(None, [_manager(stack[-1] if stack else x.text or "")]))
+            live = id(r) in boxed or any(_manager(c) or re.match(r"\s*REF\s", c) for c in stack)
             t = "".join((x.text or "") if x.tag == W + "t" else ("\t" if x.tag == W + "tab" else "\n" if x.tag == W + "br" else "")
                         for x in r)
             va = r.find(f"{W}rPr/{W}vertAlign")
             if va is not None and va.get(W + "val") == "superscript" and re.fullmatch(r"[\d,\s–-]+", t):
                 t = f"^{t}^"
             buf.append(t)
-        lines.append(re.sub(r"\^\^", "", "".join(buf)))
+            mask.append(("1" if live else "0") * len(t))
+        line, mask = "".join(buf), "".join(mask)
+        for m in reversed(list(re.finditer(r"\^\^", line))):
+            mask = mask[:m.start()] + mask[m.end():]
+        lines.append(line.replace("^^", ""))
+        masks.append(mask)
     if managers:
         notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the DOCX; "
                      "change the style inside that reference manager.")
-    return "\n".join(lines), notes
+    live = [[m.start(), m.end()] for m in re.finditer("1+", "0".join(masks))]
+    return "\n".join(lines), notes, {"managers": sorted(managers), "live": live}
 
 
 def _pdf(path):
@@ -56,7 +86,7 @@ def _pdf(path):
     notes = ["Text came from a PDF: columns, hyphenation and superscripts may be damaged. Check parsed fields."]
     if sum(map(len, pages)) < 200:
         notes.append("Almost no text layer: the PDF is probably a scan and needs OCR first.")
-    return re.sub(r"(\w)-\n(\w)", r"\1\2", "\n".join(pages)), notes
+    return re.sub(r"(\w)-\n(\w)", r"\1\2", "\n".join(pages)), notes, None
 
 
 def read_text(path):
@@ -66,7 +96,7 @@ def read_text(path):
         return _docx(path)
     if ext == ".pdf":
         return _pdf(path)
-    return path.read_text(encoding="utf-8-sig", errors="replace"), []
+    return path.read_text(encoding="utf-8-sig", errors="replace"), [], None
 
 
 # -- one reference ---------------------------------------------------------------
@@ -76,8 +106,12 @@ _VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. ))+(?:et al\.?,? |dkk\.?
 _NATURE = re.compile(rf"^((?:{_SUR}, {_INI}(?:, ?| ?& ?| and |; ?|(?=et al)| )?)+(?:et al\.? ?)?)")
 
 
-def _authors(text):
-    """Return (list, truncated)."""
+# "A. Sari, S. Member, IEEE": membership grades that reference managers copy from IEEE bylines.
+_GRADE = re.compile(r"(?:(?:Graduate|Student|Senior|Life|Associate|Assoc\.|Grad\.|Stud\.|Sr\.|[A-Z]\.) ?)*(?:Member|Fellow)|(?:IEEE|IET|ASME|ACM)", re.I)
+
+
+def _authors(text, initials_first=False):
+    """Return (list, truncated). initials_first: the entry follows IEEE order, so a comma separates people."""
     text = re.sub(r"[*_]", "", text).strip(" .,;:")
     text = re.sub(r"\((?:eds?|ed|penyunting)\.?\)", "", text, flags=re.I)
     trunc = bool(re.search(r"\b(et al|dkk)\b|\.\s?\.\s?\.|…", text))
@@ -108,7 +142,7 @@ def _authors(text):
             out.append({"family": lead[2], "given": lead[1].strip()})
         elif m:
             out.append({"family": m[1], "given": m[2]})
-        elif i == 0 and len(parts) > 1 and " " not in p:  # "LeCun, Yann, and Yoshua Bengio"
+        elif i == 0 and len(parts) > 1 and " " not in p and not (initials_first and re.match(_INI, parts[1])):  # "LeCun, Yann, and Yoshua Bengio"
             out.append({"family": p, "given": parts[1]})
             i += 2
             continue
@@ -129,6 +163,26 @@ def _cut_title(s):
             continue
         return (before + (m.group() if m.group() in "?!" else "")).strip(), s[m.end():].strip()
     return s.strip(), ""
+
+
+_IEEE_HEAD = re.compile(rf"^((?:{_INI}{_SUR}(?:, (?:Jr|Sr|Eds?)\.?)?(?:,? (?:and|dan|&) |, ))+(?:et al\.?,? |dkk\.?,? )?|{_INI}{_SUR},? (?:et al|dkk)\.?,? )(?=[^\W\d_])")
+_EDITION = re.compile(r",\s*(?=(?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth|edisi|ed\.|vol\.)(?:\s|$))", re.I)
+
+
+def _unquoted(s):
+    """Title and rest of an entry without quotation marks: an IEEE book, or an article 'title, J. Abbr. 12 (2020) 1-9'."""
+    m = re.match(r"(.{6,300}), ([^,]{2,80} \d{1,4} ?\((?:1[6-9]|20)\d{2}\).*)$", s)
+    if m:
+        return m[1], m[2]
+    m = _EDITION.search(s)
+    title, rest = _cut_title(s)
+    if m and m.start() <= len(title):
+        return s[:m.start()], s[m.end():]
+    if not rest:  # "Title, Publisher, 2004" or "Title, 2004"
+        m = re.match(r"(.+?), ((?:[^,]+, )?(?:1[6-9]|20)\d{2}.*)$", s)
+        if m:
+            return m[1], m[2]
+    return title, rest
 
 
 def kind_of(raw):
@@ -178,7 +232,7 @@ def parse_reference(raw):
     if y:
         f["year"], f["year_suffix"] = int(y[1]), y[2] or ""
 
-    rest = ""
+    rest, ieee = "", None
     q = re.search(r"[“\"„]([^”\"]{6,400})[”\"]", plain) or re.search(r"(?<=[\s,])[‘']([^’']{6,400})[’'](?=[\s,.])", plain)
     apa = re.match(r"^(.{2,900}?)[.,]?\s*\((?:[A-Za-z]+\.?\s+)?(?:1[6-9]|20)\d{2}[a-z]?(?:,[^)]*)?\)[.,:]?\s*(.+)$", plain)
     if q:
@@ -191,7 +245,11 @@ def parse_reference(raw):
         f["title"], rest = _cut_title(apa[2])
     else:
         m = _VANC.match(plain) or _NATURE.match(plain)
-        if m:
+        ieee = None if m else _IEEE_HEAD.match(plain)
+        if ieee:
+            head = ieee[1]
+            f["title"], rest = _unquoted(plain[ieee.end():])
+        elif m:
             head = m[1]
             tail = plain[m.end():]
             f["title"], rest = _cut_title(re.sub(r"^\(?(?:1[6-9]|20)\d{2}[a-z]?\)?[.,]?\s*", "", tail))
@@ -200,20 +258,26 @@ def parse_reference(raw):
             tail = re.sub(r"^\(?(?:1[6-9]|20)\d{2}[a-z]?\)?[.,]\s*", "", tail)
             f["title"], rest = _cut_title(tail)
             f["parse_notes"].append("author/title boundary guessed")
-    f["authors"], f["authors_truncated"] = _authors(head)
+    f["not_authors"] = [p.strip() for p in re.split(r",| and | & |;", head) if _GRADE.fullmatch(p.strip())]
+    if f["not_authors"]:
+        head = re.sub(r"\s+(?:and|&)\s+", ", ", head)
+        head = ", ".join(p.strip() for p in head.split(",") if p.strip() and not _GRADE.fullmatch(p.strip()))
+    # Before a quoted title IEEE writes a comma, Chicago a full stop.
+    f["authors"], f["authors_truncated"] = _authors(head, ieee or bool(q and plain[:q.start()].rstrip().endswith(",")))
     f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
 
-    m = (re.search(r"\bvol(?:ume)?\.?\s*(\w+)", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12}\)", rest)
-         or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest))
+    m = (re.search(r"\bvol(?:ume)?\.?\s*(\d\w*|[IVXLC]+\b|[A-Z]\d+)", rest, re.I) or re.search(r"(?<!\d)(\d{1,4}), no\. ?\d", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12}\)", rest)
+         or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(?<!no\. )(?<!no\.)(?!(?:1[6-9]|20)\d{2}\b)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest)
+         or re.search(r"(?<![\d–-])(?<!no\. )(\d{1,4}) ?\((?:1[6-9]|20)\d{2}\)", rest))
     f["volume"] = m[1] if m else None
     m = re.search(r"\b(?:no|issue|nomor)\.?\s*(\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12})\)", rest)
     f["issue"] = m[1].strip() if m else None
     m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
          or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
          or re.search(r"\)\s?:\s?([A-Za-z]?\d+)", rest) or re.search(r"\d\(\w+\),\s([A-Za-z]?\d{2,})(?=\W|$)", rest))
-    m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest)
+    m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest) or re.search(r"\d ?\((?:1[6-9]|20)\d{2}\) ([A-Za-z]?\d+(?:[-–]\d+)?)", rest)
     f["pages"] = re.sub(r"\s", "", m[1]) if m else None
-    c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*\d|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
+    c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*(?:\d|,|$)|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
     c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)
     f["container"] = c if 1 < len(c) < 200 and re.search("[A-Za-z]", c) else None
     m = re.search(r"\s*\(([^()]*\b(?:ed\.|edition|edisi|ed)[^()]*)\)\s*$", f["title"] or "", re.I)
@@ -222,6 +286,15 @@ def parse_reference(raw):
         f["title"] = f["title"][:m.start()]
     if f["kind"] == "article" and re.match(r"^[A-Z][\w .]+:\s?[A-Z][\w &.]+$", rest.strip(" .")) and not f["volume"]:
         f["kind"] = "book"  # "City: Publisher"
+    if ieee and not f["edition"]:
+        m = re.match(r"((?:\d+(?:st|nd|rd|th)|rev\.|revised|second|third|fourth|fifth) ed(?:ition|\.)?|edisi (?:ke-?\s?)?\w+|ed\.\s?\d+)[.,]?\s*", rest, re.I)
+        if m:
+            f["edition"], rest = m[1], rest[m.end():]
+            f["kind"] = "book" if f["kind"] == "article" else f["kind"]
+        if f["kind"] == "article" and not f["volume"] and not f["pages"] and re.search(r":\s?[^\W\d_a-z]", rest):
+            f["kind"] = "book"
+        if f["kind"] == "book":
+            f["container"] = re.sub(r"^vol\. ?\w+[.,]\s*|,?\s*\(?(?:1[6-9]|20)\d{2}.*$", "", rest).strip(" .,;") or None
     f["publisher"] = None
     if f["kind"] == "book" and f["container"]:
         f["publisher"], f["container"] = f["container"], None
@@ -383,8 +456,8 @@ def extract(path, as_list=False):
     """Return {"source","text","body","refs","ref_span","notes","warnings"}."""
     path = pathlib.Path(path)
     ext = path.suffix.lower()
-    text, notes = read_text(path)
-    base = {"source": path.name, "text": text, "body": "", "ref_span": None, "notes": notes,
+    text, notes, fields = read_text(path)
+    base = {"source": path.name, "text": text, "body": "", "ref_span": None, "notes": notes, "fields": fields,
             "warnings": injection_flags(text, path.name)}
     if ext in (".bib", ".ris") or ext == ".json":
         refs = {".bib": from_bibtex, ".ris": from_ris, ".json": from_csljson}[ext](text)
