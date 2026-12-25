@@ -49,14 +49,18 @@ def now():
 
 class Client:
     def __init__(self, cache_dir=None, offline=False, timeout=15, retries=2, max_age_days=30,
-                 transport=None, sleep=time.sleep):
+                 transport=None, sleep=time.sleep, clock=time.monotonic):
         self.cache = pathlib.Path(cache_dir) if cache_dir else None
         if self.cache:
             self.cache.mkdir(parents=True, exist_ok=True)
         self.offline, self.timeout, self.retries, self.max_age = offline, timeout, retries, max_age_days
-        self.transport, self.sleep = transport or _transport, sleep
+        self.transport, self.sleep, self.clock = transport or _transport, sleep, clock
         self.last, self.down, self.pending = {}, {}, []
-        self.strikes, self.gap, self.answered = {}, {}, 0
+        self.strikes, self.gap, self.answered = {}, {}, set()
+
+    def recheck(self):
+        """Allow one quick request to each host that was left alone, except those that a proxy refuses."""
+        self.down = {h: (err, 0 if pause != float("inf") else pause, pause) for h, (err, _, pause) in self.down.items()}
 
     # -- cache ---------------------------------------------------------------
     def _path(self, url):
@@ -109,9 +113,10 @@ class Client:
                 self.pending.append(url)
             raise AccessError(f"{host}: offline, no stored response")
         if host in self.down:
-            err, until = self.down[host]
-            if time.monotonic() < until:
+            err, until, _ = self.down[host]
+            if self.clock() < until:
                 raise AccessError(err)
+        probe = host in self.down  # one quick request, no waiting: is the host back?
         real = url
         if secret_params:
             real += ("&" if "?" in url else "?") + urllib.parse.urlencode(secret_params)
@@ -120,11 +125,11 @@ class Client:
                    "User-Agent": f"citation-validator-prib/{__version__}" + (f" (mailto:{mail})" if mail else ""),
                    **(secret_headers or {})}
         err, refused = "unknown error", False
-        for attempt in range(self.retries + 1):
-            wait = max(HOSTS[host], self.gap.get(host, 0)) - (time.monotonic() - self.last.get(host, -1e9))
+        for attempt in range(1 if probe else self.retries + 1):
+            wait = max(HOSTS[host], self.gap.get(host, 0)) - (self.clock() - self.last.get(host, -1e9))
             if wait > 0:
                 self.sleep(wait)
-            self.last[host] = time.monotonic()
+            self.last[host] = self.clock()
             delay = 1.5 * 2 ** attempt
             try:
                 status, rh, raw = self.transport(real, headers, self.timeout)
@@ -146,7 +151,7 @@ class Client:
                         body = text
                     self.strikes[host] = 0
                     self.down.pop(host, None)
-                    self.answered += 1
+                    self.answered.add(host)
                     return self.store(url, status, body)
                 err = f"{host}: HTTP {status}"
                 if status not in (408, 425, 429, 500, 502, 503, 504):
@@ -156,11 +161,13 @@ class Client:
                 ra = next((v for k, v in rh.items() if k.lower() == "retry-after"), "")
                 if str(ra).isdigit():
                     delay = min(int(ra), 30)
-            if attempt < self.retries:
+            if attempt < self.retries and not probe:
                 self.sleep(delay)
-        # One slow or refused request must not cost the rest of the audit. A host that fails for several requests in a row is
-        # left alone, and tried once more after a pause.
+        # One slow or refused request must not cost the rest of the audit, so a host that has answered before gets several
+        # chances. One that never answered (a service that wants a key) gets one. Then it is left alone, and each failed
+        # check doubles the pause.
         self.strikes[host] = self.strikes.get(host, 0) + 1
-        if refused or self.strikes[host] >= STRIKES:
-            self.down[host] = (err, float("inf") if refused else time.monotonic() + PAUSE)
+        if refused or probe or host not in self.answered or self.strikes[host] >= STRIKES:
+            pause = float("inf") if refused else 2 * self.down[host][2] if probe else PAUSE
+            self.down[host] = (err, self.clock() + pause, pause)
         raise AccessError(err)

@@ -17,8 +17,8 @@ or recommend what to cite. It is useful for:
 - **Lecturers, supervisors and reviewers** who check the references in someone else's thesis, paper or proposal.
 - **Anyone who doubts the sources in AI-generated text** and wants to know whether they exist and say what is claimed.
 
-We have not measured an accuracy percentage. Treat the results as evidence to look at, and open the linked records before you
-accuse anyone of inventing a reference. See [Limits](#limits).
+Treat the results as evidence to look at, and open the linked records before you accuse anyone of inventing a reference.
+See [How far to trust the results](#how-far-to-trust-the-results) and [Limits](#limits).
 
 ## Example
 
@@ -38,6 +38,37 @@ on 25 December 2026 (full report in [`examples/report_en.md`](examples/report_en
 | Indonesian law no. 10/1997 | UNVERIFIABLE | laws are not in these indexes |
 | Dibyo, wrong year and pages | METADATA_MISMATCH | both fields are named, with the recorded values |
 | Parkevich 2018 | VERIFIED, CORRECTED | a correction was published in 2019 |
+
+## How far to trust the results
+
+**VERIFIED can be trusted fairly well. Any other status means "check this by hand", not "this is fake".**
+
+We tested the automatic audit on 130 references with known answers on 25 December 2026 (version `8fbe59e`):
+
+| What was tested | Result | 95% confidence interval |
+|---|---|---|
+| Invented or altered references that passed as VERIFIED | 0 of 60 | 0-6% |
+| VERIFIED results that were correct | 37 of 37 | 91-100% |
+| Invented references that were caught | 25 of 30 (83%) | 66-93% |
+| Altered references where the changed field was named | 24 of 30 (80%) | 63-90% |
+| Retracted papers that were reported | 10 of 10 | 72-100% |
+| Genuine references that came out VERIFIED | 29 of 60 (48%) | 36-61% |
+
+What each status means for you:
+
+| Status | What to do |
+|---|---|
+| VERIFIED | The work exists and its metadata agree. Whether it supports the claim is a separate check. |
+| METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 9 of the 60 genuine references were flagged by mistake, mostly because a journal name was written differently. |
+| NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 3 of the 60 genuine references were. |
+| AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |
+
+- **Indonesian articles without a DOI:** the tool could not tell real ones from invented ones. All five invented Indonesian
+  references came out UNVERIFIABLE, as did four genuine ones. Look these up in GARUDA.
+- **Limits of the test:** the groups are small, and one model (Claude) wrote all the invented references. Claim checking, SciSpace
+  and follow-up by hand were not tested, and OpenAlex and Semantic Scholar refused every request. Your field may give other figures.
+
+Method, reference lists and answer key: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark).
 
 ## Install
 
@@ -146,11 +177,11 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 200 tests, no network
+pip install pytest && python -m pytest tests          # 203 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 200 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 203 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock

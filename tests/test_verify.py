@@ -191,7 +191,7 @@ def test_retry_is_bounded_then_host_is_left_alone():
     for _ in range(6):
         with pytest.raises(AccessError):
             c.get("https://api.crossref.org/works/10.1/x")
-    assert len(w.calls) == 9 and max(naps) <= 30  # three requests of three attempts, then silence
+    assert len(w.calls) == 3 and max(naps) <= 30
 
 
 def test_retry_recovers():
