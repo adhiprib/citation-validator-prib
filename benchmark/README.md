@@ -46,6 +46,49 @@ journal. Frozen before the first run. Version 6e1d197 was sent to the live servi
   here, so this shows no harm but does not measure its benefit.
 - A list of about 48 references took 9 to 16 minutes without API keys.
 
+## References without a DOI: DOAJ and web search (`set3/`), 2026-12-25
+
+Version c0e9bd1 (feature/word-output). 60 new references in APA style without a DOI, all Indonesian: 22 genuine, 8 with one altered field, 30 invented.
+The 30 real articles were drawn at random from the OAI-PMH feeds of 14 university hosts (`collect_oai.py`), not from DOAJ. Frozen before the first run.
+
+| | Indexes without DOAJ | With DOAJ | With web search |
+|---|---|---|---|
+| Invented references VERIFIED | 0 of 30 | 0 of 30 | 0 of 30 (CI 0-11%) |
+| Altered references VERIFIED | 0 of 8 | 0 of 8 | 0 of 8 (CI 0-32%) |
+| Altered field named | 3 of 8 | 3 of 8 | 3 of 8 |
+| Genuine references VERIFIED | 5 of 22 | 7 of 22 (32%, CI 16-53%) | 15 of 22 (68%, CI 47-84%) |
+| Genuine references NOT_FOUND | 2 of 22 | 2 of 22 | 0 of 22 |
+
+- Web search: `references/verification-policy.md`, "Web search", followed by Claude with its own search and page reading tools. The page of the work was
+  found for 29 of the 30 real articles and for none of the 30 invented ones. "With web search" leaves DOAJ out; both together give the same totals (`web_and_doaj`).
+- Five invented references were also given the page of the most similar real article (`web_near.json`). None became VERIFIED.
+- The page tool shortened or paraphrased titles longer than 125 characters. For those pages it was asked again for the title in parts. Three titles (R5, R51, R59)
+  were still incomplete or had labels in them and stayed AMBIGUOUS. With "one part per line, nothing left out, no labels" they were complete, and 18 of 22
+  genuine references became VERIFIED (82%, CI 61-93%; `web_full_titles`). That prompt was written after the first result was seen.
+- The other four: page not found (R33), page shows only the English title (R53, R60), title differs on the page (R50).
+- The 5 altered references that were not named stayed AMBIGUOUS: wrong first author or wrong year, one with a slightly different title.
+- Limits: the searches were done by the Claude that knew the answer key, by a fixed procedure; only Indonesian articles that have a journal website; small groups.
+
+## Titles, journal names, article numbers and event names (`set4/`), 2026-12-25
+
+Version c0e9bd1, 54 references from a new draw (seed 20261228), written by `set4/build.py` with the expected result per group, before the run. Output: `set4/results/`.
+
+| Group | As expected | Otherwise |
+|---|---|---|
+| Cut title, right DOI | 3 of 6 | 1 called another work (record only in Russian); 2 AMBIGUOUS, DOI not at Crossref or DataCite |
+| Cut title, DOI of another work | 5 of 6 | 1 AMBIGUOUS, DOI at mEDRA |
+| Two titles mixed, no DOI | 6 of 6 not VERIFIED | |
+| Halves of a title swapped, no DOI | 6 of 6 not VERIFIED | |
+| Wrong article number | 3 of 6 | **1 VERIFIED**, 2 without a word about the number |
+| Right article number | 5 of 6 VERIFIED | 1 minor author note |
+| Article number written as a page range | 6 of 6 no major mismatch | |
+| Journal name left out | 6 of 6 noted in the format check | `score.py` looks at the findings only and prints 0 |
+| Proceedings paper, wrong event name | 3 of 3 container reported | |
+| Proceedings paper, right event name | 0 of 3 | 3 major mismatches: series name, page notation, author order in the record |
+
+The wrong article numbers passed because "25, 101058" (volume without an issue, then an article number) was not parsed at all and the report did not say so.
+The journal name was also reported missing for three entries whose journal name is printed in Cyrillic or Persian script.
+
 ## Title search in SciSpace for references without a DOI, 2026-12-25
 
 All 55 genuine or invented references of both sets that print no DOI and that 6e1d197 left as NOT_FOUND, UNVERIFIABLE, AMBIGUOUS or

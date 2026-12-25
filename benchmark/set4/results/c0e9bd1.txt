@@ -1,0 +1,64 @@
+no_journal   {'n': 6, 'as expected': 0, 'VERIFIED': 4, 'METADATA_MISMATCH': 2}
+cut_wrong    {'n': 6, 'as expected': 5, 'METADATA_MISMATCH': 5, 'AMBIGUOUS': 1}
+merged       {'n': 6, 'as expected': 6, 'NOT_FOUND': 6}
+swapped      {'n': 6, 'as expected': 6, 'AMBIGUOUS': 6}
+artno        {'n': 6, 'as expected': 5, 'VERIFIED': 5, 'METADATA_MISMATCH': 1}
+cut_right    {'n': 6, 'as expected': 3, 'AMBIGUOUS': 2, 'METADATA_MISMATCH': 4}
+artno_wrong  {'n': 6, 'as expected': 3, 'METADATA_MISMATCH': 5, 'VERIFIED': 1}
+event_right  {'n': 3, 'as expected': 0, 'METADATA_MISMATCH': 3}
+artno_range  {'n': 6, 'as expected': 6, 'VERIFIED': 1, 'METADATA_MISMATCH': 5}
+event_wrong  {'n': 3, 'as expected': 3, 'METADATA_MISMATCH': 3}
+artno | R49 | False | METADATA_MISMATCH | [] | [('authors', 'Lorenzo', 'Drago', 'minor')] | The work exists (by identifier), but these fields differ: authors
+artno_wrong | R15 | False | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, doi, type
+artno_wrong | R32 | False | METADATA_MISMATCH | [] | [('authors', 'Samuli; Henrik; Tiina; Kaisa; Sanna', 'Rinne; Holmberg; Myllymaa; Kontu; Syri', 'minor')] | The work exists (by identifier), but these fields differ: authors
+artno_wrong | R45 | False | METADATA_MISMATCH | [] | [('authors', 'Adam; Jacek', 'Bujarkiewicz; Sztubecki', 'minor')] | The work exists (by identifier), but these fields differ: authors
+cut_right | R8 | False | AMBIGUOUS | ['DOI_NOT_REGISTERED'] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+cut_right | R14 | False | AMBIGUOUS | ['DOI_OTHER_AGENCY'] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+cut_right | R54 | False | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+cut_wrong | R29 | False | AMBIGUOUS | ['DOI_OTHER_AGENCY'] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+event_right | R16 | False | METADATA_MISMATCH | [] | [('authors', 'Jemai; Layeb; Aissaoui; Fatma; Frikha; Bohli; Hamouda', 'Layeb; Aissaoui; Fatma; Frikha; Jemai; Bohli; Hamouda', 'major')] | The title agrees, but the author or year conflicts
+event_right | R27 | False | METADATA_MISMATCH | [] | [('pages', '1–9', 'P.1-P.9', 'major')] | The work exists (by identifier), but these fields differ: pages
+event_right | R33 | False | METADATA_MISMATCH | [] | [('container', 'IFIP International Conference on Advances in Production Management Systems (APMS)', 'IFIP Advances in Information and Communication Technology', 'major')] | The work exists (by identifier), but these fields differ: container
+no_journal | R1 | False | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, volume, pages, doi, type
+no_journal | R5 | False | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, volume, issue, pages, doi, type
+no_journal | R10 | False | METADATA_MISMATCH | [] | [('authors', 'Dheenadhayalan; Rathinam; Rangaiya; Brindha; Umapathi; Irfanul; Natrayan; Abhinav; Asif', 'Sivakumar; Ramasamy; Thiagarajan; Thirumalairaj; Krishnamoorthy; Haque Siddiqui; Lakshmaiya; Kumar; Shah', 'minor'), ('pages', '102822–70', '20240036', 'major')] | The work exists (by identifier), but these fields differ: authors, pages
+no_journal | R34 | False | METADATA_MISMATCH | [] | [('year', 2023, [2022], 'minor')] | The work exists (by identifier), but these fields differ: year
+no_journal | R41 | False | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, volume, issue, pages, doi, type
+no_journal | R50 | False | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, volume, issue, pages, doi, type
+artno | R7 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type
+artno | R11 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type
+artno | R24 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type
+artno | R31 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, doi, type
+artno | R38 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, volume, issue, pages, doi, type
+artno_range | R17 | True | VERIFIED | [] | [] | Found by identifier; fields that agree: title, authors, year, container, volume, doi, type. Not checked, because the record has nothing to compare: pages
+artno_range | R19 | True | METADATA_MISMATCH | [] | [('pages', '1–15', '143', 'minor')] | The work exists (by identifier), but these fields differ: pages
+artno_range | R35 | True | METADATA_MISMATCH | [] | [('pages', '1–15', '5292', 'minor')] | The work exists (by identifier), but these fields differ: pages
+artno_range | R46 | True | METADATA_MISMATCH | [] | [('pages', '1–11', '263', 'minor')] | The work exists (by identifier), but these fields differ: pages
+artno_range | R48 | True | METADATA_MISMATCH | [] | [('pages', '1–11', '427', 'minor')] | The work exists (by identifier), but these fields differ: pages
+artno_range | R53 | True | METADATA_MISMATCH | [] | [('pages', '1–18', '262', 'minor')] | The work exists (by identifier), but these fields differ: pages
+artno_wrong | R12 | True | METADATA_MISMATCH | [] | [('pages', '4932', '4795', 'major')] | The work exists (by identifier), but these fields differ: pages
+artno_wrong | R18 | True | METADATA_MISMATCH | [] | [('pages', '1220', '1083', 'major')] | The work exists (by identifier), but these fields differ: pages
+artno_wrong | R22 | True | METADATA_MISMATCH | [] | [('pages', '1050', '913', 'major')] | The work exists (by identifier), but these fields differ: pages
+cut_right | R20 | True | METADATA_MISMATCH | [] | [('title', 'Radiological protection issues arising during and after', 'Radiological protection issues arising during and after the Fukushima nuclear reactor accident', 'minor'), ('authors', 'González; Akashi; Jr; Chino; Homma; Ishigure; Kai; Kusumi; Lee; Menzel; Niwa; Sakai; Weiss; Yamashita; Yonekura', 'González; Akashi; Boice Jr; Chino; Homma; Ishigure; Kai; Kusumi; Lee; Menzel; Niwa; Sakai; Weiss; Yamashita; Yonekura', 'major')] | The identifier leads to a record whose title differs slightly or continues where the cited one stops
+cut_right | R25 | True | METADATA_MISMATCH | [] | [('title', 'Corrosion Behavior of 1D and 2D', 'Corrosion Behavior of 1D and 2D Polymorphs of Boron Nitride Ceramic', 'minor')] | The identifier leads to a record whose title differs slightly or continues where the cited one stops
+cut_right | R47 | True | METADATA_MISMATCH | [] | [('title', 'A data mining approach for determining biomechanical adaptations in runners', 'A data mining approach for determining biomechanical adaptations in runners who experienced and recovered from patellofemoral pain syndrome', 'minor')] | The identifier leads to a record whose title differs slightly or continues where the cited one stops
+cut_wrong | R2 | True | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+cut_wrong | R21 | True | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+cut_wrong | R23 | True | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+cut_wrong | R28 | True | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+cut_wrong | R42 | True | METADATA_MISMATCH | ['IDENTIFIER_POINTS_TO_OTHER_WORK'] | [] | The identifier leads to a different work, and the cited title was not found (some sources could not be reached)
+event_wrong | R30 | True | METADATA_MISMATCH | [] | [('year', 2019, [2020], 'minor'), ('container', '15th International Conference on Atomic Layer Deposition (ALD', 'Materials Today: Proceedings', 'major')] | The work exists (by identifier), but these fields differ: year, container
+event_wrong | R36 | True | METADATA_MISMATCH | [] | [('container', '5th International Meeting on Wind Turbine Noise', 'Proceedings of the Design Society: International Conference on Engineering Design', 'major'), ('issue', 'ise', '1', 'major')] | The work exists (by identifier), but these fields differ: container, issue
+event_wrong | R40 | True | METADATA_MISMATCH | [] | [('container', '14th SGEM GeoConference on WATER RESOURCES. FOREST, MARINE AND OCEAN ECOSYSTEMS', 'SGEM International Multidisciplinary Scientific GeoConference EXPO Proceedings', 'major')] | The work exists (by identifier), but these fields differ: container
+merged | R3 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search). Not found is not the same as fabricated
+merged | R6 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search). Not found is not the same as fabricated
+merged | R39 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search). Not found is not the same as fabricated
+merged | R43 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search). Not found is not the same as fabricated
+merged | R44 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search), semanticscholar (search). Not found is not the same as fabricated
+merged | R52 | True | NOT_FOUND | [] | [] | No match in: crossref (search), doaj (search), europepmc (search). Not found is not the same as fabricated
+swapped | R4 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+swapped | R9 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+swapped | R13 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+swapped | R26 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+swapped | R37 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand
+swapped | R51 | True | AMBIGUOUS | [] | [] | Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand

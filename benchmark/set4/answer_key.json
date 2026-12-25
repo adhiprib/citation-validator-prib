@@ -1,0 +1,434 @@
+[
+ {
+  "id": "R1",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Power Transformer Vibration Analysis Model Based on Ensemble Learning Algorithm",
+  "source": "https://doaj.org/article/01c66f3a0e214c0abc4b86e83b014ccf",
+  "raw": "Shi, B., Jiang, Y., Xiao, W., Shang, J., Li, M., Li, Z., & Chen, X. (2025). Power Transformer Vibration Analysis Model Based on Ensemble Learning Algorithm. *13*, 37812–37827. https://doi.org/10.1109/ACCESS.2025.3542355"
+ },
+ {
+  "id": "R2",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Elemental composition of atmospheric PM(10) during COVID-19 lockdown and recovery periods in Moscow (April-July 2020)",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37498434/",
+  "raw": "Serdyukova, A. D., Vlasov, D. V., Popovicheva, O. B., Kosheleva, N. E., Chichaeva, M. A., & Kasimov, N. S. (2023). Elemental composition of atmospheric PM(10) during COVID-19 lockdown. *Environmental geochemistry and health*, *45*(11), 7909–7931. https://doi.org/10.1016/j.jma.2023.08.012"
+ },
+ {
+  "id": "R3",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Highly reliable ag nanowire flexible transparent electrode with mechanically welded junctions",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/24789010/",
+  "raw": "Hwang, B., Shin, H. A., Kim, T., Joo, Y. C., & Han, S. M. (2014). Highly reliable ag nanowire flexible transparent by a Ni/N-Heterocyclic Carbene Catalyst System. *Small (Weinheim an der Bergstrasse, Germany)*, *10*(16), 3397–404."
+ },
+ {
+  "id": "R4",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Design and Analysis of a Solar Energy System for a Fruit Harvesting Robot in Pakistan",
+  "source": "https://doaj.org/article/1799ff1399a64b659f38638fc8da2baf",
+  "raw": "Sadaf, Z., & Tauseef, A. (2023). for a Fruit Harvesting Robot in Pakistan Design and Analysis of a Solar Energy System. *Acta Technologica Agriculturae*, *26*(4), 185–193."
+ },
+ {
+  "id": "R5",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Silencing LINC00491 Inhibits Pancreatic Cancer Progression through MiR-188-5p-induced Inhibition of ZFP91",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35399733/",
+  "raw": "Fang, Z., Ruan, B., Zhong, M., Xiong, J., Jiang, Y., & Song, Z. (2022). Silencing LINC00491 Inhibits Pancreatic Cancer Progression through MiR-188-5p-induced Inhibition of ZFP91. *13*(6), 1808–1819. https://doi.org/10.7150/jca.65071"
+ },
+ {
+  "id": "R6",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "A High-Temperature Accelerometer with Excellent Performance Based on the Improved Graphene Aerogel",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37023408/",
+  "raw": "Wang, Z., Zhou, W., Xiao, Z., Yao, Q., Xia, X., Mei, J., Zhang, D., Chen, P., Li, S., Wang, Y., Rao, G., & Xie, S. (2023). A High-Temperature Accelerometer with Excellent Performance Based on Photocatalytic Hydrogen Production of the CdS Composite. *ACS applied materials & interfaces*, *15*(15), 19337–19348."
+ },
+ {
+  "id": "R7",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Precision measurement of neutrino oscillation parameters with KamLAND",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18643415/",
+  "raw": "Abe, S., Ebihara, T., Enomoto, S., Furuno, K., Gando, Y., Ichimura, K., Ikeda, H., Inoue, K., Kibe, Y., Kishimoto, Y., Koga, M., Kozlov, A., Minekawa, Y., Mitsui, T., Nakajima, K., Nakajima, K., Nakamura, K., Nakamura, M., Owada, K., ... Ricol, J. S. (2008). Precision measurement of neutrino oscillation parameters with KamLAND. *Physical review letters*, *100*(22), 221803. https://doi.org/10.1103/PhysRevLett.100.221803"
+ },
+ {
+  "id": "R8",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "An Inverse Approach to Estimate Heat Transfer Coefficients of 122 mm Medium-Range Missile During Correction Engine Operation",
+  "source": "https://doaj.org/article/05dd7b25530044ee89aed8ea6d71a1a3",
+  "raw": "ZMYWACZYK, J., KONIORCZYK, P., PREISKORN, M., & MACHOWSKI, B. (2014). An Inverse Approach to Estimate Heat Transfer Coefficients of. *Problemy Mechatroniki*, *5*(1), 25–40. https://doi.org/10.5604/01.3001.0002.5077"
+ },
+ {
+  "id": "R9",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Selective Oxidation of 5-Hydroxymethylfurfural to 2,5-Diformylfuran by Visible Light-Driven Photocatalysis over In Situ Substrate-Sensitized Titania",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33453092/",
+  "raw": "Khan, A., Goepel, M., Kubas, A., Łomot, D., Lisowski, W., Lisovytskiy, D., Nowicka, A., Colmenares, J. C., & Gläser, R. (2021). Light-Driven Photocatalysis over In Situ Substrate-Sensitized Titania Selective Oxidation of 5-Hydroxymethylfurfural to 2,5-Diformylfuran by Visible. *ChemSusChem*, *14*(5), 1351–1362."
+ },
+ {
+  "id": "R10",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Biosurfactants in biocorrosion and corrosion mitigation of metals: An overview",
+  "source": "https://doaj.org/article/0245738b73b64a80a6b5981e4e9523a4",
+  "raw": "Dheenadhayalan, S., Rathinam, R., Rangaiya, T. Y., Brindha, T., Umapathi, K., Irfanul, H. S. M., Natrayan, L., Abhinav, K., & Asif, S. M. (2024). Biosurfactants in biocorrosion and corrosion mitigation of metals: An overview. *22*(1), 102822–70. https://doi.org/10.1515/chem-2024-0036"
+ },
+ {
+  "id": "R11",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Aboveground Biomass, Carbon Sequestration, and Yield of Pyrus pyrifolia under the Management of Organic Residues in the Subtropical Ecosystem of Southern Brazil",
+  "source": "https://doaj.org/article/000d5fa9d72c41f6bca9f04c69f51e40",
+  "raw": "Silva, L. J. R. D., Souza, T., Laurindo, L. K., Nascimento, G. D. S., Lucena, E. O. D., & Freitas, H. (2022). Aboveground Biomass, Carbon Sequestration, and Yield of Pyrus pyrifolia under the Management of Organic Residues in the Subtropical Ecosystem of Southern Brazil. *Agronomy*, *12*(2), 231. https://doi.org/10.3390/agronomy12020231"
+ },
+ {
+  "id": "R12",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Radionuclide uptake by colloidal and particulate humic acids obtained from 14 soils collected worldwide",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29556085/",
+  "raw": "Lin, P., Xu, C., Xing, W., Sun, L., Kaplan, D. I., Fujitake, N., Yeager, C. M., Schwehr, K. A., & Santschi, P. H. (2018). Radionuclide uptake by colloidal and particulate humic acids obtained from 14 soils collected worldwide. *Scientific reports*, *8*(1), 4932. https://doi.org/10.1038/s41598-018-23270-0"
+ },
+ {
+  "id": "R13",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Utilizing Simulation-Based Training to Increase Preeclampsia Recognition in Undiagnosed Patients",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37974665/",
+  "raw": "Furr, S., Martin, D. R., Schmaldinst, K., & Daugherty, L. (2023). Recognition in Undiagnosed Patients Utilizing Simulation-Based Training to Increase Preeclampsia. *The Journal of perinatal education*, *32*(4), 213–218."
+ },
+ {
+  "id": "R14",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "Rhizosphere effects of moso bamboo and dominant tree species of secondary broadleaved forest on soil organic carbon mineralization",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37899102/",
+  "raw": "Xu, X. C., Zhang, Q. Q., Teng, Q. M., Zhao, M. S., & Li, Y. C. (2023). Rhizosphere effects of moso bamboo and dominant tree species of. *Ying yong sheng tai xue bao = The journal of applied ecology*, *34*(9), 2374–2382. https://doi.org/10.13287/j.1001-9332.202309.010"
+ },
+ {
+  "id": "R15",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Designing sustainable supply chain metrics for the Indonesian fashion industry: A DEMATEL-Based ANP approach",
+  "source": "https://doaj.org/article/06b3d4c9159948d385f493e75e413f9b",
+  "raw": "Nisrina, N., Ardi, R., & Tjahjono, B. (2025). Designing sustainable supply chain metrics for the Indonesian fashion industry: A DEMATEL-Based ANP approach. *Cleaner Engineering and Technology*, *25*, 101058. https://doi.org/10.1016/j.clet.2025.100921"
+ },
+ {
+  "id": "R16",
+  "group": "event_right",
+  "expect": "genuine proceedings paper: VERIFIED or minor",
+  "title": "Efficiency Analysis to evaluate a Breast Cancer Screening Campaign: A Case Study from Tunisia",
+  "source": "https://hal.science/hal-03558839v1",
+  "raw": "Jemai, Z., Layeb, S. B., Aissaoui, N. O., Fatma, N. B., Frikha, M., Bohli, N., & Hamouda, C. (2020). Efficiency Analysis to evaluate a Breast Cancer Screening Campaign: A Case Study from Tunisia. *2020 International Conference on Decision Aid Sciences and Application (DASA)*, 412–414. https://doi.org/10.1109/DASA51403.2020.9317283"
+ },
+ {
+  "id": "R17",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "The use of platelet-rich plasma therapy in treating tennis elbow: A critical review of randomised control trials",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35990997/",
+  "raw": "Wong, J. R. Y., Toth, E., Rajesparan, K., & Rashid, A. (2022). The use of platelet-rich plasma therapy in treating tennis elbow: A critical review of randomised control trials. *Journal of clinical orthopaedics and trauma*, *32*, 1–12. https://doi.org/10.1016/j.jcot.2022.101965"
+ },
+ {
+  "id": "R18",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Ultrafast infrared nano-imaging of far-from-equilibrium carrier and vibrational dynamics",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35228517/",
+  "raw": "Nishida, J., Johnson, S. C., Chang, P. T. S., Wharton, D. M., Dönges, S. A., Khatib, O., & Raschke, M. B. (2022). Ultrafast infrared nano-imaging of far-from-equilibrium carrier and vibrational dynamics. *Nature communications*, *13*(1), 1220. https://doi.org/10.1038/s41467-022-28224-9"
+ },
+ {
+  "id": "R19",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "Academic Performance in Nursing Education Through Digital Competencies and AI Integration: A Systematic Review",
+  "source": "https://doaj.org/article/278adeedf468452c83925735d1b63c27",
+  "raw": "Espina-Romero, L., Olmedo, J. I., Ochoa-Díaz, A., Janbeih, O. E. K., Jimenez, K. R., & Hinope, H. B. (2026). Academic Performance in Nursing Education Through Digital Competencies and AI Integration: A Systematic Review. *Encyclopedia*, *6*(7), 1–15. https://doi.org/10.3390/encyclopedia6070143"
+ },
+ {
+  "id": "R20",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "Radiological protection issues arising during and after the Fukushima nuclear reactor accident",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/23803462/",
+  "raw": "González, A. J., Akashi, M., Jr, B. J., Chino, M., Homma, T., Ishigure, N., Kai, M., Kusumi, S., Lee, J. K., Menzel, H. G., Niwa, O., Sakai, K., Weiss, W., Yamashita, S., & Yonekura, Y. (2013). Radiological protection issues arising during and after. *Journal of radiological protection : official journal of the Society for Radiological Protection*, *33*(3), 497–571. https://doi.org/10.1088/0952-4746/33/3/497"
+ },
+ {
+  "id": "R21",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Texts, Practice and Practitioners: Computational Cultures at Work in Early Modern South India",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36442859/",
+  "raw": "Senthil Babu, D. (2022). Texts, Practice and Practitioners: Computational Cultures at. *Berichte zur Wissenschaftsgeschichte*, *45*(4), 561–580. https://doi.org/10.1364/AO.505697"
+ },
+ {
+  "id": "R22",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Study on the Relationship between Root Metal Flow Behavior and Root Flaw Formation of a 2024 Aluminum Alloy Joint in Friction Stir Welding by a Multiphysics Field Model",
+  "source": "https://doaj.org/article/008e76c3eaac4ef0ac96e95fa76caa75",
+  "raw": "Luo, J., Wang, J., Lin, H., Yuan, L., Gao, J., & Geng, H. (2020). Study on the Relationship between Root Metal Flow Behavior and Root Flaw Formation of a 2024 Aluminum Alloy Joint in Friction Stir Welding by a Multiphysics Field Model. *Metals*, *10*(7), 1050. https://doi.org/10.3390/met10070913"
+ },
+ {
+  "id": "R23",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Tracking Temporal and Spatial Changes in Underground Water Quality for Potable and Agricultural Purposes (Case Study: Yazd, Ardakan Plain)",
+  "source": "https://doaj.org/article/03f4f6f1452041f6854bc00107562a92",
+  "raw": "Abad, J. R. S., گر, ا. ن., Zehtabian, G., & غلامی, ح. (2017). Tracking Temporal and Spatial Changes in Underground Water Quality for. *مدیریت بیابان*, *5*(9), 107–119. https://doi.org/10.1088/1748-9326/abecbe"
+ },
+ {
+  "id": "R24",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Improving Anti-Corrosion Property of Aluminium Alloy by Fabrication MAO Coating via Mixing Titanium Potassium Oxalate into Electrolyte",
+  "source": "https://doaj.org/article/02b7e53291b14e2a9c5a2c369f1d9551",
+  "raw": "Song, W., Xing, Y., & Song, Z. (2025). Improving Anti-Corrosion Property of Aluminium Alloy by Fabrication MAO Coating via Mixing Titanium Potassium Oxalate into Electrolyte. *Molecules*, *30*(1), 153. https://doi.org/10.3390/molecules30010153"
+ },
+ {
+  "id": "R25",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "Corrosion Behavior of 1D and 2D Polymorphs of Boron Nitride Ceramic",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36713692/",
+  "raw": "Thomas, T., & Agarwal, A. (2023). Corrosion Behavior of 1D and 2D. *ACS omega*, *8*(3), 3184–3189. https://doi.org/10.1021/acsomega.2c06477"
+ },
+ {
+  "id": "R26",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Groundwater contamination, fate, and transport of fluoride and nitrate in Western Jilin, China: Implications for water quality and health risks",
+  "source": "https://doaj.org/article/04819c9e26004a7f8202301cd4ee9484",
+  "raw": "Baloch, M. Y. J., Zhang, W., Chai, J., Shoumik, B. A. A., Tariq, A., Iqbal, J., Talpur, S. A., Hussain, S., & Khan, Z. (2025). Jilin, China: Implications for water quality and health risks Groundwater contamination, fate, and transport of fluoride and nitrate in Western. *Environmental Chemistry and Ecotoxicology*, *7*, 1189–1202."
+ },
+ {
+  "id": "R27",
+  "group": "event_right",
+  "expect": "genuine proceedings paper: VERIFIED or minor",
+  "title": "Wireless Motor Vibration Monitoring with MEMS Accelerometers",
+  "source": "https://ut-toulouseinp.hal.science/hal-04754753v1",
+  "raw": "Vuong, T., Helal, I. A., David, J., & Pietrzak-David, M. (2019). Wireless Motor Vibration Monitoring with MEMS Accelerometers. *2019 21st European Conference on Power Electronics and Applications (EPE '19 ECCE Europe)*, 1–9. https://doi.org/10.23919/EPE.2019.8914948"
+ },
+ {
+  "id": "R28",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Engineering biology approaches for food and nutrient production by cyanobacteria",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33129046/",
+  "raw": "Liu, D., Liberton, M., Hendry, J. I., Aminian-Dehkordi, J., Maranas, C. D., & Pakrasi, H. B. (2021). Engineering biology approaches for food and. *Current opinion in biotechnology*, *67*, 1–6. https://doi.org/10.3390/en7127857"
+ },
+ {
+  "id": "R29",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Effect of tin spectral filtration on organ and effective dose in CT colonography and CT lung cancer screening",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37962008/",
+  "raw": "Fong, G., Herts, B., Primak, A., Segars, P., & Li, X. (2024). Effect of tin spectral filtration on organ and effective dose. *Medical physics*, *51*(1), 103–112. https://doi.org/10.22075/jme.2017.1587"
+ },
+ {
+  "id": "R30",
+  "group": "event_wrong",
+  "expect": "proceedings paper under the name of another real event: container reported",
+  "title": "Modal analysis for optimal design of offshore wind turbine blades",
+  "source": "https://ensta.hal.science/hal-02995520v1",
+  "raw": "Boudounit, H., Tarfaoui, M., & Saifaoui, D. (2019). Modal analysis for optimal design of offshore wind turbine blades. *15th International Conference on Atomic Layer Deposition (ALD 2015)*, 998–1004. https://doi.org/10.1016/j.matpr.2020.04.373"
+ },
+ {
+  "id": "R31",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Suitability of (210)Pb(ex), (137)Cs and (239+240)Pu as soil erosion tracers in western Kenya",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37951040/",
+  "raw": "Dowell, S. M., Humphrey, O. S., Gowing, C. J. B., Barlow, T. S., Chenery, S. R., Isaboke, J., Blake, W. H., Osano, O., & Watts, M. J. (2024). Suitability of (210)Pb(ex), (137)Cs and (239+240)Pu as soil erosion tracers in western Kenya. *Journal of environmental radioactivity*, *271*, 107327. https://doi.org/10.1016/j.jenvrad.2023.107327"
+ },
+ {
+  "id": "R32",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Wood chip drying in connection with combined heat and power or solar energy in Finland",
+  "source": "https://doaj.org/article/164056cd0a0b4afd94d070b480a6c319",
+  "raw": "Samuli, R., Henrik, H., Tiina, M., Kaisa, K., & Sanna, S. (2014). Wood chip drying in connection with combined heat and power or solar energy in Finland. *EPJ Web of Conferences*, *79*, 3145. https://doi.org/10.1051/epjconf/20137903008"
+ },
+ {
+  "id": "R33",
+  "group": "event_right",
+  "expect": "genuine proceedings paper: VERIFIED or minor",
+  "title": "Supply Chain Management by Blockchain",
+  "source": "https://inria.hal.science/hal-04022117v1",
+  "raw": "Genta, G., Villa, A., & Perrone, G. P. (2021). Supply Chain Management by Blockchain. *IFIP International Conference on Advances in Production Management Systems (APMS)*, 480–488. https://doi.org/10.1007/978-3-030-85906-0_53"
+ },
+ {
+  "id": "R34",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Identifying the pathways through digital transformation to achieve supply chain resilience: an fsQCA approach",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36087176/",
+  "raw": "Yin, W. (2023). Identifying the pathways through digital transformation to achieve supply chain resilience: an fsQCA approach. *30*(4), 10867–10879. https://doi.org/10.1007/s11356-022-22917-w"
+ },
+ {
+  "id": "R35",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "Comparative Performance and Edge Deployment of Quantized YOLO Architectures for Wind Turbine Defect Detection",
+  "source": "https://doaj.org/article/09ccbb1247f4496cb0a30d78a9e2e314",
+  "raw": "Stopel, M., Smyk, E., & Radtke, K. (2026). Comparative Performance and Edge Deployment of Quantized YOLO Architectures for Wind Turbine Defect Detection. *Energies*, *19*(21), 1–15. https://doi.org/10.3390/en19215292"
+ },
+ {
+  "id": "R36",
+  "group": "event_wrong",
+  "expect": "proceedings paper under the name of another real event: container reported",
+  "title": "Eco-Innovation in Biomass Research Projects",
+  "source": "https://hal.science/hal-02285623v1",
+  "raw": "Bris, G. Y., Treves, V., Meynard, J., & Cerf, M. (2019). Eco-Innovation in Biomass Research Projects. *5th International Meeting on Wind Turbine Noise*, 3281–3290. https://doi.org/10.1017/dsi.2019.335"
+ },
+ {
+  "id": "R37",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Pulmonary exposure to metal fume particulate matter cause sleep disturbances in shipyard welders",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28988870/",
+  "raw": "Chuang, H. C., Su, T. Y., Chuang, K. J., Hsiao, T. C., Lin, H. L., Hsu, Y. T., Pan, C. H., Lee, K. Y., Ho, S. C., & Lai, C. H. (2018). cause sleep disturbances in shipyard welders Pulmonary exposure to metal fume particulate matter. *Environmental pollution (Barking, Essex : 1987)*, *232*, 523–532."
+ },
+ {
+  "id": "R38",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Determination of Ambient Air Vaporizers’ Performance Based on a Study on Heat Transfer in Longitudinal Finned Tubes",
+  "source": "https://doaj.org/article/05881d77a76d477e99086febceadb97c",
+  "raw": "Lisowski, F., & Lisowski, E. (2024). Determination of Ambient Air Vaporizers’ Performance Based on a Study on Heat Transfer in Longitudinal Finned Tubes. *Energies*, *17*(14), 3579. https://doi.org/10.3390/en17143579"
+ },
+ {
+  "id": "R39",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "A dual-track machine learning framework for andesite tectonic environment identification: ensemble learning and few-shot learning",
+  "source": "https://doaj.org/article/00a3c2099026470e88a593c9a61994d2",
+  "raw": "Li, P., He, H., Gu, F., Zhu, X., Wang, Z., Han, S., He, Y., Li, X., & Zhang, H. (2026). A dual-track machine learning framework for andesite tectonic Executive: Intention to lead. *Big Earth Data*, *10*(2), 1173–1200."
+ },
+ {
+  "id": "R40",
+  "group": "event_wrong",
+  "expect": "proceedings paper under the name of another real event: container reported",
+  "title": "MACHINE LEARNING SOLUTION FOR IOT BIG DATA",
+  "source": "https://hal.science/hal-05808394v1",
+  "raw": "Dineva, K., & Atanasova, T. (2020). MACHINE LEARNING SOLUTION FOR IOT BIG DATA. *14th SGEM GeoConference on WATER RESOURCES. FOREST, MARINE AND OCEAN ECOSYSTEMS*, 207–214. https://doi.org/10.5593/sgem2020/2.1/s07.027"
+ },
+ {
+  "id": "R41",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Efficient evolution of human antibodies from general protein language models",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37095349/",
+  "raw": "Hie, B. L., Shanker, V. R., Xu, D., Bruun, T. U. J., Weidenbacher, P. A., Tang, S., Wu, W., Pak, J. E., & Kim, P. S. (2024). Efficient evolution of human antibodies from general protein language models. *42*(2), 275–283. https://doi.org/10.1038/s41587-023-01763-2"
+ },
+ {
+  "id": "R42",
+  "group": "cut_wrong",
+  "expect": "cut title under the DOI of another work: DOI reported",
+  "title": "Fault diagnosis of wind turbine bearing based on stochastic subspace identification and multi-kernel support vector machine",
+  "source": "https://doaj.org/article/09cd0b25af0643b28a134144d31f5f80",
+  "raw": "ZHAO, H., GAO, Y., LIU, H., & LI, L. (2018). Fault diagnosis of wind turbine bearing based on stochastic. *Journal of Modern Power Systems and Clean Energy*, *7*(2), 350–356. https://doi.org/10.1097/NNE.0000000000000730"
+ },
+ {
+  "id": "R43",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Sulphate Removal from Water by Carbon Residue from Biomass Gasification: Effect of Chemical Modification Methods on Sulphate Removal Efficiency",
+  "source": "https://doaj.org/article/008ada921b084197b7760630c95c129b",
+  "raw": "Runtti, H., Tuomikoski, S., Kangas, T., Kuokkanen, T., Rämö, J., & Lassi, U. (2016). Sulphate Removal from Water by Carbon Residue from Biomass Gasification Tritiated Water (HTO) Vapor in Indoor Air of a Nuclear Facility. *BioResources*, *11*(2), 3136–3152."
+ },
+ {
+  "id": "R44",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Brassica carinata biomass, yield, and seed chemical composition response to nitrogen rates and timing on southern Coastal Plain soils in the United States",
+  "source": "https://doaj.org/article/000ce89570e940eaa59a3aac7ac5951f",
+  "raw": "Bashyal, M., Mulvaney, M. J., Lee, D., Wilson, C., Iboyi, J. E., Leon, R. G., Landry, G. M., & Boote, K. J. (2021). Brassica carinata biomass, yield, and seed chemical composition response to nitrogen rates and Education in Italian Nursing Education System: A Cross-Sectional Study. *GCB Bioenergy*, *13*(8), 1275–1289."
+ },
+ {
+  "id": "R45",
+  "group": "artno_wrong",
+  "expect": "wrong article number: pages reported",
+  "title": "Possibilities for using solar energy to fulfil the energy needs of buildings in the city centre",
+  "source": "https://doaj.org/article/13f30818523d4d4aaf161040fea73717",
+  "raw": "Adam, B., & Jacek, S. (2018). Possibilities for using solar energy to fulfil the energy needs of buildings in the city centre. *E3S Web of Conferences*, *45*, 150. https://doi.org/10.1051/e3sconf/20184500013"
+ },
+ {
+  "id": "R46",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "Leveraging Lyophilization Modeling for Reliable Development, Scale-up and Technology Transfer",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31338714/",
+  "raw": "Zhou, D., Shang, S., Tharp, T., Jameel, F., Sinha, K., & Nere, N. K. (2019). Leveraging Lyophilization Modeling for Reliable Development, Scale-up and Technology Transfer. *AAPS PharmSciTech*, *20*(7), 1–11. https://doi.org/10.1208/s12249-019-1478-9"
+ },
+ {
+  "id": "R47",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "A data mining approach for determining biomechanical adaptations in runners who experienced and recovered from patellofemoral pain syndrome",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38303115/",
+  "raw": "Brancati, R. J., Hamill, J., Jewell, C., & Boyer, K. A. (2023). A data mining approach for determining biomechanical adaptations in runners. *Journal of sports sciences*, *41*(22), 1971–1982. https://doi.org/10.1080/02640414.2024.2308419"
+ },
+ {
+  "id": "R48",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "Research on Friction Performance of Friction Stir Welding Tools Based on Non-Smooth Structure",
+  "source": "https://doaj.org/article/000e21508e974a55b6db0e721b9a0ce8",
+  "raw": "Li, Y., Huangfu, Y., Feng, J., Tian, L., & Ren, L. (2024). Research on Friction Performance of Friction Stir Welding Tools Based on Non-Smooth Structure. *Biomimetics*, *9*(7), 1–11. https://doi.org/10.3390/biomimetics9070427"
+ },
+ {
+  "id": "R49",
+  "group": "artno",
+  "expect": "genuine with an article number: VERIFIED",
+  "title": "Chloramphenicol Resurrected: A Journey from Antibiotic Resistance in Eye Infections to Biofilm and Ocular Microbiota",
+  "source": "https://doaj.org/article/0676164210ec48cea118902d680f331e",
+  "raw": "Lorenzo, D. (2019). Chloramphenicol Resurrected: A Journey from Antibiotic Resistance in Eye Infections to Biofilm and Ocular Microbiota. *Microorganisms*, *7*(9), 278. https://doi.org/10.3390/microorganisms7090278"
+ },
+ {
+  "id": "R50",
+  "group": "no_journal",
+  "expect": "journal name left out, everything else right: the missing name reported, DOI not called another work's",
+  "title": "Thickness dependence of ice removal stress for a polydimethylsiloxane nanocomposite: Sylgard 184",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25299447/",
+  "raw": "Wang, C., Fuller, T., Zhang, W., & Wynne, K. J. (2014). Thickness dependence of ice removal stress for a polydimethylsiloxane nanocomposite: Sylgard 184. *30*(43), 12819–26. https://doi.org/10.1021/la5030444"
+ },
+ {
+  "id": "R51",
+  "group": "swapped",
+  "expect": "halves of the title in reverse order, no DOI: not VERIFIED",
+  "title": "Intraspecific trait variation and reversals of trait strategies across key climate gradients in native Hawaiian plants and non-native invaders",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32211761/",
+  "raw": "Westerband, A. C., Knight, T. M., & Barton, K. E. (2021). climate gradients in native Hawaiian plants and non-native invaders Intraspecific trait variation and reversals of trait strategies across key. *Annals of botany*, *127*(4), 553–564."
+ },
+ {
+  "id": "R52",
+  "group": "merged",
+  "expect": "first half of one title and second half of another, no DOI: not VERIFIED",
+  "title": "Application of magnetic‑pulse treatment in electrode arc welding of AD1N alloy",
+  "source": "https://doaj.org/article/00c3e24e46c24f838ea9e18eb44b4f73",
+  "raw": "Nikitin, K. V., Zhatkin, S. S., Chernikov, D. G., Skoroumov, A. K., Dunaev, D. A., & Novikov, V. A. (2023). Application of magnetic‑pulse treatment in electrode 'moderate risk' genetic results in a population breast cancer screening trial. *Литьë и металлургия*, *0*(4), 101–108."
+ },
+ {
+  "id": "R53",
+  "group": "artno_range",
+  "expect": "genuine article number written as a page range 1-n: no major mismatch and not another work",
+  "title": "Plasma Lipid Profile Reveals Plasmalogens as Potential Biomarkers for Colon Cancer Screening",
+  "source": "https://doaj.org/article/04316a38bf95483faf7278e36976767d",
+  "raw": "Fernandes, A. M. A. P., Messias, M. C. F., Duarte, G. H. B., Santis, G. K. D. D., Mecatti, G. C., Porcari, A. M., Murgu, M., Simionato, A. V. C., Rocha, T., Martinez, C. A. R., & Carvalho, P. O. (2020). Plasma Lipid Profile Reveals Plasmalogens as Potential Biomarkers for Colon Cancer Screening. *Metabolites*, *10*(6), 1–18. https://doi.org/10.3390/metabo10060262"
+ },
+ {
+  "id": "R54",
+  "group": "cut_right",
+  "expect": "cut title, everything else right: title reported, DOI not called another work's",
+  "title": "METHODOLOGY OF COST CENTER MANAGEMENT CONTROL (THE CASE OF A PRECAST CONCRETE PLANT)",
+  "source": "https://doaj.org/article/0163e00e130c4b75860ca6bde9b6240b",
+  "raw": "Chernykh, I. N. (2016). METHODOLOGY OF COST CENTER MANAGEMENT CONTROL (THE. *Российский технологический журнал*, *4*(5), 74–88. https://doi.org/10.32362/2500-316X-2016-4-5-74-88"
+ }
+]
