@@ -43,20 +43,24 @@ jawaban layanan yang direkam pada 25 Desember 2026 (laporan lengkap: [`examples/
 
 **Status VERIFIED cukup bisa dipercaya. Status lain berarti "periksa dengan tangan", bukan "palsu".**
 
-Kami menguji audit otomatisnya pada 145 referensi yang jawabannya sudah diketahui, 25 Desember 2026, dengan commit `11456c6`, sesaat
-sebelum versi 1.1.0. Referensi ini belum pernah dipakai untuk memperbaiki kodenya:
+Kami menguji audit otomatisnya pada 145 referensi yang jawabannya sudah diketahui, 25 Desember 2026, dengan versi 1.1.0
+yang sudah dirilis. Referensi ini belum pernah dipakai untuk memperbaiki kodenya:
 
 | Yang diuji | Hasil | Rentang keyakinan 95% |
 |---|---|---|
-| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 0 dari 75 | 0-5% |
-| Hasil VERIFIED yang memang benar | 56 dari 56 | 94-100% |
+| Referensi karangan atau yang datanya diubah, tetapi lolos sebagai VERIFIED | 0 dari 73 | 0-5% |
+| Hasil VERIFIED yang memang benar | 57 dari 57 | 94-100% |
 | Referensi karangan yang tertangkap | 25 dari 30 (83%) | 66-93% |
-| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 40 dari 45 (89%) | 77-95% |
+| Referensi yang datanya diubah, dan isian yang salah disebut dengan tepat | 36 dari 43 (84%) | 70-92% |
 | Artikel yang diretraksi dan dilaporkan | 10 dari 10 | 72-100% |
-| Referensi asli yang langsung VERIFIED | 46 dari 60 (77%) | 65-86% |
+| Referensi asli yang langsung VERIFIED | 49 dari 60 (82%) | 70-89% |
 
-**Angka 0 dari 75 bukan jaminan.** Dalam uji kedua dengan 35 referensi salah yang sengaja dibuat sulit, 9 lolos sebagai VERIFIED: nomor
-artikel yang salah, nama konferensi yang salah, dan jurnal yang di catatan sumber ditulis dalam aksara lain. Pada kesembilannya, laporan
+Dua referensi yang seharusnya diubah ternyata lolos sebagai VERIFIED. Setelah dibaca, semua isiannya masih benar karena skrip pembuat
+soal kami gagal mengubahnya, sehingga keduanya dikeluarkan setelah pengujian. Karena itu tabel menyebut 73 dan 43, bukan 75 dan 45.
+Alasannya tercatat di folder benchmark.
+
+**Angka 0 dari 73 bukan jaminan.** Dalam uji kedua dengan 35 referensi salah yang sengaja dibuat sulit, 9 lolos sebagai VERIFIED: 6
+dengan jurnal yang salah dan nama jurnalnya di catatan sumber ditulis dalam aksara lain, serta 3 dengan nama konferensi yang salah. Pada kesembilannya, laporan
 menyebut isian yang salah itu sebagai "tidak bisa dipastikan dari catatan sumber". Jadi, baca juga keterangan itu, bukan hanya statusnya.
 
 Arti tiap status bagi Anda:
@@ -64,8 +68,8 @@ Arti tiap status bagi Anda:
 | Status | Yang perlu dilakukan |
 |---|---|
 | VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan. Laporan menyebutnya "tidak bisa dipastikan dari catatan sumber", jadi lihat sendiri isian itu. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
-| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 6 dari 60 referensi asli ditandai keliru. Lima di antaranya punya sebab yang sama, dan sebab itu sudah diperbaiki. |
-| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 2 dari 60 referensi asli dalam pengujian. |
+| METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 2 dari 60 referensi asli ditandai keliru. Makalah konferensi lebih sering keliru: pada uji yang lebih sulit, 5 dari 9 makalah asli dari seri prosiding ikut ditandai. |
+| NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 3 dari 60 referensi asli dalam pengujian. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |
 
 - **Artikel Indonesia tanpa DOI:** indeks saja sering tidak cukup. Dalam uji terpisah pada 60 referensi, 7 dari 22 referensi asli menjadi
@@ -73,7 +77,7 @@ Arti tiap status bagi Anda:
   yang datanya diubah ikut lolos. Tanpa pencarian web, kebanyakan tetap belum bisa dipastikan. Periksa yang seperti itu di GARUDA.
 - **Batas pengujian:** jumlah sampelnya kecil dan semua referensi karangan ditulis oleh satu model (Claude). Pemeriksaan klaim, SciSpace,
   dan pengecekan lanjutan dengan tangan tidak termasuk uji utama. Tanpa kunci, OpenAlex dan Semantic Scholar menolak banyak permintaan. Hasil di bidang Anda bisa berbeda.
-- **Lama audit:** sekitar 48 referensi memerlukan 9 sampai 16 menit tanpa kunci API.
+- **Lama audit:** sekitar 48 referensi memerlukan 3 sampai 16 menit tanpa kunci API, tergantung kecepatan sumber menjawab.
 
 Cara uji, daftar referensi, dan kunci jawaban: [`benchmark/`](https://github.com/adhiprib/citation-validator-prib/tree/benchmark/accuracy/benchmark) (bahasa Inggris).
 
