@@ -1,5 +1,6 @@
 """The audit in plain sentences, sorted into: fix, check, fine. Shared by the Word report and the comments in the manuscript."""
 
+from .common import title_relation
 from .verify import missing_container
 
 FIELD = {"id": dict(title="Judul", authors="Penulis", year="Tahun", container="Nama jurnal atau penerbitan", volume="Volume", issue="Nomor", pages="Halaman", doi="DOI", type="Jenis dokumen"),
@@ -21,6 +22,8 @@ S = {
         "CANDIDATE_HAS_NOTICE": ("check", "Mungkin sudah ditarik", "Ada karya yang mirip dan sudah ditarik atau diberi pernyataan kekhawatiran. Belum pasti karya yang sama.", "Pastikan dulu karya mana yang dimaksud."),
         "MINOR": ("check", "Beda kecil dengan sumber", "{field}: tertulis {cited}, di sumber {found}.", "Bandingkan dengan artikel aslinya. Catatan di sumber bisa juga yang kurang lengkap."),
         "NO_JOURNAL": ("check", "Nama jurnal tidak tertulis", "Nama jurnal tidak terbaca di entri ini. Di sumber: {found}.", "Tambahkan nama jurnalnya bila memang belum ada."),
+        "NO_JOURNAL_BARE": ("check", "Nama jurnal tidak tertulis", "Nama jurnal atau prosiding tidak terbaca di entri ini.", "Tambahkan bila memang belum ada."),
+        "TITLE_CUT": ("fix", "Judul terpotong", "Judulnya terpotong. DOI-nya cocok, judul lengkapnya: “{found}”.", "Lengkapi judulnya."),
         "AMBIGUOUS": ("check", "Belum pasti karya yang mana", "Ada karya yang mirip, tetapi belum pasti sama.{candidate}", "Tambahkan DOI atau ISBN bila ada."),
         "NOT_FOUND": ("check", "Tidak ditemukan", "Tidak ditemukan di indeks yang dicari. Ini belum tentu karangan.", "Minta salinan artikel atau tautannya dari penulis."),
         "UNVERIFIABLE": ("check", "Belum bisa dipastikan", "Tidak ada di indeks yang dicari. Ini belum tentu salah.", "Minta salinan atau tautannya dari penulis."),
@@ -49,6 +52,8 @@ S = {
         "CANDIDATE_HAS_NOTICE": ("check", "Possibly retracted", "A similar work was retracted or carries an expression of concern. It is not certain that it is the same work.", "First settle which work is meant."),
         "MINOR": ("check", "Small differences from the source", "{field}: cited as {cited}, on record {found}.", "Compare with the article itself. The record may also be incomplete."),
         "NO_JOURNAL": ("check", "No journal name", "No journal name could be read in this entry. On record: {found}.", "Add the journal if it is missing."),
+        "NO_JOURNAL_BARE": ("check", "No journal name", "No journal or proceedings name could be read in this entry.", "Add it if it is missing."),
+        "TITLE_CUT": ("fix", "Title cut short", "The title is cut short. The DOI is right, and the full title is: “{found}”.", "Complete the title."),
         "AMBIGUOUS": ("check", "Not certain which work is meant", "Similar works exist, but none is certain to be the same.{candidate}", "Add a DOI or ISBN if there is one."),
         "NOT_FOUND": ("check", "Not found", "Not found in the indexes that were searched. That does not prove that it is invented.", "Ask the author for a copy or a link."),
         "UNVERIFIABLE": ("check", "Could not be confirmed", "Not in the indexes that were searched. That does not make it wrong.", "Ask the author for a copy or a link."),
@@ -76,6 +81,7 @@ def problems(audit, lang):
     s, res = S[lang], audit["results"]
     numeric = any(c["system"] == "numeric" for c in audit["citations"]) or any(x.get("label") for x in res)
     names = {x["id"]: f"[{x.get('label') or i}]" if numeric else x["id"] for i, x in enumerate(res, 1)}
+    bare = {f["ref"] for f in audit.get("format", []) if f["code"] == "NO_CONTAINER"}
     refs, cites, general = {x["id"]: [] for x in res}, {}, []
 
     def make(kind, url=None, **k):
@@ -103,11 +109,16 @@ def problems(audit, lang):
         for m in x["mismatches"]:
             if m["field"] == "doi" and "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes:
                 continue
+            if m["field"] == "title" and x["record"].get("doi") == x["cited"].get("doi") is not None and title_relation(m["cited"], m["recorded"]) == "truncated":
+                add("TITLE_CUT", url, found=short(m["recorded"]))
+                continue
             hard = m["result"] == "major" and not (soft and m["field"] == "title")
             add("MISMATCH" if hard else "MINOR", url, field=FIELD[lang][m["field"]], cited=short(m["cited"]), found=short(m["recorded"]))
         journal = missing_container(x["raw"], x)
         if journal:
             add("NO_JOURNAL", url, found=short(journal))
+        elif x["id"] in bare:
+            add("NO_JOURNAL_BARE")
         if x["status"] in ("AMBIGUOUS", "NOT_FOUND", "UNVERIFIABLE", "ACCESS_ERROR"):
             c = (x["candidates"] or [None])[0] if x["status"] == "AMBIGUOUS" else None
             add(x["status"], ("https://doi.org/" + c["doi"] if c["doi"] else c["evidence_url"]) if c else None, candidate=s["candidate"].format(t=short(c["title"])) if c else "")

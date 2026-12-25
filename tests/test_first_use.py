@@ -87,7 +87,8 @@ def test_cut_off_title_is_not_another_work(run):
     r = run(RAW.format(t=cut, v=12), Web([works()]))
     assert r["status"] == "METADATA_MISMATCH" and not r["findings"] and [(m["field"], m["result"]) for m in r["mismatches"]] == [("title", "minor")]
     r = run(RAW.format(t=cut, v=12).replace("W. Tran and A. Jones", "B. Other"), Web([works()]))
-    assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in [f["code"] for f in r["findings"]]
+    # The DOI settles which work it is, so the authors are what is wrong.
+    assert r["status"] == "METADATA_MISMATCH" and not r["findings"] and ("authors", "major") in [(m["field"], m["result"]) for m in r["mismatches"]]
 
 
 def test_leading_zero_in_volume(run):

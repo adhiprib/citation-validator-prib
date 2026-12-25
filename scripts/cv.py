@@ -88,6 +88,8 @@ def cmd_audit(a):
     au = {"tool": f"citation-validator-prib {__version__}", "source": doc["source"], "created": now(), "results": results, "issues": issues,
           "citations": cites, "style": st, "format": styles.validate(doc, cites, a.style or (st["style"] if st["confidence"] != "low" else None)),
           "warnings": doc["warnings"] + web_warnings, "notes": doc["notes"], "claims": []}
+    held = {x["id"] for x in results if verify.holds_container(x)}
+    au["format"] = [f for f in au["format"] if not (f["code"] == "NO_CONTAINER" and f["ref"] in held)]
     if a.claims:
         p = pathlib.Path(a.claims)
         au["claims"] = [claims.gate(c, results, p.parent) for c in json.loads(p.read_text(encoding="utf-8"))]

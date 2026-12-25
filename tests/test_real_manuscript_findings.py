@@ -5,7 +5,7 @@ import sys
 
 import pytest
 from conftest import ROOT, Web, cr
-from cvp import report
+from cvp import report, styles
 from cvp.citations import find_citations, link, name_mismatches
 from cvp.common import same_words
 from cvp.extract import parse_reference
@@ -24,8 +24,35 @@ def test_cut_title_with_a_damaged_author_list_is_not_another_work(run):
     r = run(raw, Web([cr(title=LONG)]))
     assert r["status"] == "METADATA_MISMATCH" and "IDENTIFIER_POINTS_TO_OTHER_WORK" not in codes(r)
     assert next(m for m in r["mismatches"] if m["field"] == "authors")["result"] == "major"
-    r = run(raw.replace("Smith A, ", "Tanaka C, "), Web([cr(title=LONG)]))
+    r = run(raw.replace("Smith A, Hartono B", "Tanaka C, Hartono B"), Web([cr(title=LONG)]))
+    assert r["status"] == "METADATA_MISMATCH" and "IDENTIFIER_POINTS_TO_OTHER_WORK" not in codes(r)
+    ps = problems({"results": [r], "citations": [], "issues": []}, "en")["refs"]["R1"]
+    assert [p["kind"] for p in ps] == ["TITLE_CUT", "MISMATCH"] and LONG in ps[0]["text"] and "right DOI" not in str(ps)
+    r = run("Tanaka C. Flow of cold water in rough pipes. Journal of Heat Transfer. 2020;12(3):1-9." + DOI, Web([cr(title=LONG)]))
     assert "IDENTIFIER_POINTS_TO_OTHER_WORK" in codes(r)
+
+
+def test_retraction_counts_when_only_the_authors_are_damaged(run):
+    gone = cr(title=LONG)
+    gone["updated-by"] = [{"type": "retraction", "DOI": "10.1000/r", "source": "publisher"}]
+    for title in (LONG, "Heat transfer in packed beds with"):
+        r = run(f"Tanaka C. {title}. Journal of Heat Transfer. 2020;12(3):1-9." + DOI, Web([gone]))
+        assert r["integrity"]["status"] == "RETRACTED" and r["status"] == "METADATA_MISMATCH"
+
+
+def test_article_number_against_page_count_is_only_a_check(run):
+    r = run(f"Smith A, Jones A. {LONG}. Journal of Heat Transfer. 2020;12(3):1-68." + DOI, Web([cr(title=LONG, page="127")]))
+    assert {m["field"]: m["result"] for m in r["mismatches"]} == {"pages": "minor"}
+
+
+@pytest.mark.parametrize("tail,n", [("vol. 12, no. 3, pp. 1–9, 2020.", 1), ("Universitas Contoh, 2020.", 0), ("Technical report 7, Contoh Laboratory, 2020.", 0)])
+def test_entry_without_journal(tail, n):
+    rs = [{"id": "R1", "label": "1", "raw": (raw := f"A. Smith and A. Jones, “{LONG},” {tail}"), **parse_reference(raw)}]
+    got = [f for f in styles.validate({"refs": rs, "text": ""}, [], None) if f["code"] == "NO_CONTAINER"]
+    assert len(got) == n
+    x = {"id": "R1", "label": "1", "raw": raw, "cited": {}, "record": None, "status": "UNVERIFIABLE", "evidence": [], "integrity": {"status": "UNKNOWN"}, "findings": [], "mismatches": [], "comparison": [], "candidates": []}
+    kinds = [p["kind"] for p in problems({"results": [x], "citations": [], "issues": [], "format": got}, "id")["refs"]["R1"]]
+    assert ("NO_JOURNAL_BARE" in kinds) == bool(n)
 
 
 def test_missing_journal_is_proposed(run):
@@ -62,7 +89,7 @@ def found(body):
 
 
 @pytest.mark.parametrize("body,n", [("Menurut Wijaya dan Lestari [2] suhu naik.", 1), ("Penelitian oleh Wijaya dan Lestari [2] lain.", 1), ("Wijaya dan Lestari (2018) [2] meneliti.", 1),
-                                    ("Korelasi Dittus dan Boelter [2] dipakai.", 0), ("Menurut Smith dan Lestari [1] suhu naik.", 0)])
+                                    ("Wijaya dan Lestari [2] melaporkan hal ini.", 1), ("Baja dan Tembaga [2] dipakai.", 0), ("Korelasi Dittus dan Boelter [2] dipakai.", 0), ("Menurut Smith dan Lestari [1] suhu naik.", 0)])
 def test_pair_that_is_in_no_entry(body, n):
     out = found(body)
     assert len(out) == n and all(not i["near"] for i in out)

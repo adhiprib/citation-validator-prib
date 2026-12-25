@@ -198,6 +198,8 @@ _MENTION = re.compile(rf"(?P<strong>{_NAME}(?={_ETAL}))(?P<etal>{_ETAL})|(?P<wea
 _LEAD = {norm(w) for w in "Menurut Oleh Penelitian Studi Hasil Kajian Karya Metode Pada Dalam Dari Sementara Selanjutnya Kemudian Sedangkan Namun "
          "Berdasarkan Seperti According By In The Study Work Research Later However While As From And Dan".split()}
 _BY = re.compile(r"\b(?:menurut|oleh|penelitian|studi|according to|by|work of|study of)\s*$", re.I)
+_DID = re.compile(r"\s*(?:juga |telah |sudah |have |has |also )?(?:meneliti|menyatakan|menunjukkan|melaporkan|menemukan|menyimpulkan|menjelaskan|melakukan|menyelidiki|mengkaji|menganalisis|mengusulkan|mengembangkan|membandingkan|menguji|"
+                  r"studied|reported|showed|found|stated|concluded|investigated|proposed|examined|compared|analy[sz]ed|measured|developed|observed|explained)\b", re.I)
 _SENTENCE_END = re.compile(r"\n|[.!?][\])\"”’]*\s+(?=[A-Z])")
 
 
@@ -247,10 +249,10 @@ def name_mismatches(body, cites, refs):
             continue
         owner = [r for r in refs if any(_is_author(n, r) for n in names)]
         # A pair that is in no entry may be an equation or a method ("Dittus and Boelter [5]"). It counts as people only
-        # after a word such as "menurut" or with a year.
+        # after a word such as "menurut", with a year, or before a verb that only people do.
         before = body[max(0, m.start() - 30):m.start()]  # the lead word itself may have been read as part of the name
         said = _BY.search(before) or _BY.search(before + (m["weak"] or "").split(" ")[0])
-        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap))
+        pair = not strong and len(names) == 2 and (said or re.search(r"\((?:1[6-9]|20)\d{2}[a-z]?\)", gap) or _DID.match(body, group[-1]["end"]))
         if not strong and not owner and not pair:
             continue
         who = " and ".join(names) + (" et al." if strong else "")

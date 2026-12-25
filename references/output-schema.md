@@ -25,6 +25,7 @@ style, format[], claims[], warnings[], notes[]
 `comparison[]` holds `field, cited, recorded, result (ok, minor, major, n/a), note`.
 `findings[]` codes: DOI_NOT_REGISTERED, IDENTIFIER_POINTS_TO_OTHER_WORK, IDENTIFIERS_DISAGREE, DOI_OTHER_AGENCY, DOI_AVAILABLE, OTHER_VERSION_EXISTS, UNCONFIRMED_SUBTITLE,
 RECORD_TITLE_CUT, RECORD_IS_A_SET, TITLE_IN_OTHER_LANGUAGE, CANDIDATE_HAS_NOTICE.
+`format[]` has `NO_CONTAINER` for an article entry without a readable journal or proceedings name. Theses and reports are left out.
 
 | Issue | Meaning |
 |---|---|

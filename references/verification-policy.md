@@ -24,6 +24,8 @@ five fields were compared and agree.
   If the citation adds a subtitle absent from the matched record, report a minor mismatch
   (`UNCONFIRMED_SUBTITLE`). Check the publisher before editing because indexes may omit subtitles.
   The same holds when the recorded title stops inside the cited one while authors and year agree (`RECORD_TITLE_CUT`).
+  When the DOI leads to a record whose title starts with the cut-off one, it is the cited work even if the authors differ: the
+  authors are then the conflict, and notices of that record count.
   A record with a title in two languages matches a citation with either one. A second title in the citation that the record lacks is
   treated like an added subtitle. If the identifier leads to a title in another language while
   authors, year and volume or pages agree, the result is a mismatch to check (`TITLE_IN_OTHER_LANGUAGE`), not another work. An invented
@@ -45,7 +47,7 @@ five fields were compared and agree.
   are ignored. A name that differs only in a generic word or a subtitle ("Jurnal Ilmiah X" and "X") counts as the same when the volume
   or pages agree and none of volume, issue and pages conflicts; otherwise it is minor. For conferences, years, ordinals and words such as
   "International Conference on" are ignored.
-- **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`.
+- **Pages**: `637-41` equals `637-641`. A first page alone is accepted. An article number that is part of the DOI is not compared with a page count such as `1-8`; any other single number against `1-8` is a minor difference.
 - **Type**: a preprint and its journal version are separate records.
 - A field missing on either side is not compared and never counts as agreement. If the citation gives it and the record does not,
   it is listed under `unchecked` and in the report. Without journal, volume or pages the confidence is at most `medium`. Tell the user.

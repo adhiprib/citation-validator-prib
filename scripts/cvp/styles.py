@@ -69,6 +69,10 @@ def detect(cites, refs):
 
 
 # -- validation (read-only) --------------------------------------------------------
+# Theses and reports have an institution where an article has a journal.
+_NO_ARTICLE = re.compile(r"\b(?:universit\w+|institut\w*|polite[kc]h?ni[ck]\w*|sekolah tinggi|laborator\w+|laporan|technical report|tech\. rep|ph\.? ?d|m\.? ?sc|magister|sarjana)\b", re.I)
+
+
 def validate(doc, cites, style=None):
     refs, out = doc["refs"], []
 
@@ -138,10 +142,10 @@ def validate(doc, cites, style=None):
                     add("ENTRY_UNLIKE_STYLE", f"{r['id']} does not look like {style}", ref=r["id"])
     for r in refs:
         lack = [k for k in ("authors", "title", "year") if not r.get(k)]
-        if r.get("kind") == "article" and not r.get("container"):
-            lack.append("journal")
         if lack:
             add("INCOMPLETE_ENTRY", f"{r['id']} lacks: {', '.join(lack)} (not filled in)", ref=r["id"])
+        if r.get("kind") == "article" and not r.get("container") and not _NO_ARTICLE.search(r["raw"]):
+            add("NO_CONTAINER", f"{r['id']} names no journal, proceedings or other publication (not filled in)", ref=r["id"])
     return out
 
 

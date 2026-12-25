@@ -90,6 +90,9 @@ def compare(ref, rec):
     if rel in ("truncated", "cut_record") and (known or _r(out, "authors") in ("ok", "minor")) and _r(out, "year") in ("ok", "minor"):
         # A cut-off title, not another work: the year and at least one author agree. A damaged author list stays a conflict of its own.
         out[0]["result"] = "minor"
+    elif rel == "truncated" and _same_doi(ref, rec):
+        # The registered DOI says which work this is. The authors still count as a conflict.
+        out[0]["result"] = "minor"
 
     c, rc = ref.get("container"), rec.get("container") or []
     event = ref.get("kind") == "proceedings" or "proceedings" in (rec.get("type") or "")
@@ -110,6 +113,8 @@ def compare(ref, rec):
         number = next((x for x, y in ((a, b), (b, a)) if re.fullmatch(r"[a-z]?\d{4,}", x) and y.startswith("1-")), None)
         if number and re.search(rf"(?<!\d){number}(?!\d)", rec.get("doi") or ""):
             add("pages", ref.get("pages"), rec.get("pages"), "n/a", "one side gives the article number, the other the page count")
+        elif any("-" not in x and re.match(r"1-\d", y) for x, y in ((a, b), (b, a))):
+            add("pages", ref.get("pages"), rec.get("pages"), "minor", "one side may give the article number, the other the page count")
         else:
             add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
     if name == "variant" and all(_r(out, f) != "major" for f in ("volume", "issue", "pages")) and "ok" in (_r(out, "volume"), _r(out, "pages")):
@@ -126,6 +131,10 @@ def compare(ref, rec):
             or (k == "book" and t == "journal-article") or (k == "thesis" and t in ("journal-article", "book"))
         add("type", k, t, "minor" if clash else "ok", "document type differs (preprint and journal versions are separate records)" if clash else "")
     return out
+
+
+def _same_doi(ref, rec):
+    return bool(ref.get("doi")) and ref["doi"] == rec.get("doi")
 
 
 def _r(cmp_, field):
@@ -153,6 +162,13 @@ def missing_container(ref_raw, result):
     if any(norm(n) in norm(ref_raw) for n in rec["container"]) or result["status"] not in ("VERIFIED", "METADATA_MISMATCH") or _r(result["comparison"], "title") == "major":
         return None
     return c["recorded"]
+
+
+def holds_container(result):
+    """True when an entry without a readable journal is no article on record, or holds the recorded name after all."""
+    rec = result.get("record") or {}
+    return bool(rec.get("isbn") or rec.get("type") not in ("journal-article", "proceedings-article", "", None)
+                or any(norm(n) and norm(n) in norm(result["raw"]) for n in rec.get("container") or []))
 
 
 def names_fit_records(issue, results):
@@ -303,7 +319,9 @@ def verify(ref, client, use=DEFAULT_SOURCES, manual=(), leads=(), web_note=None)
             detail = next(c["note"] for c in mism if c["field"] == "title")
             findings.append({"code": "UNCONFIRMED_SUBTITLE" if rel == "added_subtitle" else "RECORD_TITLE_CUT", "severity": "warning", "detail": detail})
         # The chosen record counts even when its title differs a little: its notices must not vanish. Other people's work does not.
-        same = ([rec] if rec and _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major" else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
+        # With the same DOI and title it is the cited work, however damaged its author list is.
+        sure = rec and _same_doi(ref, rec) and best_title(ref, rec) in ("exact", "subtitle", "truncated")
+        same = ([rec] if rec and (sure or _r(cmp_, "authors") != "major" and _r(cmp_, "year") != "major") else []) + [r for r, c in good + strong if rec and r is not rec and _same_work(r, rec)]
         integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
         near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
         if status == "AMBIGUOUS" and not rec:

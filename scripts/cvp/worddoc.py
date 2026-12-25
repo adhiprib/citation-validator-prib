@@ -147,14 +147,15 @@ def annotate(source, target, audit, doc, lang="id"):
         if not sp:
             lost += 1
             continue
-        said = []
+        head = [L[lang]["entry"].format(name=pr["names"][key[1]])] if moved else []
+        said = [] if moved else marks.setdefault(sp[:2], [])  # citations side by side may share a mark
         for p in ps:
             for t in (p["text"] + (f" {p['url']}" if p["url"] else ""), "→ " + p["advice"]):
                 if t in said:
                     said.remove(t)  # one piece of advice for several differences, at the end
                 said.append(t)
-        head = [L[lang]["entry"].format(name=pr["names"][key[1]])] if moved else []
-        marks.setdefault(sp[:2], []).extend(head + said)
+        if moved:
+            marks.setdefault(sp[:2], []).extend(head + said)
     if not marks:
         return 0, lost
 
@@ -217,12 +218,12 @@ L = {
                sums="Ringkasan masalah", none="Tidak ada masalah yang ditemukan.", no="No.", ref="Referensi", what="Temuan dan saran", text="Sitasi di teks", place="Sitasi", near="Potongan kalimat", entries="Daftar pustaka",
                src="Buka sumber", gaps="Sebagian isian tidak tercatat di sumber, jadi tidak ikut diperiksa: ", general="Catatan umum", para="paragraf", places="{n} tempat",
                limit="“Cocok dengan sumber” berarti karyanya ada dan data yang dibandingkan sama. Laporan ini tidak menilai isi atau mutu karya, dan “tidak ditemukan” tidak berarti karangan. "
-                     "Rincian dan bukti lengkap ada di report.md."),
+                     "Rincian dan bukti tiap temuan bisa diminta kepada yang menjalankan pemeriksaan ini."),
     "en": dict(entry="Entry {name} in the reference list:", title="Reference check report", file="Manuscript", date="Date checked", fix="To correct", check="To check", fine="Agrees with the source", refs="references checked",
                sums="Summary of problems", none="No problems were found.", no="No.", ref="Reference", what="Findings and advice", text="Citations in the text", place="Citation", near="Passage", entries="Reference list",
                src="Open the source", gaps="Some details are not in the source's record, so they were not checked: ", general="General notes", para="paragraph", places="{n} places",
                limit="“Agrees with the source” means that the work exists and the compared details are the same. This report does not rate content or quality, and “not found” does not mean invented. "
-                     "Full details and evidence are in report.md."),
+                     "Ask the person who ran this check for the details and the evidence."),
 }
 COLOUR = {"fix": ("9C2A1E", "FBE9E7"), "check": ("8A5A00", "FFF4DC"), "fine": ("1F6B3A", "E6F4EA")}
 
