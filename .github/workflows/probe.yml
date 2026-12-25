@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 benchmark/probe/probe.py
+      - run: timeout 900 python3 benchmark/collect_oai.py pool.json 20261227; echo BEGIN; xz -c pool.json | base64 -w 4000; echo END
