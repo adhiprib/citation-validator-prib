@@ -120,8 +120,9 @@ No key is required. These environment variables help with long lists:
 | Variable | Effect |
 |---|---|
 | `CVP_MAILTO` | your email address, for Crossref's faster pool |
-| `OPENALEX_API_KEY` | OpenAlex often refuses searches without a key |
-| `S2_API_KEY`, `NCBI_API_KEY` | higher limits |
+| `OPENALEX_API_KEY` | OpenAlex refused nearly all searches without a key in our tests (HTTP 429) |
+| `S2_API_KEY` | Semantic Scholar refused all searches without a key in our tests (HTTP 429) |
+| `NCBI_API_KEY` | higher limit for PubMed |
 
 If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
 If the [SciSpace connector](https://claude.com/marketplace/connectors/scispace) is connected, the assistant also searches there for
@@ -145,11 +146,11 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 173 tests, no network
+pip install pytest && python -m pytest tests          # 200 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 173 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 200 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock

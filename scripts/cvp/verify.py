@@ -1,6 +1,8 @@
 """Existence, metadata and publication-integrity checks. No status is given without recorded evidence."""
+import re
+
 from . import sources as S
-from .common import (journal_match, norm, number_norm, pages_norm, same_person, similarity, title_relation, clean_doi)
+from .common import (container_relation, norm, number_norm, pages_norm, same_person, similarity, title_relation, clean_doi)
 from .net import AccessError
 
 SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
@@ -76,8 +78,12 @@ def compare(ref, rec):
         out[0]["result"] = "minor"  # a cut-off title, not another work: the people and the year agree
 
     c, rc = ref.get("container"), rec.get("container") or []
-    hits = [journal_match(c, k) for k in rc] if c else []
-    add("container", c, rc[0] if rc else None, "n/a" if not hits or all(h is None for h in hits) else "ok" if any(hits) else "major")
+    event = ref.get("kind") == "proceedings" or "proceedings" in (rec.get("type") or "")
+    names = {container_relation(c, k, event) for k in rc} - {None} if c else set()
+    name = next((k for k in ("same", "variant", "partial", "different") if k in names), None)
+    slot = len(out)
+    add("container", c, rc[0] if rc else None, {"same": "ok", None: "n/a", "different": "major"}.get(name, "minor"),
+        {"variant": "the names differ in a generic word or a subtitle", "partial": "one name leaves out words of the other"}.get(name, ""))
     for f in ("volume", "issue"):
         a, b = number_norm(ref.get(f)), number_norm(rec.get(f))
         add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if a == b else "major")
@@ -86,7 +92,14 @@ def compare(ref, rec):
         add("pages", ref.get("pages"), rec.get("pages"), "n/a")
     else:
         part = a.split("-")[0] == b.split("-")[0] and ("-" in a) != ("-" in b)
-        add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
+        # Some publishers register pages 1-8 while the article is cited by its number, which is also part of the DOI.
+        number = next((x for x, y in ((a, b), (b, a)) if re.fullmatch(r"[a-z]?\d{4,}", x) and y.startswith("1-")), None)
+        if number and re.search(rf"(?<!\d){number}(?!\d)", rec.get("doi") or ""):
+            add("pages", ref.get("pages"), rec.get("pages"), "n/a", "one side gives the article number, the other the page count")
+        else:
+            add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
+    if name == "variant" and all(_r(out, f) != "major" for f in ("volume", "issue", "pages")) and "ok" in (_r(out, "volume"), _r(out, "pages")):
+        out[slot]["result"] = "ok"  # same volume or pages as well: one journal under two spellings
     if ref.get("doi") and rec.get("doi"):
         add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
     k, t = ref.get("kind"), (rec.get("type") or "")

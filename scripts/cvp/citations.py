@@ -11,7 +11,8 @@ PAREN = re.compile(rf"(?<![\w\]])\((?P<n>{_LIST}){_LOC}\)")
 CARET = re.compile(rf"(?:\^|<sup>)\s?(?P<n>{_LIST})\s?(?:\((?P<loc>(?:pp?|hlm|hal)\.?\s*[\w.–-]+)\))?(?:\^|</sup>)")
 _SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 USUP = re.compile(rf"(?<=[A-Za-z.,;:)”\"])(?P<n>[{_SUPS}]+(?:[˒,⁻–-][{_SUPS}]+)*)")
-_NAME = r"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin)[ -])*[^\W\d_a-z][\w'’\-]+(?: [^\W\d_a-z][\w'’\-]+){0,2}"
+_CH = r"[\w'’\-\u0300-\u036f]"  # letters may be stored with separate accents
+_NAME = rf"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin)[ -])*[^\W\d_a-z]{_CH}+(?: [^\W\d_a-z]{_CH}+){{0,2}}"
 _ETAL = r"(?:,? (?:et\.? al|dkk|and others|dan kawan-kawan)\.?,?)"
 _YEAR = r"(?:1[6-9]|20)\d{2}[a-z]?"
 _WHO = rf"{_NAME}(?:{_ETAL}|(?:, {_NAME})*,? (?:&|and|dan) {_NAME})?"

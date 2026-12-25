@@ -188,10 +188,10 @@ def test_crossref_down_never_gives_not_found(run):
 def test_retry_is_bounded_then_host_is_left_alone():
     w, naps = Web(fail={"api.crossref.org": 429}), []
     c = Client(transport=w, sleep=naps.append, retries=2)
-    for _ in range(3):
+    for _ in range(6):
         with pytest.raises(AccessError):
             c.get("https://api.crossref.org/works/10.1/x")
-    assert len(w.calls) == 3 and max(naps) <= 30
+    assert len(w.calls) == 9 and max(naps) <= 30  # three requests of three attempts, then silence
 
 
 def test_retry_recovers():
