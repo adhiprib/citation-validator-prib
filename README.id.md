@@ -135,7 +135,7 @@ python tests/live_check.py                            # layanan asli
 Semua 159 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
-sebagian besar pencarian tanpa kunci, dan Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
+sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
 [`docs/AUDIT.md`](docs/AUDIT.md) (bahasa Inggris).
 
 ## Kredit
