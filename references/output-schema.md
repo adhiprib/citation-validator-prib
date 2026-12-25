@@ -1,7 +1,11 @@
 # Files and formats
 
-`audit` writes `report.md`, `audit.csv`, `audit.json`, `cache/` and, if something could not be fetched, `pending_urls.json`.
+`audit` writes `report.docx`, `report.md`, `audit.csv`, `audit.json`, `cache/` and, if something could not be fetched, `pending_urls.json`.
 `web_search.json` lists the open entries whose titles the assistant should search on the web.
+For a .docx manuscript it also writes a commented copy, unless `--no-comments` is given. The copy is the original with comment marks
+inserted: text, layout and citation fields stay as they are, and existing comments are kept. Comments inside a bibliography
+made by Zotero or Mendeley disappear when that program refreshes the list, so keep the copy for reading and correct the original.
+Text boxes cannot carry comments; the command says how many places were left out, and the report lists them.
 The cache holds only service replies. Do not publish the output of a confidential manuscript.
 
 ## audit.json

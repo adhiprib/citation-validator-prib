@@ -50,7 +50,10 @@ Commands run from this skill's folder. Python 3.10 or later; PDF input needs `py
 6. **Claims**, if asked. Get the source text, save it to a file, judge it, and write a `--claims` file. The tool
    downgrades verdicts whose passage is not in the stored text or that rest on metadata alone. Accept the downgrade.
 7. **Style**, if asked. Read `references/citation-styles.md`.
-8. **Report.** Read `report.md` before you hand it over with `audit.csv` and `audit.json`.
+8. **Report.** Read `report.md` first. Hand over `report.docx`, a short report for a lecturer or reviewer: one page that says what
+   to correct, what to check and what agrees, then the details. For a .docx manuscript the audit also writes a copy with
+   comments at the citations and entries concerned (`NAME-komentar.docx` or `NAME-comments.docx`); hand that over too. The
+   original file is never changed. Offer `report.md`, `audit.csv` and `audit.json` as the full evidence.
 
 ## Style modes
 

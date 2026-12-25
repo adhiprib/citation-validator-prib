@@ -173,10 +173,10 @@ def link(cites, refs):
             tag = f"[{it['number']}]" if "number" in it else f"{', '.join(it['names'])}{' et al.' if it['etal'] else ''} {it['year']}{it['suffix']}"
             if not hit:
                 near = [] if "number" in it else [r["id"] for r in refs if r.get("authors") and _name_hit(it["names"][0], r["authors"][0])]
-                issues.append({"type": "ORPHAN_CITATION", "citation": c["id"], "detail": f"{tag} has no entry in the reference list"
+                issues.append({"type": "ORPHAN_CITATION", "citation": c["id"], "tag": tag, "others": near, "detail": f"{tag} has no entry in the reference list"
                                + (f"; same first author but another year: {', '.join(near)}" if near else "")})
             elif len(hit) > 1:
-                issues.append({"type": "AMBIGUOUS_CITATION", "citation": c["id"], "detail": f"{tag} fits {', '.join(it['ref_ids'])}"})
+                issues.append({"type": "AMBIGUOUS_CITATION", "citation": c["id"], "tag": tag, "others": it["ref_ids"], "detail": f"{tag} fits {', '.join(it['ref_ids'])}"})
             used.update(it["ref_ids"])
     if cites:
         issues += [{"type": "UNCITED_REFERENCE", "ref": r["id"], "detail": "in the list but never cited in the text"}
@@ -249,7 +249,8 @@ def name_mismatches(body, cites, refs):
             continue
         who = " and ".join(names) + (" et al." if strong else "")
         what = "; ".join(f"{r['id']} is by {_first(r)}" + (" et al." if len(r["authors"]) > 1 or r.get("authors_truncated") else "") for r in entries[:4])
-        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
+        out.append({"type": "NAME_NUMBER_MISMATCH", "citation": c["id"], "tag": c["text"], "who": who, "near": near, "entries": [[r["id"], _first(r)] for r in entries[:4]],
+                    "others": [r["id"] for r in owner[:4]], "detail": f"the text names {who} {'at' if near else 'in the same sentence as'} {c['text']}, but {what}"
                     + (f"; {names[0]} is an author of {', '.join(r['id'] for r in owner[:4])}" if owner else "")})
     return out
 
@@ -276,15 +277,15 @@ def duplicates(refs):
     for i, a in enumerate(refs):
         for b in refs[i + 1:]:
             if a.get("doi") and a["doi"] == b.get("doi"):
-                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "detail": f"same DOI as {a['id']}" + (", but the authors differ" if _other_people(a, b) else "")})
+                out.append({"type": "DUPLICATE_REFERENCE", "ref": b["id"], "others": [a["id"]], "detail": f"same DOI as {a['id']}" + (", but the authors differ" if _other_people(a, b) else "")})
             elif a.get("title") and b.get("title") and norm_title(a["title"]) == norm_title(b["title"]):
                 if _other_people(a, b):
-                    out.append({"type": "SAME_TITLE_OTHER_AUTHORS", "ref": b["id"], "detail": f"same title as {a['id']} but another first author "
+                    out.append({"type": "SAME_TITLE_OTHER_AUTHORS", "ref": b["id"], "others": [a["id"]], "detail": f"same title as {a['id']} but another first author "
                                 f"({_first(b)}, not {_first(a)}): one of the two entries probably has the wrong authors"})
                     continue
                 same = a.get("year") == b.get("year") and norm(a.get("container")) == norm(b.get("container"))
-                out.append({"type": "DUPLICATE_REFERENCE" if same else "POSSIBLE_VERSION_PAIR", "ref": b["id"],
+                out.append({"type": "DUPLICATE_REFERENCE" if same else "POSSIBLE_VERSION_PAIR", "ref": b["id"], "others": [a["id"]],
                             "detail": f"same title as {a['id']}" + ("" if same else " but another year or venue (preprint, edition or reprint?)")})
             elif a.get("title") and b.get("title") and a.get("year") == b.get("year") and similarity(a["title"], b["title"]) > 0.93:
-                out.append({"type": "SIMILAR_TITLE", "ref": b["id"], "detail": f"title nearly equal to {a['id']}: check whether they are one work"})
+                out.append({"type": "SIMILAR_TITLE", "ref": b["id"], "others": [a["id"]], "detail": f"title nearly equal to {a['id']}: check whether they are one work"})
     return out

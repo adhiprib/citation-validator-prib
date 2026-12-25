@@ -26,7 +26,8 @@ def _manager(code):
 
 
 def _docx(path):
-    """Return (text, notes, fields); fields = {"managers", "live": [start, end] of text inside citation or REF fields}."""
+    """Return (text, notes, fields); fields = {"managers", "live": [start, end] of text inside citation or REF fields,
+    "runs": [start, end, number of the w:r element in the file, number of the paragraph] for each piece of text}."""
     notes = []
     with zipfile.ZipFile(path) as z:
         info = z.getinfo("word/document.xml")
@@ -45,9 +46,11 @@ def _docx(path):
         if _manager(code) or re.match(r"\s*REF\s", code):
             managers.update(filter(None, [_manager(code)]))
             boxed.update(id(r) for r in el.iter(W + "r"))
+    number = {id(r): i for i, r in enumerate(root.iter(W + "r"))}
+    runs, offset = [], 0
     stack = []  # open complex fields; they may span runs and paragraphs
-    for p in root.iter(W + "p"):
-        buf, mask = [], []
+    for pno, p in enumerate(root.iter(W + "p")):
+        buf, mask, here = [], [], []
         for r in p.iter(W + "r"):
             for x in r:
                 if x.tag == W + "fldChar" and x.get(W + "fldCharType") == "begin":
@@ -64,18 +67,23 @@ def _docx(path):
             va = r.find(f"{W}rPr/{W}vertAlign")
             if va is not None and va.get(W + "val") == "superscript" and re.fullmatch(r"[\d,\s–-]+", t):
                 t = f"^{t}^"
+            here.append((sum(map(len, buf)), len(t), number[id(r)]))
             buf.append(t)
             mask.append(("1" if live else "0") * len(t))
         line, mask = "".join(buf), "".join(mask)
+        gone = [m.start() for m in re.finditer(r"\^\^", line)]
+        moved = lambda k: k - sum(min(2, max(0, k - g)) for g in gone)
+        runs += [[offset + moved(a), offset + moved(a + n), no, pno] for a, n, no in here if n]
         for m in reversed(list(re.finditer(r"\^\^", line))):
             mask = mask[:m.start()] + mask[m.end():]
         lines.append(line.replace("^^", ""))
         masks.append(mask)
+        offset += len(lines[-1]) + 1
     if managers:
-        notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the DOCX; "
+        notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the original DOCX; "
                      "change the style inside that reference manager.")
     live = [[m.start(), m.end()] for m in re.finditer("1+", "0".join(masks))]
-    return "\n".join(lines), notes, {"managers": sorted(managers), "live": live}
+    return "\n".join(lines), notes, {"managers": sorted(managers), "live": live, "runs": runs}
 
 
 def _pdf(path):

@@ -136,7 +136,7 @@ Or run a command:
 | Command | What it does |
 |---|---|
 | `cv.py extract FILE` | shows the parsed references and citations |
-| `cv.py audit FILE --out DIR` | full audit; writes `report.md`, `audit.csv`, `audit.json` |
+| `cv.py audit FILE --out DIR` | full audit; writes a short Word report (`report.docx`), the full `report.md`, `audit.csv`, `audit.json`, and for a .docx manuscript a copy with comments at the problems |
 | `cv.py format FILE [--style ieee]` | lists style problems, changes nothing |
 | `cv.py render FILE --style asme` | prints the list in another style |
 | `cv.py convert FILE --style ieee --out NEW.md --i-confirm-conversion` | writes a converted copy and an old-to-new mapping |
@@ -175,16 +175,16 @@ as Claude or ChatGPT, the file you attach is processed by that assistant's provi
 - Reference lists from PDFs and unusual styles can be parsed wrongly. Check the parsed fields.
 - GARUDA has no public API that we could find. Its pages are reached only through the assistant's web search.
 - For claims, the tool proves that a passage exists in the source. Whether it supports the claim is a human judgement.
-- Word files are read but never edited, so live Zotero or Mendeley fields are safe.
+- The original Word manuscript is never changed. Comments go into a copy, where live Zotero or Mendeley fields stay intact.
 
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 257 tests, no network
+pip install pytest && python -m pytest tests          # 267 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 257 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 267 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key in earlier runs and answered all five in the last one; Semantic Scholar refused all of them. PubMed has been tested with mock

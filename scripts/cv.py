@@ -6,7 +6,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from cvp import __version__, claims, report, sources, styles, verify, web  # noqa: E402
+from cvp import __version__, claims, report, sources, styles, verify, web, worddoc  # noqa: E402
 from cvp.citations import find_citations, link, name_mismatches, typed_numbers  # noqa: E402
 from cvp.common import injection_flags  # noqa: E402
 from cvp.extract import extract  # noqa: E402
@@ -93,10 +93,24 @@ def cmd_audit(a):
     report.write_json(out / "audit.json", au)
     report.write_csv(out / "audit.csv", au)
     (out / "report.md").write_text(report.markdown(au, a.lang), encoding="utf-8")
+    files = worddoc.write_report(out / "report.docx", au, a.lang) and [str(out / "report.docx")]
+    src = pathlib.Path(a.input)
+    if src.suffix.lower() == ".docx" and not a.no_comments:
+        copy = out / f"{src.stem}-{'komentar' if a.lang == 'id' else 'comments'}.docx"
+        if copy.resolve() == src.resolve():
+            sys.exit("choose another output folder: the original is never overwritten")
+        try:
+            made, lost = worddoc.annotate(src, copy, au, doc, a.lang)
+            files += [str(copy)] if made else []
+            if lost:
+                print(f"{lost} places could not be marked in the copy (text boxes, for example); they are in the report")
+        except worddoc.WordError as e:
+            copy.unlink(missing_ok=True)
+            print(f"no commented copy: {e}")
     n = {}
     for x in results:
         n[x["status"]] = n.get(x["status"], 0) + 1
-    print(json.dumps({"references": len(results), "status": n, "issues": len(issues), "report": str(out / "report.md")}))
+    print(json.dumps({"references": len(results), "status": n, "issues": len(issues), "report": str(out / "report.md"), "word": files}))
     todo = [{"ref_id": r["id"], "status": x["status"], "query": r["title"]} for r, x in zip(doc["refs"], results)
             if x["status"] in ("NOT_FOUND", "UNVERIFIABLE", "AMBIGUOUS", "ACCESS_ERROR") and r.get("title") and r["id"] not in web_notes]
     dump(todo, out / "web_search.json")
@@ -159,6 +173,7 @@ def main(argv=None):
     p.add_argument("--scispace", help="JSON file with papers fetched through the SciSpace connector")
     p.add_argument("--web", help="JSON file with pages found by the assistant's own web search")
     p.add_argument("--claims", help="JSON claim verdicts to check")
+    p.add_argument("--no-comments", action="store_true", help="do not write a commented copy of a DOCX manuscript")
     p.add_argument("--responses", help="JSON bundle of responses fetched with another tool")
     p.add_argument("--offline", action="store_true", help="use stored responses only and list what is missing")
     p.add_argument("--cache")

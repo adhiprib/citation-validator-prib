@@ -136,7 +136,7 @@ Atau jalankan perintah:
 | Perintah | Fungsi |
 |---|---|
 | `cv.py extract BERKAS` | menampilkan referensi dan sitasi yang terbaca |
-| `cv.py audit BERKAS --out FOLDER` | audit lengkap; menulis `report.md`, `audit.csv`, `audit.json` |
+| `cv.py audit BERKAS --out FOLDER` | audit lengkap; menulis laporan Word ringkas (`report.docx`), `report.md` yang lengkap, `audit.csv`, `audit.json`, dan untuk naskah .docx juga salinan dengan komentar di bagian yang bermasalah |
 | `cv.py format BERKAS [--style ieee]` | mendaftar masalah gaya tanpa mengubah apa pun |
 | `cv.py render BERKAS --style asme` | mencetak daftar pustaka dalam gaya lain |
 | `cv.py convert BERKAS --style ieee --out BARU.md --i-confirm-conversion` | menulis salinan hasil konversi dan pemetaan nomor lama ke baru |
@@ -175,16 +175,16 @@ seperti Claude atau ChatGPT, berkas yang dilampirkan diproses oleh penyedia asis
 - Daftar pustaka dari PDF atau gaya yang tidak umum bisa salah terbaca. Periksa hasil pembacaannya.
 - Kami tidak menemukan API publik GARUDA. Laman GARUDA hanya terjangkau lewat pencarian web oleh asisten.
 - Untuk klaim, alat ini hanya membuktikan bahwa kutipannya ada di sumber. Apakah kutipan itu mendukung klaim tetap dinilai manusia.
-- Berkas Word hanya dibaca, tidak pernah diubah, sehingga field Zotero atau Mendeley aman.
+- Naskah Word asli tidak pernah diubah. Komentar hanya ditulis di salinannya, dan field Zotero atau Mendeley di salinan itu tetap utuh.
 
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 257 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 267 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 257 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 267 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci pada tes sebelumnya, tetapi menjawab kelima pencarian pada tes terakhir. Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
