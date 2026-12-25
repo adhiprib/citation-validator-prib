@@ -63,7 +63,8 @@ Copy the folder to `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-OpenAI offers skills to eligible Business, Enterprise, Healthcare and Edu accounts; an administrator can turn uploads off.
+The skill has been installed on a ChatGPT Plus account (25 December 2026). OpenAI's help page names only Business, Enterprise,
+Healthcare and Edu, so availability can differ. In a workspace, an administrator can turn uploads off.
 
 1. Download `skill.zip` from the releases page. It has the same content as the Claude package plus `agents/openai.yaml`.
 2. In ChatGPT, open **Plugins** in the sidebar and choose the **Skills** tab.
@@ -73,7 +74,7 @@ OpenAI offers skills to eligible Business, Enterprise, Healthcare and Edu accoun
    `tests/fixtures/manuscript_ieee.md` and check their style." It should find 3 references, 7 citation groups and IEEE style.
 
 The steps follow [OpenAI's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), read on 25 December 2026.
-We have not tested this upload ourselves. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
+Menu names can differ between accounts. If ChatGPT's sandbox has no internet access, DOI checks need replies from a browser.
 
 ### Command line
 

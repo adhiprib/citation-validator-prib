@@ -63,7 +63,8 @@ Salin foldernya ke `~/.claude/skills/citation-validator-prib`.
 
 ### ChatGPT
 
-OpenAI menyediakan skill untuk akun Business, Enterprise, Healthcare, dan Edu yang memenuhi syarat; admin dapat mematikan fitur unggah.
+Skill ini sudah berhasil dipasang di akun ChatGPT Plus (25 Desember 2026). Halaman bantuan OpenAI hanya menyebut Business, Enterprise,
+Healthcare, dan Edu, jadi ketersediaannya bisa berbeda. Di ruang kerja, admin dapat mematikan fitur unggah.
 
 1. Unduh `skill.zip` dari halaman rilis. Isinya sama dengan paket Claude, ditambah `agents/openai.yaml`.
 2. Di ChatGPT, buka **Plugins** di bilah sisi, lalu pilih tab **Skills**.
@@ -73,7 +74,7 @@ OpenAI menyediakan skill untuk akun Business, Enterprise, Healthcare, dan Edu ya
    `tests/fixtures/manuscript_ieee.md` dan memeriksa gayanya." Hasilnya seharusnya 3 referensi, 7 kelompok sitasi, dan gaya IEEE.
 
 Langkah ini mengikuti [halaman bantuan OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), dibaca pada 25 Desember 2026.
-Kami belum menguji sendiri pengunggahan ini. Jika lingkungan ChatGPT tidak punya akses internet, pemeriksaan DOI memerlukan jawaban dari peramban.
+Nama menu bisa berbeda antarakun. Jika lingkungan ChatGPT tidak punya akses internet, pemeriksaan DOI memerlukan jawaban dari peramban.
 
 ### Baris perintah
 
