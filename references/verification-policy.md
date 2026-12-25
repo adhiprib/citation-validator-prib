@@ -1,0 +1,93 @@
+# Verification policy
+
+Contents: status rules, field comparison, sources, no network, integrity, claims, privacy and safety.
+
+## Bibliographic status
+
+| Status | Given when |
+|---|---|
+| VERIFIED | A fetched record has the same title (case, accents, punctuation and a left-out subtitle are ignored), the first author or year agrees, and no compared field conflicts. |
+| METADATA_MISMATCH | The work exists but a field differs, the printed DOI is not registered, or an identifier leads to another work. |
+| AMBIGUOUS | Several records fit equally well, or only near matches exist. |
+| NOT_FOUND | Crossref and at least one other index answered, and neither has a match. |
+| UNVERIFIABLE | The kind of document is usually missing from these indexes (thesis, regulation, report, web page, many Indonesian journals), or there is too little to search with. |
+| ACCESS_ERROR | Too few sources could be reached to decide. |
+
+Similar wording only finds candidates. It never confirms one.
+
+Confidence is `high`, `medium` or `low` with a written reason. It is not a probability. VERIFIED is `high` when at least
+five fields were compared and agree.
+
+## Field comparison
+
+- **Title**: `exact` and `subtitle` count as the same. 0.90 similarity or more is a minor mismatch, anything lower is a conflict.
+- **Authors**: first author, unknown names, and the count when there is no "et al.". Accents and ä/ae spellings are equal.
+  Many Indonesian names have no family name, so indexes split them differently; a shared full name part counts.
+- **Year**: any of the record's print, online and issue years. One year apart is minor.
+- **Journal**: equal, or an abbreviation that covers every significant word.
+- **Pages**: `637-41` equals `637-641`. A first page alone is accepted.
+- **Type**: a preprint and its journal version are separate records.
+- A field missing on either side is not compared and never counts as agreement.
+
+## Sources
+
+| Source | Used for | Key (environment variable) |
+|---|---|---|
+| Crossref | DOI, search, retraction notices | none; `CVP_MAILTO` adds an email address for the polite pool |
+| doi.org | which agency registered a DOI, or that none did | none |
+| DataCite | datasets, theses, arXiv DOIs | none |
+| PubMed | PMID | `NCBI_API_KEY`, optional |
+| Europe PMC | life-science search | none |
+| OpenAlex | search | `OPENALEX_API_KEY`; without it searches are often refused (HTTP 429) |
+| Semantic Scholar | search | `S2_API_KEY`, optional |
+| arXiv | arXiv ID | none |
+| Open Library | ISBN, book search | none |
+
+Google Scholar has no public API and is not queried. GARUDA has no adapter; see `indonesian-sources.md`. Scite is used
+only through an official connector.
+
+Replies are cached for 30 days in the output folder. Each request has a timeout, at most two retries and a minimum gap
+per host. A host that keeps failing is left alone for the rest of the run.
+
+## No network
+
+Some assistants run code without internet access. Then:
+
+1. Run `audit` with `--offline`. It writes `pending_urls.json`.
+2. Open those URLs with a browser or web tool that you are allowed to use. Start with DOI look-ups and Crossref searches.
+3. Save the replies as `[{"url", "status", "accessed", "body"}]`. `url` must be the exact string from the list, `status`
+   the HTTP status, `accessed` the UTC time, and `body` the JSON reply. You may drop fields and rows, never add or alter one.
+   A tool that summarises pages does not return the reply itself; use a `--manual` record for what it shows instead.
+4. Run `audit --offline --responses FILE`. Later searches may add new URLs; repeat until the rest is not worth fetching.
+
+What was not fetched stays ACCESS_ERROR.
+
+## Integrity
+
+Notices come from Crossref `updated-by` (publishers and Retraction Watch), PubMed and Europe PMC publication types, the
+OpenAlex flag, and a title that starts with "RETRACTED". Order: RETRACTED, EXPRESSION_OF_CONCERN, CORRECTED. A partial
+retraction is listed as CORRECTED with its notice, so read it. NO_NOTICE_FOUND means the named sources had none on the
+access date. For an important source, open the publisher page as well.
+
+## Claims
+
+Record how much was read: `fulltext`, `abstract`, `metadata` or `none`.
+
+- SUPPORTED, PARTIALLY_SUPPORTED and CONTRADICTED need a passage that occurs word for word in the stored source text.
+- An abstract can carry these at medium confidence. It cannot show that a paper does *not* say something.
+- NOT_SUPPORTED needs the full text.
+- Titles, topics and similarity support nothing.
+- For a direct quotation, check the words and the page. A PDF page and a printed page can differ.
+
+The tool proves that the passage exists, not that it means what the claim says. That judgement stays with the reader, so
+write the reason in one sentence.
+
+## Privacy and safety
+
+- Requests hold identifiers, titles, first authors and years. An unpublished title in a reference list is sent too; use
+  `--offline` if that is a problem.
+- Only the hosts in `scripts/cvp/net.py` are contacted, over HTTPS, and redirects elsewhere are refused. URLs printed in
+  references are never opened by the scripts.
+- XML with a DTD is refused. Report text is escaped, and CSV cells that start like a formula get a leading apostrophe.
+- Phrases that look like instructions are listed as warnings. The filter knows some English and Indonesian patterns and
+  will miss others; the real protection is that no text in a document can set a status.

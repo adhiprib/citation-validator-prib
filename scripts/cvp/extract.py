@@ -1,0 +1,411 @@
+"""Read a document, find its reference list, and parse each entry. The raw text is never altered."""
+import json
+import pathlib
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
+from .common import clean_doi, injection_flags
+
+HEADING = re.compile(r"^\s{0,3}(?:#{1,6}\s*)?(?:\*\*)?(?:[\dIVX]+[.)]?\s+)?(references|reference list|bibliography|works cited|"
+                     r"literature cited|daftar pustaka|daftar rujukan|daftar referensi|referensi|kepustakaan|rujukan)"
+                     r"\s*:?(?:\*\*)?\s*$", re.I | re.M)
+TAIL = re.compile(r"^\s{0,3}(?:#{1,6}\s+\S.*|(?:\*\*)?(?:appendix|appendices|lampiran|biodata|acknowledge?ments?|"
+                  r"ucapan terima kasih|supplementary)\b.{0,60})$", re.I | re.M)
+LABEL = re.compile(r"^\s*(?:\[(\d{1,3})\]|\((\d{1,3})\)|(\d{1,3})[.)])\s+")
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+# -- documents ------------------------------------------------------------------
+def _docx(path):
+    notes = []
+    with zipfile.ZipFile(path) as z:
+        info = z.getinfo("word/document.xml")
+        if info.file_size > 80_000_000:
+            raise ValueError("document.xml is too large")
+        xml = z.read(info)
+    if b"<!DOCTYPE" in xml or b"<!ENTITY" in xml:
+        raise ValueError("DOCX contains a DTD; refused")
+    lines, managers = [], set()
+    for p in ET.fromstring(xml).iter(W + "p"):
+        buf = []
+        for r in p.iter(W + "r"):
+            code = "".join(t.text or "" for t in r.iter(W + "instrText"))
+            for tag, name in (("ZOTERO", "Zotero"), ("CSL_CITATION", "Mendeley/CSL"), ("EN.CITE", "EndNote"), ("CITATION ", "Word")):
+                if tag in code:
+                    managers.add(name)
+            t = "".join((x.text or "") if x.tag == W + "t" else ("\t" if x.tag == W + "tab" else "\n" if x.tag == W + "br" else "")
+                        for x in r)
+            va = r.find(f"{W}rPr/{W}vertAlign")
+            if va is not None and va.get(W + "val") == "superscript" and re.fullmatch(r"[\d,\s–-]+", t):
+                t = f"^{t}^"
+            buf.append(t)
+        lines.append(re.sub(r"\^\^", "", "".join(buf)))
+    if managers:
+        notes.append("Live citation fields found (" + ", ".join(sorted(managers)) + "). This tool never edits the DOCX; "
+                     "change the style inside that reference manager.")
+    return "\n".join(lines), notes
+
+
+def _pdf(path):
+    try:
+        import pypdf
+    except ImportError as e:
+        raise SystemExit("Reading PDF needs pypdf (pip install pypdf), or pass the text as .txt") from e
+    pages = [p.extract_text() or "" for p in pypdf.PdfReader(str(path)).pages]
+    notes = ["Text came from a PDF: columns, hyphenation and superscripts may be damaged. Check parsed fields."]
+    if sum(map(len, pages)) < 200:
+        notes.append("Almost no text layer: the PDF is probably a scan and needs OCR first.")
+    return re.sub(r"(\w)-\n(\w)", r"\1\2", "\n".join(pages)), notes
+
+
+def read_text(path):
+    path = pathlib.Path(path)
+    ext = path.suffix.lower()
+    if ext == ".docx":
+        return _docx(path)
+    if ext == ".pdf":
+        return _pdf(path)
+    return path.read_text(encoding="utf-8-sig", errors="replace"), []
+
+
+# -- one reference ---------------------------------------------------------------
+_INI = r"(?:[A-Z]\.[ -]?)+"
+_SUR = r"(?:(?:van|von|de|der|den|di|da|la|le|el|al|bin|binti)[ -])*[^\W\d_a-z][\w'’\-]*(?: [^\W\d_a-z][\w'’\-]+){0,2}"
+_VANC = re.compile(rf"^((?:{_SUR} [A-Z]{{1,3}}(?:, ?|\. ))+(?:et al\.?,? |dkk\.?,? )?)")
+_NATURE = re.compile(rf"^((?:{_SUR}, {_INI}(?:, ?| ?& ?| and |; ?|(?=et al)| )?)+(?:et al\.? ?)?)")
+
+
+def _authors(text):
+    """Return (list, truncated)."""
+    text = re.sub(r"[*_]", "", text).strip(" .,;:")
+    text = re.sub(r"\((?:eds?|ed|penyunting)\.?\)", "", text, flags=re.I)
+    trunc = bool(re.search(r"\b(et al|dkk)\b|\.\s?\.\s?\.|…", text))
+    text = re.sub(r",?\s*\b(et al|dkk)\b\.?", "", text).replace("…", ",")
+    text = re.sub(r"\.\s?\.\s?\.", ",", text)
+    if not text or len(text) > 1500:
+        return [], trunc
+    out = []
+    if ";" in text:
+        for p in text.split(";"):
+            fam, _, giv = p.strip(" ,&").partition(",")
+            if fam:
+                out.append({"family": fam.strip(), "given": giv.strip()})
+        return out, trunc
+    text = re.sub(r"\s*,?\s*(?:&|\band\b|\bdan\b)\s*", ", ", text)
+    parts = [p.strip() for p in text.split(",") if p.strip()]
+    is_ini = lambda s: bool(re.fullmatch(r"(?:[A-Z]\.?[ -]?){1,4}", s))
+    i = 0
+    while i < len(parts):
+        p = parts[i]
+        m = re.fullmatch(r"(.+?) ([A-Z]{1,3})", p)
+        lead = re.fullmatch(rf"({_INI})\s*(.+)", p)
+        if i + 1 < len(parts) and is_ini(parts[i + 1]) and not lead:
+            out.append({"family": p, "given": parts[i + 1]})
+            i += 2
+            continue
+        if lead:
+            out.append({"family": lead[2], "given": lead[1].strip()})
+        elif m:
+            out.append({"family": m[1], "given": m[2]})
+        elif i == 0 and len(parts) > 1 and " " not in p:  # "LeCun, Yann, and Yoshua Bengio"
+            out.append({"family": p, "given": parts[1]})
+            i += 2
+            continue
+        elif " " in p and len(p.split()) <= 4 and out:
+            w = p.split()
+            out.append({"family": w[-1], "given": " ".join(w[:-1])})
+        else:
+            out.append({"family": p, "given": ""})
+        i += 1
+    return out, trunc
+
+
+def _cut_title(s):
+    """Title up to the first sentence end that is not an abbreviation or an initial."""
+    for m in re.finditer(r"[.?!](?=\s|$)", s):
+        before = s[:m.start()]
+        if m.group() == "." and re.search(r"(?:\b[A-Z]|\b(?:vol|no|ed|eds|vs|dr|st|jr|sp|spp|approx|dll|dkk))$", before, re.I if len(before) > 1 and before[-2:].islower() else 0):
+            continue
+        return (before + (m.group() if m.group() in "?!" else "")).strip(), s[m.end():].strip()
+    return s.strip(), ""
+
+
+def kind_of(raw):
+    r = raw.lower()
+    if re.search(r"\b(skripsi|tesis|disertasi|thesis|dissertation)\b", r):
+        return "thesis"
+    if re.search(r"\b(undang-undang|peraturan (pemerintah|presiden|menteri|kepala|badan|daerah|bapeten)|keputusan (presiden|menteri|kepala)|"
+                 r"perka bapeten|perpres|permen\w*|lembaran negara|uu no)", r):
+        return "regulation"
+    if re.search(r"arxiv|biorxiv|medrxiv|preprint|ssrn", r):
+        return "preprint"
+    if re.search(r"\b(prosiding|proceedings|proc\.|conference|konferensi|symposium|seminar nasional)", r):
+        return "proceedings"
+    if re.search(r"\b(technical report|tech\. rep|laporan|report no|iaea-tecdoc|nureg|safety series|safety standards)", r):
+        return "report"
+    if re.search(r"\bisbn\b|\b(\d+(st|nd|rd|th) ed|edisi|edition)\b|\b(press|wiley|penerbit|springer-verlag|mcgraw)\b", r) \
+            and not re.search(r"\d+\s?\(\d+\)|vol\.", r):
+        return "book"
+    if re.search(r"accessed|diakses|retrieved from", r) and not re.search(r"doi", r):
+        return "webpage"
+    return "article"
+
+
+def parse_reference(raw):
+    s = LABEL.sub("", raw.strip())
+    s = " ".join(s.split())
+    f = dict(authors=[], authors_truncated=False, year=None, year_suffix="", title=None, container=None, volume=None,
+             issue=None, pages=None, doi=clean_doi(s), url=None, arxiv=None, pmid=None, isbn=None, kind=kind_of(s), parse_notes=[])
+    m = re.search(r"https?://[^\s>\]]+", s)
+    if m and "doi.org/" not in m.group():
+        f["url"] = m.group().rstrip(".,;)")
+    m = re.search(r"arxiv[:./\s]*(?:abs/|pdf/)?(\d{4}\.\d{4,5}(?:v\d+)?)", s, re.I)
+    f["arxiv"] = m[1] if m else None
+    m = re.search(r"PMID:?\s*(\d{4,9})", s, re.I)
+    f["pmid"] = m[1] if m else None
+    m = re.search(r"ISBN(?:-1[03])?:?\s*([\dXx][\dXx\- ]{8,16}[\dXx])", s)
+    f["isbn"] = re.sub(r"[^\dXx]", "", m[1]).upper() if m else None
+    body = re.sub(r"(?:https?://|doi:?\s*|arxiv:?\s*|ISBN\S*\s*)\S+", " ", s, flags=re.I)
+    body = " ".join(re.sub(r"\b10\.\d{4,9}/\S+", " ", body).split())
+    plain = re.sub(r"[*_]", "", body)
+
+    y = (re.search(r"\((?:[A-Za-z]+\.?\s+)?((?:1[6-9]|20)\d{2})([a-z])?(?:,[^)]*)?\)", plain)
+         or re.search(r"(?<=\. )((?:1[6-9]|20)\d{2})([a-z])?(?=[;.\s:])", plain))
+    if not y:
+        ys = [m for m in re.finditer(r"(?<![\d–-])((?:1[6-9]|20)\d{2})([a-z])?(?![\d–-])", plain)]
+        y = ys[-1] if ys else None
+    if y:
+        f["year"], f["year_suffix"] = int(y[1]), y[2] or ""
+
+    rest = ""
+    q = re.search(r"[“\"„]([^”\"]{6,400})[”\"]", plain) or re.search(r"(?<=[\s,])[‘']([^’']{6,400})[’'](?=[\s,.])", plain)
+    apa = re.match(r"^(.{2,900}?)[.,]?\s*\((?:[A-Za-z]+\.?\s+)?(?:1[6-9]|20)\d{2}[a-z]?(?:,[^)]*)?\)[.,:]?\s*(.+)$", plain)
+    if q:
+        f["title"] = q[1].strip(" ,.")
+        head, rest = plain[:q.start()], plain[q.end():]
+        head = re.sub(r"[,(\s]*(?:1[6-9]|20)\d{2}[a-z]?\)?[.,\s]*$", "", head)
+    elif apa and len(apa[2]) > 12 and not re.match(r"^\W*$", apa[2]) and not _NATURE.fullmatch(apa[1] + " ") is None \
+            or apa and len(apa[2]) > 12 and not re.search(r"\d", apa[1]):
+        head = apa[1]
+        f["title"], rest = _cut_title(apa[2])
+    else:
+        m = _VANC.match(plain) or _NATURE.match(plain)
+        if m:
+            head = m[1]
+            tail = plain[m.end():]
+            f["title"], rest = _cut_title(re.sub(r"^\(?(?:1[6-9]|20)\d{2}[a-z]?\)?[.,]?\s*", "", tail))
+        else:
+            head, tail = _cut_title(plain)
+            tail = re.sub(r"^\(?(?:1[6-9]|20)\d{2}[a-z]?\)?[.,]\s*", "", tail)
+            f["title"], rest = _cut_title(tail)
+            f["parse_notes"].append("author/title boundary guessed")
+    f["authors"], f["authors_truncated"] = _authors(head)
+    f["title"] = re.sub(r"\s*\[[^\]]*\]$", "", (f["title"] or "")).strip(" .,") or None
+
+    m = (re.search(r"\bvol(?:ume)?\.?\s*(\w+)", rest, re.I) or re.search(r"(?<![\d(–-])(\d{1,4})\s?\(\s?(?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12}\)", rest)
+         or re.search(r";\s?(\d{1,4})\s?[:(]", rest) or re.search(r"(?<!\d)(\d{1,4}), ?(?:pp?\. ?)?[a-z]?\d+\s?[-–]", rest))
+    f["volume"] = m[1] if m else None
+    m = re.search(r"\b(?:no|issue|nomor)\.?\s*(\w+)", rest, re.I) or re.search(r"\d\s?\(\s?((?!(?:19|20)\d{2}\))[\w\-–/ .]{1,12})\)", rest)
+    f["issue"] = m[1].strip() if m else None
+    m = (re.search(r"\b(?:pp?|hlm|hal)\.?\s*([A-Za-z]?\d+(?:\s?[-–—]{1,2}\s?[A-Za-z]?\d+)?)", rest, re.I)
+         or re.search(r"[:,]\s?([A-Za-z]?\d+\s?[-–—]{1,2}\s?[A-Za-z]?\d+)", rest)
+         or re.search(r"\)\s?:\s?([A-Za-z]?\d+)", rest) or re.search(r"\d\(\w+\),\s([A-Za-z]?\d{2,})(?=\W|$)", rest))
+    m = m or re.search(r"\d:\s?([A-Za-z]?\d+)(?=\W|$)", rest)
+    f["pages"] = re.sub(r"\s", "", m[1]) if m else None
+    c = re.split(r",?\s*\b(?:vol(?:ume)?\.?\s*\d|no\.\s*\d|pp?\.\s*\d|hlm\.|(?:1[6-9]|20)\d{2})|[.,;]?\s*\(?\d+\s?[(:,;]|\s\d+\b", rest, maxsplit=1, flags=re.I)[0]
+    c = re.sub(r"^(?:in|dalam)[:\s]+", "", c.strip(" .,;:("), flags=re.I)
+    f["container"] = c if 1 < len(c) < 200 and re.search("[A-Za-z]", c) else None
+    m = re.search(r"\s*\(([^()]*\b(?:ed\.|edition|edisi|ed)[^()]*)\)\s*$", f["title"] or "", re.I)
+    f["edition"] = m[1] if m else None
+    if m:
+        f["title"] = f["title"][:m.start()]
+    if f["kind"] == "article" and re.match(r"^[A-Z][\w .]+:\s?[A-Z][\w &.]+$", rest.strip(" .")) and not f["volume"]:
+        f["kind"] = "book"  # "City: Publisher"
+    f["publisher"] = None
+    if f["kind"] == "book" and f["container"]:
+        f["publisher"], f["container"] = f["container"], None
+    for a in f["authors"]:
+        if re.fullmatch(r"(?:[A-Z]\.[ -]?)*[A-Z]", a["given"]) and ("." in a["given"] or "." in head):
+            a["given"] += "."
+    for k in ("title", "year"):
+        if not f[k]:
+            f["parse_notes"].append(f"{k} not found")
+    if not f["authors"]:
+        f["parse_notes"].append("authors not found")
+    return f
+
+
+# -- lists --------------------------------------------------------------------
+def split_references(block):
+    lines = [ln.strip() for ln in block.replace("\r", "").split("\n")]
+    lines = [re.sub(r"^[-*•]\s+", "", ln) for ln in lines]
+    out = []
+    if sum(bool(LABEL.match(ln)) for ln in lines) >= max(1, 0.3 * len([x for x in lines if x])):
+        for ln in lines:
+            if LABEL.match(ln):
+                out.append(ln)
+            elif ln and out:
+                out[-1] += " " + ln
+        return out
+    if len(re.findall(r"\n\s*\n", block.strip())) >= 1:
+        return [" ".join(p.split()) for p in re.split(r"\n\s*\n", "\n".join(lines).strip()) if p.strip()]
+    for ln in filter(None, lines):
+        done = out and re.search(r"(?:1[6-9]|20)\d{2}", out[-1]) and re.search(r"[.\d/a-z)]$", out[-1])
+        if out and not (done and re.match(r"[^\W\d_a-z][\w'’\-]+(?:[ ,.]|$)", ln) and re.search(r"[.,(]", ln[:60])):
+            out[-1] += " " + ln
+        else:
+            out.append(ln)
+    return out
+
+
+def _entry(i, raw, fields, label=None, key=None):
+    return {"id": f"R{i}", "label": label, "key": key, "raw": raw, **fields}
+
+
+def _bibtex(text):
+    out, i = [], 0
+    while (m := re.compile(r"@(\w+)\s*\{\s*([^,\s]+)\s*,").search(text, i)):
+        depth, j = 1, m.end()
+        while j < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[j], 0)
+            j += 1
+        i = j
+        if m[1].lower() in ("comment", "string", "preamble"):
+            continue
+        body, f = text[m.end():j - 1], {}
+        for k in re.finditer(r"(\w[\w\-]*)\s*=\s*", body):
+            p = k.end()
+            if p >= len(body) or body[:k.start()].count("{") != body[:k.start()].count("}"):
+                continue
+            if body[p] == "{":
+                d, q = 1, p + 1
+                while q < len(body) and d:
+                    d += {"{": 1, "}": -1}.get(body[q], 0)
+                    q += 1
+                v = body[p + 1:q - 1]
+            elif body[p] == '"':
+                v = body[p + 1:body.find('"', p + 1)]
+            else:
+                v = re.match(r"[^,\n]*", body[p:])[0]
+            f.setdefault(k[1].lower(), " ".join(v.split()))
+        out.append((m[1].lower(), m[2], f, text[m.start():j]))
+    return out
+
+
+_TEX = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", "c": "\u0327", "v": "\u030c", "=": "\u0304"}
+
+
+def _untex(s):
+    import unicodedata
+    s = re.sub(r"\\([\"'`^~=cv])\s*\{?\\?([A-Za-z])\}?", lambda m: unicodedata.normalize("NFC", m[2] + _TEX[m[1]]), s or "")
+    return re.sub(r"[{}]", "", s.replace("\\&", "&").replace("\\o", "ø").replace("--", "–")).strip()
+
+
+def _names(s):
+    out = []
+    for n in re.split(r"\s+and\s+", s or ""):
+        if not n.strip() or n.strip() == "others":
+            continue
+        fam, _, giv = n.partition(",")
+        if not giv:
+            w = n.split()
+            fam, giv = w[-1], " ".join(w[:-1])
+        out.append({"family": _untex(fam), "given": _untex(giv)})
+    return out
+
+
+_BIBKIND = {"book": "book", "inbook": "book", "incollection": "book", "inproceedings": "proceedings", "conference": "proceedings",
+            "phdthesis": "thesis", "mastersthesis": "thesis", "thesis": "thesis", "techreport": "report", "online": "webpage"}
+
+
+def _structured(kind, authors, trunc, year, title, container, vol, iss, pages, doi, url, isbn, pmid=None, arxiv=None):
+    y = re.search(r"\d{4}", str(year or ""))
+    f = dict(authors=authors, authors_truncated=trunc, year=int(y[0]) if y else None, year_suffix="", title=title or None,
+             container=container or None, volume=vol or None, issue=iss or None, pages=pages or None, doi=clean_doi(doi),
+             url=url or None, arxiv=arxiv, pmid=pmid, isbn=re.sub(r"[^\dXx]", "", isbn or "") or None, kind=kind, parse_notes=[])
+    f["structured"] = True
+    return f
+
+
+def from_bibtex(text):
+    refs = []
+    for typ, key, f, raw in _bibtex(text):
+        g = lambda k: _untex(f.get(k, ""))
+        eprint = f.get("eprint", "") if "arxiv" in (f.get("archiveprefix", "") + f.get("eprinttype", "")).lower() else ""
+        m = re.search(r"arxiv\D{0,5}(\d{4}\.\d{4,5})", g("journal"), re.I)
+        ax = eprint or (m[1] if m else None)
+        refs.append(_entry(len(refs) + 1, raw, _structured(
+            "preprint" if ax and not f.get("doi") else _BIBKIND.get(typ, "article"), _names(f.get("author") or f.get("editor")),
+            "others" in f.get("author", ""), g("year") or g("date"), g("title"), g("journal") or g("journaltitle") or g("booktitle"),
+            g("volume"), g("number"), g("pages") or g("eid"), f.get("doi"), f.get("url"), f.get("isbn"), arxiv=ax or None), key=key))
+    return refs
+
+
+def from_ris(text):
+    refs, cur, raw = [], {}, []
+    for ln in text.splitlines():
+        m = re.match(r"^([A-Z][A-Z0-9])  -\s?(.*)$", ln)
+        if not m:
+            continue
+        raw.append(ln)
+        if m[1] != "ER":
+            cur.setdefault(m[1], []).append(m[2].strip())
+            continue
+        g = lambda *ks: next((cur[k][0] for k in ks if cur.get(k)), "")
+        kind = {"BOOK": "book", "CHAP": "book", "CONF": "proceedings", "CPAPER": "proceedings", "THES": "thesis", "RPRT": "report",
+                "ELEC": "webpage", "UNPB": "preprint"}.get(g("TY"), "article")
+        pages = "-".join(filter(None, (g("SP"), g("EP")))) if "-" not in g("SP") else g("SP")
+        sn = g("SN")
+        refs.append(_entry(len(refs) + 1, "\n".join(raw), _structured(
+            kind, [n for a in cur.get("AU", cur.get("A1", [])) for n in _names(a)], False, g("PY", "Y1", "DA"), g("TI", "T1"),
+            g("JO", "JF", "T2", "JA"), g("VL"), g("IS"), pages, g("DO"), g("UR"),
+            sn if len(re.sub(r"[^\dXx]", "", sn)) in (10, 13) else ""), key=g("ID") or None))
+        cur, raw = {}, []
+    return refs
+
+
+def from_csljson(text):
+    refs = []
+    kinds = {"book": "book", "chapter": "book", "paper-conference": "proceedings", "thesis": "thesis", "report": "report",
+             "webpage": "webpage", "legislation": "regulation"}
+    for it in json.loads(text):
+        dp = ((it.get("issued") or {}).get("date-parts") or [[None]])[0]
+        refs.append(_entry(len(refs) + 1, json.dumps(it, ensure_ascii=False), _structured(
+            kinds.get(it.get("type"), "article"),
+            [{"family": a.get("family") or a.get("literal") or "", "given": a.get("given") or ""} for a in it.get("author") or []],
+            False, dp[0] if dp else None, it.get("title"), it.get("container-title"), str(it.get("volume") or ""),
+            str(it.get("issue") or ""), it.get("page"), it.get("DOI"), it.get("URL"), it.get("ISBN")), key=str(it.get("id"))))
+    return refs
+
+
+def extract(path, as_list=False):
+    """Return {"source","text","body","refs","ref_span","notes","warnings"}."""
+    path = pathlib.Path(path)
+    ext = path.suffix.lower()
+    text, notes = read_text(path)
+    base = {"source": path.name, "text": text, "body": "", "ref_span": None, "notes": notes,
+            "warnings": injection_flags(text, path.name)}
+    if ext in (".bib", ".ris") or ext == ".json":
+        refs = {".bib": from_bibtex, ".ris": from_ris, ".json": from_csljson}[ext](text)
+        return {**base, "refs": refs}
+    heads = list(HEADING.finditer(text))
+    if heads and not as_list:
+        start = heads[-1].end()
+        t = TAIL.search(text, start + 1)
+        end = t.start() if t else len(text)
+        base["body"], base["ref_span"] = text[:heads[-1].start()], [start, end]
+        block = text[start:end]
+    else:
+        block = text
+        base["ref_span"] = [0, len(text)]
+        if not as_list:
+            notes.append("No reference-list heading found: the whole input was read as a reference list.")
+    refs = []
+    for raw in split_references(block):
+        if len(raw) < 8:
+            continue
+        m = LABEL.match(raw)
+        label = next((g for g in m.groups() if g), None) if m else None
+        refs.append(_entry(len(refs) + 1, raw, parse_reference(raw), label=label))
+    return {**base, "refs": refs}

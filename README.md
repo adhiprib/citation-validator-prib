@@ -1,0 +1,128 @@
+# Citation Validator PRIB
+
+[Bahasa Indonesia](README.id.md)
+
+An agent skill that checks references by evidence: whether each work exists, whether its metadata is right, whether it was
+retracted, whether citations and reference list match, and whether the citation style is consistent. It works with Claude,
+is prepared for ChatGPT Skills, and also runs as a plain command-line tool.
+
+Language models can write references that look real and are not. This tool never marks a reference as verified from memory.
+Every positive result carries a link to the record and the date it was read.
+
+## Example
+
+`examples/demo_references.md` holds eleven references. Three contain deliberate errors. The result, from replies recorded
+on 25 December 2026 (full report in [`examples/report_en.md`](examples/report_en.md)):
+
+| Reference | Result | Why |
+|---|---|---|
+| LeCun 2015, "Deep learning" | VERIFIED | all fields agree |
+| Khakim 2015, Indonesian journal, no DOI given | VERIFIED | found by title; the DOI is proposed |
+| Real DOI with an invented title | METADATA_MISMATCH | the DOI belongs to "Deep learning" |
+| Invented article with an invented DOI | NOT_FOUND | doi.org has no such DOI |
+| Wakefield 1998 | VERIFIED, RETRACTED | the paper exists and was retracted in 2010 |
+| Wolfe-Simon 2011 | VERIFIED, RETRACTED | retracted in 2025 |
+| Vaswani 2017, arXiv | VERIFIED | through DataCite |
+| Incropera 2007, textbook | ACCESS_ERROR | Open Library could not be reached in that session |
+| Indonesian law no. 10/1997 | UNVERIFIABLE | laws are not in these indexes |
+| Dibyo, wrong year and pages | METADATA_MISMATCH | both fields are named, with the recorded values |
+| Parkevich 2018 | VERIFIED, CORRECTED | a correction was published in 2019 |
+
+## Install
+
+### Claude (web or desktop app)
+
+Claude now lists skills under **Plugins**, so this skill is uploaded as a plugin.
+
+1. Download `citation-validator-prib.zip` from the releases page. Do not unzip it.
+2. In Claude, open **Settings** and choose **Plugins**.
+3. Scroll to the bottom of the list and click **Find and add more plugins**. You can also go straight to
+   <https://claude.ai/plugins>.
+4. Click **Add**, then **Upload plugin**, and choose the ZIP file.
+5. The skill now appears under **Your plugins**. Start a new chat and ask: "Check the references in this manuscript."
+
+Skills need code execution: **Settings > Capabilities**, "Create and edit files". If your sidebar still shows **Customize**, use
+**Customize > Skills > + > Create skill > Upload a skill**. If there is no upload option on a Team or Enterprise plan, an owner may
+have turned it off. Menu names change; [Claude's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+has the current ones (last checked on 25 December 2026).
+
+### Claude Code
+
+Copy the folder to `~/.claude/skills/citation-validator-prib`.
+
+### ChatGPT
+
+Use `skill.zip`. It has the same content plus `agents/openai.yaml`. The upload to ChatGPT has not been tested.
+
+### Command line
+
+Python 3.10 or later. Citation style output needs `citeproc-py`, which needs Python 3.11 or later.
+
+```bash
+pip install -r requirements.txt        # pypdf for PDF input, citeproc-py for style output
+python scripts/cv.py audit paper.docx --out audit --lang en
+```
+
+The audit itself uses only the Python standard library.
+
+## Use
+
+Ask in plain words:
+
+- "Check whether the references in this manuscript are real."
+- "Were any of these papers retracted?"
+- "Do my citations match my reference list?"
+- "Convert this from APA to IEEE."
+
+Or run a command:
+
+| Command | What it does |
+|---|---|
+| `cv.py extract FILE` | shows the parsed references and citations |
+| `cv.py audit FILE --out DIR` | full audit; writes `report.md`, `audit.csv`, `audit.json` |
+| `cv.py format FILE [--style ieee]` | lists style problems, changes nothing |
+| `cv.py render FILE --style asme` | prints the list in another style |
+| `cv.py convert FILE --style ieee --out NEW.md --i-confirm-conversion` | writes a converted copy and an old-to-new mapping |
+
+Input: `.txt`, `.md`, `.docx`, `.pdf`, `.bib`, `.ris`, CSL `.json`. Styles: IEEE, Vancouver, Elsevier numeric, ASME, ASCE, APA 7,
+Harvard, Chicago, Nature, ACS, AMA, MLA (list only), or any `.csl` file.
+
+## Access and keys
+
+No key is required. These environment variables help with long lists:
+
+| Variable | Effect |
+|---|---|
+| `CVP_MAILTO` | your email address, for Crossref's faster pool |
+| `OPENALEX_API_KEY` | OpenAlex often refuses searches without a key |
+| `S2_API_KEY`, `NCBI_API_KEY` | higher limits |
+
+If the assistant's sandbox has no internet access, the tool lists the URLs it needs and accepts the replies from a browser.
+Hosts: `api.crossref.org`, `doi.org`, `api.datacite.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
+`api.semanticscholar.org`, `export.arxiv.org`, `openlibrary.org`.
+
+Your manuscript stays on the machine. Only titles, first authors, years and identifiers are sent.
+
+## Limits
+
+- NOT_FOUND does not prove that a reference was invented, and NO_NOTICE_FOUND does not prove that a paper was never retracted.
+- Reference lists from PDFs and unusual styles can be parsed wrongly. Check the parsed fields.
+- GARUDA has no public API that we could find. Those entries need a look by hand.
+- For claims, the tool proves that a passage exists in the source. Whether it supports the claim is a human judgement.
+- Word files are read but never edited, so live Zotero or Mendeley fields are safe.
+
+## Tests
+
+```bash
+pip install pytest && python -m pytest tests          # 88 tests, no network
+python tests/live_check.py                            # real services
+```
+
+All 88 offline tests pass. The live check has not been run yet: the development sandbox could not reach the services. The
+replies used in the example were read in a browser instead. These adapters have been tested with mock replies only:
+PubMed, arXiv, Semantic Scholar and Open Library. See [`docs/AUDIT.md`](docs/AUDIT.md) for the review of seven related
+projects and the design decisions.
+
+## Licence
+
+Code and text: MIT. CSL styles in `assets/csl`: CC BY-SA 3.0, from the [Citation Style Language project](https://citationstyles.org/).

@@ -1,0 +1,968 @@
+[
+ {
+  "url": "https://api.crossref.org/works/10.1038/nature14539",
+  "status": 200,
+  "accessed": "2026-12-25T04:20:00Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "DOI": "10.1038/nature14539",
+    "type": "journal-article",
+    "title": [
+     "Deep learning"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2015,
+       5,
+       27
+      ]
+     ]
+    },
+    "container-title": [
+     "Nature"
+    ],
+    "volume": "521",
+    "issue": "7553",
+    "page": "436-444",
+    "author": [
+     {
+      "family": "LeCun",
+      "given": "Yann"
+     },
+     {
+      "family": "Bengio",
+      "given": "Yoshua"
+     },
+     {
+      "family": "Hinton",
+      "given": "Geoffrey"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works/10.1016/s0140-6736%2897%2911096-0",
+  "status": 200,
+  "accessed": "2026-12-25T04:26:00Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "DOI": "10.1016/s0140-6736(97)11096-0",
+    "type": "journal-article",
+    "title": [
+     "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       1998,
+       2
+      ]
+     ]
+    },
+    "container-title": [
+     "The Lancet"
+    ],
+    "volume": "351",
+    "issue": "9103",
+    "page": "637-641",
+    "author": [
+     {
+      "family": "Wakefield",
+      "given": "AJ"
+     },
+     {
+      "family": "Murch",
+      "given": "SH"
+     },
+     {
+      "family": "Anthony",
+      "given": "A"
+     },
+     {
+      "family": "Linnell",
+      "given": "J"
+     },
+     {
+      "family": "Casson",
+      "given": "DM"
+     },
+     {
+      "family": "Malik",
+      "given": "M"
+     },
+     {
+      "family": "Berelowitz",
+      "given": "M"
+     },
+     {
+      "family": "Dhillon",
+      "given": "AP"
+     },
+     {
+      "family": "Thomson",
+      "given": "MA"
+     },
+     {
+      "family": "Harvey",
+      "given": "P"
+     },
+     {
+      "family": "Valentine",
+      "given": "A"
+     },
+     {
+      "family": "Davies",
+      "given": "SE"
+     },
+     {
+      "family": "Walker-Smith",
+      "given": "JA"
+     }
+    ],
+    "updated-by": [
+     {
+      "type": "correction",
+      "DOI": "10.1016/s0140-6736(04)15715-2",
+      "source": "retraction-watch",
+      "updated": {
+       "date-parts": [
+        [
+         2004,
+         3,
+         6
+        ]
+       ]
+      }
+     },
+     {
+      "type": "retraction",
+      "DOI": "10.1016/s0140-6736(10)60175-4",
+      "source": "retraction-watch",
+      "updated": {
+       "date-parts": [
+        [
+         2010,
+         2,
+         6
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works/10.1088/1361-6595/aaebdb",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:57Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "DOI": "10.1088/1361-6595/aaebdb",
+    "type": "journal-article",
+    "title": [
+     "Mechanisms responsible for the initiation of a fast breakdown in an atmospheric discharge"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       11,
+       1
+      ]
+     ]
+    },
+    "container-title": [
+     "Plasma Sources Science and Technology"
+    ],
+    "volume": "27",
+    "issue": "11",
+    "page": "11LT01",
+    "author": [
+     {
+      "family": "Parkevich",
+      "given": "E V"
+     },
+     {
+      "family": "Ivanenkov",
+      "given": "G V"
+     },
+     {
+      "family": "Medvedev",
+      "given": "M A"
+     },
+     {
+      "family": "Khirianova",
+      "given": "A I"
+     },
+     {
+      "family": "Selyukov",
+      "given": "A S"
+     },
+     {
+      "family": "Agafonov",
+      "given": "A V"
+     },
+     {
+      "family": "Mingaleev",
+      "given": "A R"
+     },
+     {
+      "family": "Shelkovenko",
+      "given": "T A"
+     },
+     {
+      "family": "Pikuz",
+      "given": "S A"
+     }
+    ],
+    "updated-by": [
+     {
+      "type": "correction",
+      "DOI": "10.1088/1361-6595/ab245f",
+      "source": "publisher",
+      "updated": {
+       "date-parts": [
+        [
+         2019,
+         7,
+         11
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works/10.1234/fake.2020.001",
+  "status": 404,
+  "accessed": "2026-12-25T04:20:00Z",
+  "via": "browser, trimmed",
+  "body": "Resource not found."
+ },
+ {
+  "url": "https://doi.org/ra/10.1234/fake.2020.001",
+  "status": 200,
+  "accessed": "2026-12-25T04:20:00Z",
+  "via": "browser, trimmed",
+  "body": [
+   {
+    "DOI": "10.1234/fake.2020.001",
+    "status": "DOI does not exist"
+   }
+  ]
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=Analisis+keselamatan+termohidrolik+bulk+shielding+reaktor+Kartini+Khakim+2015&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:13Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.17146/tdm.2015.17.3.2321",
+      "type": "journal-article",
+      "title": [
+       "ANALISIS KESELAMATAN TERMOHIDROLIK BULK SHIELDING REAKTOR KARTINI"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2015,
+         12,
+         18
+        ]
+       ]
+      },
+      "container-title": [
+       "Jurnal Teknologi Reaktor Nuklir Tri Dasa Mega"
+      ],
+      "volume": "17",
+      "issue": "3",
+      "page": "115-126",
+      "author": [
+       {
+        "family": "Khakim",
+        "given": "Azizul"
+       }
+      ]
+     },
+     {
+      "DOI": "10.17146/gnd.2005.8.2.182",
+      "type": "journal-article",
+      "title": [
+       "ANALISIS KESELAMATAN REAKTOR KARTINI BERDASAR KEJADIAN PEMICU YANG DIPOSTULASIKAN"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2005,
+         7,
+         20
+        ]
+       ]
+      },
+      "container-title": [
+       "GANENDRA Majalah IPTEK Nuklir"
+      ],
+      "volume": "8",
+      "issue": "2",
+      "author": [
+       {
+        "family": "Sardjono",
+        "given": "Yohannes"
+       },
+       {
+        "family": "Priyono",
+        "given": "Eko"
+       },
+       {
+        "family": "Syarip",
+        "given": "Syarip"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=Convolutional+networks+for+reactor+core+monitoring+LeCun+2015&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:18Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.1109/hotchips.2015.7477328",
+      "type": "proceedings-article",
+      "title": [
+       "Deep learning &amp; convolutional networks"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2015,
+         8
+        ]
+       ]
+      },
+      "container-title": [
+       "2015 IEEE Hot Chips 27 Symposium (HCS)"
+      ],
+      "page": "1-95",
+      "author": [
+       {
+        "family": "LeCun",
+        "given": "Yann"
+       }
+      ]
+     },
+     {
+      "DOI": "10.1109/cvpr.2015.7298664",
+      "type": "proceedings-article",
+      "title": [
+       "Efficient object localization using Convolutional Networks"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2015,
+         6
+        ]
+       ]
+      },
+      "container-title": [
+       "2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+      ],
+      "page": "648-656",
+      "author": [
+       {
+        "family": "Tompson",
+        "given": "Jonathan"
+       },
+       {
+        "family": "Goroshin",
+        "given": "Ross"
+       },
+       {
+        "family": "Jain",
+        "given": "Arjun"
+       },
+       {
+        "family": "LeCun",
+        "given": "Yann"
+       },
+       {
+        "family": "Bregler",
+        "given": "Christoph"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=Quantum+neutron+lattices+for+self-healing+reactor+vessels+Pranowo+2020&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:21Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.1520/e2956-14",
+      "type": "standard",
+      "title": [
+       "Guide for Monitoring the Neutron Exposure of LWR Reactor Pressure Vessels"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         null
+        ]
+       ]
+      },
+      "author": [
+       {
+        "name": "E10 Committee"
+       }
+      ]
+     },
+     {
+      "DOI": "10.1520/e2956-21",
+      "type": "standard",
+      "title": [
+       "Guide for Monitoring the Neutron Exposure of LWR Reactor Pressure Vessels"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         null
+        ]
+       ]
+      },
+      "author": [
+       {
+        "name": "E10 Committee"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=A+bacterium+that+can+grow+by+using+arsenic+instead+of+phosphorus+Wolfe-Simon+2011&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:27Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.1126/science.1201381",
+      "type": "journal-article",
+      "title": [
+       "Comment on “A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus”"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2011,
+         6,
+         3
+        ]
+       ]
+      },
+      "container-title": [
+       "Science"
+      ],
+      "volume": "332",
+      "issue": "6034",
+      "page": "1149-1149",
+      "author": [
+       {
+        "family": "Oehler",
+        "given": "Stefan"
+       }
+      ]
+     },
+     {
+      "DOI": "10.1126/science.1201551",
+      "type": "journal-article",
+      "title": [
+       "Comment on “A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus”"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2011,
+         6,
+         3
+        ]
+       ]
+      },
+      "container-title": [
+       "Science"
+      ],
+      "volume": "332",
+      "issue": "6034",
+      "page": "1149-1149",
+      "author": [
+       {
+        "family": "Foster",
+        "given": "Patricia L."
+       }
+      ]
+     },
+     {
+      "DOI": "10.1126/science.1197258",
+      "type": "journal-article",
+      "title": [
+       "RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2011,
+         6,
+         3
+        ]
+       ]
+      },
+      "container-title": [
+       "Science"
+      ],
+      "volume": "332",
+      "issue": "6034",
+      "page": "1163-1166",
+      "author": [
+       {
+        "family": "Wolfe-Simon",
+        "given": "Felisa"
+       },
+       {
+        "family": "Blum",
+        "given": "Jodi Switzer"
+       },
+       {
+        "family": "Kulp",
+        "given": "Thomas R."
+       },
+       {
+        "family": "Gordon",
+        "given": "Gwyneth W."
+       },
+       {
+        "family": "Hoeft",
+        "given": "Shelley E."
+       },
+       {
+        "family": "Pett-Ridge",
+        "given": "Jennifer"
+       },
+       {
+        "family": "Stolz",
+        "given": "John F."
+       },
+       {
+        "family": "Webb",
+        "given": "Samuel M."
+       },
+       {
+        "family": "Weber",
+        "given": "Peter K."
+       },
+       {
+        "family": "Davies",
+        "given": "Paul C. W."
+       },
+       {
+        "family": "Anbar",
+        "given": "Ariel D."
+       },
+       {
+        "family": "Oremland",
+        "given": "Ronald S."
+       }
+      ],
+      "updated-by": [
+       {
+        "type": "retraction",
+        "DOI": "10.1126/science.adu5488",
+        "source": "retraction-watch",
+        "updated": {
+         "date-parts": [
+          [
+           2025,
+           7,
+           24
+          ]
+         ]
+        }
+       },
+       {
+        "type": "expression_of_concern",
+        "DOI": "10.1126/science.1208877",
+        "source": "retraction-watch",
+        "updated": {
+         "date-parts": [
+          [
+           2011,
+           6,
+           3
+          ]
+         ]
+        }
+       },
+       {
+        "type": "retraction",
+        "DOI": "10.1126/science.adu5488",
+        "source": "publisher",
+        "updated": {
+         "date-parts": [
+          [
+           2025,
+           7,
+           24
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=Undang-Undang+Nomor+10+Tahun+1997+tentang+Ketenaganukliran+Republik+Indonesia+1997&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:35Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.31219/osf.io/8e6an",
+      "type": "posted-content",
+      "title": [
+       "Undang-Undang Republik Indonesia Nomor 16 Tahun 2019 tentang Perubahan Atas Undang-Undang Nomor 1 Tahun T974 tentang Perkawinan"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2019,
+         12,
+         2
+        ]
+       ]
+      },
+      "author": [
+       {
+        "family": "Telaumbanua",
+        "given": "Dalinama"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.crossref.org/works?query.bibliographic=Analisis+desain+proses+sistem+pendingin+pada+reaktor+riset+inovatif+50+MW+Dibyo+2016&rows=20",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:43Z",
+  "via": "browser, trimmed",
+  "body": {
+   "status": "ok",
+   "message": {
+    "items": [
+     {
+      "DOI": "10.17146/tdm.2015.17.1.2235",
+      "type": "journal-article",
+      "title": [
+       "ANALISIS DESAIN PROSES SISTEM PENDINGIN PADA REAKTOR RISET INOVATIF 50 MW"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2015,
+         8,
+         9
+        ]
+       ]
+      },
+      "container-title": [
+       "Jurnal Teknologi Reaktor Nuklir Tri Dasa Mega"
+      ],
+      "volume": "17",
+      "issue": "1",
+      "page": "19-30",
+      "author": [
+       {
+        "family": "Dibyo",
+        "given": "Sukmanto"
+       },
+       {
+        "family": "Hastuti",
+        "given": "Endiah Puji"
+       },
+       {
+        "family": "Irianto",
+        "given": "Ign. Djoko"
+       }
+      ]
+     },
+     {
+      "DOI": "10.17146/tdm.2015.17.3.2327",
+      "type": "journal-article",
+      "title": [
+       "OPTIMASI DESAIN TERMOHIDROLIKA TERAS DAN SISTEM PENDINGIN REAKTOR RISET INOVATIF DAYA TINGGI"
+      ],
+      "issued": {
+       "date-parts": [
+        [
+         2015,
+         12,
+         18
+        ]
+       ]
+      },
+      "container-title": [
+       "Jurnal Teknologi Reaktor Nuklir Tri Dasa Mega"
+      ],
+      "volume": "17",
+      "issue": "3",
+      "page": "127-140",
+      "author": [
+       {
+        "family": "Hastuti",
+        "given": "Endiah Puji"
+       },
+       {
+        "family": "Subekti",
+        "given": "Muhammad"
+       },
+       {
+        "family": "Dibyo",
+        "given": "Sukmanto"
+       },
+       {
+        "family": "Isnaini",
+        "given": "Muhammad Darwis"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Convolutional+networks+for+reactor+core+monitoring%22&format=json&resultType=core&pageSize=25",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:48Z",
+  "via": "browser, trimmed",
+  "body": {
+   "hitCount": 0,
+   "resultList": {
+    "result": []
+   }
+  }
+ },
+ {
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Quantum+neutron+lattices+for+self-healing+reactor+vessels%22&format=json&resultType=core&pageSize=25",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:48Z",
+  "via": "browser, trimmed",
+  "body": {
+   "hitCount": 0,
+   "resultList": {
+    "result": []
+   }
+  }
+ },
+ {
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Analisis+desain+proses+sistem+pendingin+pada+reaktor+riset+inovatif+50+MW%22&format=json&resultType=core&pageSize=25",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:54Z",
+  "via": "browser, trimmed",
+  "body": {
+   "hitCount": 0,
+   "resultList": {
+    "result": []
+   }
+  }
+ },
+ {
+  "url": "https://api.openalex.org/works?search=Convolutional+networks+for+reactor+core+monitoring&per-page=5",
+  "status": 200,
+  "accessed": "2026-12-25T04:36:56Z",
+  "via": "browser, trimmed",
+  "body": {
+   "results": [
+    {
+     "id": "https://openalex.org/W2972265175",
+     "doi": "https://doi.org/10.1051/epjn/2019047",
+     "title": "3D convolutional and recurrent neural networks for reactor perturbation unfolding and anomaly detection",
+     "publication_year": 2019,
+     "type": "article",
+     "is_retracted": false,
+     "authorships": [
+      {
+       "author": {
+        "display_name": "Aiden Durrant"
+       }
+      },
+      {
+       "author": {
+        "display_name": "Georgios Leontidis"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.openalex.org/works?search=Quantum+neutron+lattices+for+self-healing+reactor+vessels&per-page=5",
+  "status": 429,
+  "accessed": "2026-12-25T04:36:56Z",
+  "via": "browser, trimmed",
+  "body": {
+   "error": "Rate limit exceeded"
+  }
+ },
+ {
+  "url": "https://api.openalex.org/works?search=Undang-Undang+Nomor+10+Tahun+1997+tentang+Ketenaganukliran&per-page=5",
+  "status": 200,
+  "accessed": "2026-12-25T04:27:33Z",
+  "via": "browser, trimmed",
+  "body": {
+   "results": [
+    {
+     "doi": null,
+     "title": "Efektivitas Penyidikan Terhadap Pelanggaran Ketenaganukliran Berdasarkan Undang-Undang Republik Indonesia Nomor 10 Tahun 1997 Tentang Ketenaganukliran",
+     "publication_year": 2022,
+     "type": "article",
+     "is_retracted": false,
+     "authorships": []
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.openalex.org/works?search=Analisis+desain+proses+sistem+pendingin+pada+reaktor+riset+inovatif+50+MW&per-page=5",
+  "status": 200,
+  "accessed": "2026-12-25T04:26:00Z",
+  "via": "browser, trimmed",
+  "body": {
+   "results": [
+    {
+     "id": "https://openalex.org/W1784806555",
+     "doi": "https://doi.org/10.17146/tdm.2015.17.1.2235",
+     "title": "ANALISIS DESAIN PROSES SISTEM PENDINGIN PADA REAKTOR RISET INOVATIF 50 MW",
+     "publication_year": 2015,
+     "type": "article",
+     "is_retracted": false,
+     "authorships": [
+      {
+       "author": {
+        "display_name": "Sukmanto Dibyo"
+       }
+      },
+      {
+       "author": {
+        "display_name": "Endiah Puji Hastuti"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.datacite.org/dois/10.48550/arxiv.1706.03762",
+  "status": 200,
+  "accessed": "2026-12-25T04:26:00Z",
+  "via": "browser, trimmed",
+  "body": {
+   "data": {
+    "attributes": {
+     "doi": "10.48550/arxiv.1706.03762",
+     "titles": [
+      {
+       "title": "Attention Is All You Need"
+      }
+     ],
+     "publicationYear": 2017,
+     "types": {
+      "resourceTypeGeneral": "Preprint"
+     },
+     "publisher": "arXiv",
+     "creators": [
+      {
+       "familyName": "Vaswani",
+       "givenName": "Ashish",
+       "name": ""
+      },
+      {
+       "familyName": "Shazeer",
+       "givenName": "Noam",
+       "name": ""
+      },
+      {
+       "familyName": "Parmar",
+       "givenName": "Niki",
+       "name": ""
+      },
+      {
+       "familyName": "Uszkoreit",
+       "givenName": "Jakob",
+       "name": ""
+      },
+      {
+       "familyName": "Jones",
+       "givenName": "Llion",
+       "name": ""
+      },
+      {
+       "familyName": "Gomez",
+       "givenName": "Aidan N.",
+       "name": ""
+      },
+      {
+       "familyName": "Kaiser",
+       "givenName": "Lukasz",
+       "name": ""
+      },
+      {
+       "familyName": "Polosukhin",
+       "givenName": "Illia",
+       "name": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+]

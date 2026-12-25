@@ -1,0 +1,127 @@
+# Citation Validator PRIB
+
+[English](README.md)
+
+Skill untuk memeriksa referensi berdasarkan bukti: apakah karyanya ada, apakah metadatanya benar, apakah pernah diretraksi,
+apakah sitasi cocok dengan daftar pustaka, dan apakah gaya sitasinya konsisten. Skill ini berjalan di Claude, disiapkan
+untuk ChatGPT Skills, dan bisa dipakai sebagai program baris perintah biasa.
+
+Model bahasa bisa menulis referensi yang tampak nyata padahal tidak ada. Karena itu alat ini tidak pernah menyatakan
+referensi terverifikasi dari ingatan. Setiap hasil positif disertai tautan ke catatan sumber dan tanggal aksesnya.
+
+## Contoh
+
+`examples/demo_references.md` berisi sebelas referensi, tiga di antaranya sengaja dibuat salah. Hasil berikut memakai
+jawaban layanan yang direkam pada 25 Desember 2026 (laporan lengkap: [`examples/report_id.md`](examples/report_id.md)):
+
+| Referensi | Hasil | Alasan |
+|---|---|---|
+| LeCun 2015, "Deep learning" | VERIFIED | semua isian cocok |
+| Khakim 2015, jurnal Indonesia, tanpa DOI | VERIFIED | ditemukan lewat judul; DOI-nya diusulkan |
+| DOI asli dengan judul karangan | METADATA_MISMATCH | DOI itu milik "Deep learning" |
+| Artikel dan DOI karangan | NOT_FOUND | DOI tidak terdaftar di doi.org |
+| Wakefield 1998 | VERIFIED, RETRACTED | artikelnya ada dan diretraksi pada 2010 |
+| Wolfe-Simon 2011 | VERIFIED, RETRACTED | diretraksi pada 2025 |
+| Vaswani 2017, arXiv | VERIFIED | melalui DataCite |
+| Incropera 2007, buku teks | ACCESS_ERROR | Open Library tidak dapat diakses saat itu |
+| UU No. 10 Tahun 1997 | UNVERIFIABLE | undang-undang tidak ada di indeks ini |
+| Dibyo, tahun dan halaman salah | METADATA_MISMATCH | kedua isian disebut beserta nilai yang tercatat |
+| Parkevich 2018 | VERIFIED, CORRECTED | koreksinya terbit pada 2019 |
+
+## Pemasangan
+
+### Claude (web atau aplikasi desktop)
+
+Sekarang skill di Claude ada di menu **Plugins**, jadi skill ini diunggah sebagai plugin.
+
+1. Unduh `citation-validator-prib.zip` dari halaman rilis. Jangan diekstrak.
+2. Di Claude, buka **Settings**, lalu pilih **Plugins**.
+3. Gulir sampai ke bagian paling bawah daftar, lalu klik **Find and add more plugins**. Bisa juga langsung membuka
+   <https://claude.ai/plugins>.
+4. Klik **Add**, lalu **Upload plugin**, dan pilih berkas ZIP tadi.
+5. Skill akan muncul di **Your plugins**. Mulai percakapan baru dan minta: "Cek referensi di naskah ini."
+
+Skill memerlukan eksekusi kode: **Settings > Capabilities**, "Create and edit files". Jika bilah samping Anda masih menampilkan
+**Customize**, pakai **Customize > Skills > + > Create skill > Upload a skill**. Jika pilihan unggah tidak ada pada paket Team atau
+Enterprise, mungkin pemilik organisasi mematikannya. Nama menu bisa berubah; yang terbaru ada di
+[halaman bantuan Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (terakhir diperiksa 25 Desember 2026).
+
+### Claude Code
+
+Salin foldernya ke `~/.claude/skills/citation-validator-prib`.
+
+### ChatGPT
+
+Pakai `skill.zip`. Isinya sama, ditambah `agents/openai.yaml`. Pengunggahan ke ChatGPT belum diuji.
+
+### Baris perintah
+
+Python 3.10 atau lebih baru. Keluaran gaya sitasi memerlukan `citeproc-py`, yang membutuhkan Python 3.11.
+
+```bash
+pip install -r requirements.txt        # pypdf untuk PDF, citeproc-py untuk gaya sitasi
+python scripts/cv.py audit naskah.docx --out hasil --lang id
+```
+
+Auditnya sendiri hanya memakai pustaka standar Python.
+
+## Pemakaian
+
+Minta dengan kalimat biasa:
+
+- "Cek apakah referensi di naskah ini benar-benar ada."
+- "Ada yang sudah diretraksi tidak?"
+- "Cocokkan sitasi dengan daftar pustaka."
+- "Ubah dari APA ke IEEE."
+
+Atau jalankan perintah:
+
+| Perintah | Fungsi |
+|---|---|
+| `cv.py extract BERKAS` | menampilkan referensi dan sitasi yang terbaca |
+| `cv.py audit BERKAS --out FOLDER` | audit lengkap; menulis `report.md`, `audit.csv`, `audit.json` |
+| `cv.py format BERKAS [--style ieee]` | mendaftar masalah gaya tanpa mengubah apa pun |
+| `cv.py render BERKAS --style asme` | mencetak daftar pustaka dalam gaya lain |
+| `cv.py convert BERKAS --style ieee --out BARU.md --i-confirm-conversion` | menulis salinan hasil konversi dan pemetaan nomor lama ke baru |
+
+Masukan: `.txt`, `.md`, `.docx`, `.pdf`, `.bib`, `.ris`, CSL `.json`. Gaya: IEEE, Vancouver, numerik Elsevier, ASME, ASCE, APA 7,
+Harvard, Chicago, Nature, ACS, AMA, MLA (daftar pustaka saja), atau berkas `.csl` apa pun.
+
+## Akses dan kunci API
+
+Tidak ada kunci yang wajib. Variabel lingkungan berikut membantu untuk daftar yang panjang:
+
+| Variabel | Fungsi |
+|---|---|
+| `CVP_MAILTO` | alamat email Anda, untuk jalur Crossref yang lebih cepat |
+| `OPENALEX_API_KEY` | tanpa kunci, OpenAlex sering menolak pencarian |
+| `S2_API_KEY`, `NCBI_API_KEY` | batas permintaan lebih tinggi |
+
+Jika asisten berjalan tanpa akses internet, alat ini mendaftar URL yang dibutuhkan dan menerima jawabannya dari peramban.
+Daftar host ada di [README bahasa Inggris](README.md#access-and-keys).
+
+Naskah tetap berada di komputer. Yang dikirim hanya judul, penulis pertama, tahun, dan pengenal seperti DOI.
+
+## Keterbatasan
+
+- NOT_FOUND tidak membuktikan referensi itu karangan, dan NO_NOTICE_FOUND tidak membuktikan artikel bebas dari retraksi.
+- Daftar pustaka dari PDF atau gaya yang tidak umum bisa salah terbaca. Periksa hasil pembacaannya.
+- Kami tidak menemukan API publik GARUDA, jadi entri tersebut perlu diperiksa manual.
+- Untuk klaim, alat ini hanya membuktikan bahwa kutipannya ada di sumber. Apakah kutipan itu mendukung klaim tetap dinilai manusia.
+- Berkas Word hanya dibaca, tidak pernah diubah, sehingga field Zotero atau Mendeley aman.
+
+## Pengujian
+
+```bash
+pip install pytest && python -m pytest tests          # 88 tes, tanpa jaringan
+python tests/live_check.py                            # layanan asli
+```
+
+Semua 88 tes luring lulus. Tes langsung belum dijalankan karena lingkungan pengembangan tidak dapat menjangkau layanan
+tersebut; jawaban pada contoh dibaca lewat peramban. Adapter PubMed, arXiv, Semantic Scholar, dan Open Library baru diuji
+dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
+[`docs/AUDIT.md`](docs/AUDIT.md) (bahasa Inggris).
+
+## Lisensi
+
+Kode dan teks: MIT. Gaya CSL di `assets/csl`: CC BY-SA 3.0, dari [proyek Citation Style Language](https://citationstyles.org/).

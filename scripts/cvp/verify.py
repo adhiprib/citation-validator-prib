@@ -1,0 +1,295 @@
+"""Existence, metadata and publication-integrity checks. No status is given without recorded evidence."""
+from . import sources as S
+from .common import (journal_match, norm, pages_norm, same_person, similarity, title_relation, clean_doi)
+from .net import AccessError
+
+SEARCH = {"crossref": S.crossref_search, "openalex": S.openalex_search, "europepmc": S.europepmc_search,
+          "semanticscholar": S.s2_search, "openlibrary": S.openlibrary_search}
+DEFAULT_SOURCES = ("crossref", "openalex", "europepmc", "semanticscholar", "openlibrary")
+HARD_TO_INDEX = {"thesis", "regulation", "report", "webpage"}
+
+
+def best_title(ref, rec):
+    order = {"exact": 0, "subtitle": 1, "similar": 2, "different": 3, "unknown": 4}
+    titles = [t for t in [rec.get("title"), *rec.get("alt_titles", [])] if t]
+    rel = min((title_relation(ref.get("title"), t) for t in titles), key=order.get, default="unknown")
+    if rel in ("different", "unknown", "similar") and not ref.get("structured"):
+        # Parsing may have cut the title badly: a long recorded title that appears whole in the raw entry counts.
+        raw = f" {norm(ref['raw'])} "
+        guessed = rel == "unknown" or "author/title boundary guessed" in ref.get("parse_notes", [])
+        if guessed and any(len(norm(t).split()) >= 5 and f" {norm(t)} " in raw for t in titles):
+            return "exact"
+    return rel
+
+
+def compare(ref, rec):
+    """List of field results: ok | minor | major | n/a (n/a: missing on one side)."""
+    out = []
+
+    def add(field, cited, found, result, note=""):
+        out.append({"field": field, "cited": cited, "recorded": found, "result": result, "note": note})
+
+    rel = best_title(ref, rec)
+    add("title", ref.get("title"), rec.get("title"), {"exact": "ok", "subtitle": "ok", "similar": "minor", "different": "major"}.get(rel, "n/a"),
+        {"subtitle": "one side omits the subtitle", "similar": "wording differs slightly"}.get(rel, ""))
+
+    ca, ra = ref.get("authors") or [], rec.get("authors") or []
+    cited = "; ".join(a["family"] for a in ca) + (" et al." if ref.get("authors_truncated") else "")
+    found = "; ".join(a["family"] or a["given"] for a in ra)
+    if not ca or not ra:
+        add("authors", cited, found, "n/a")
+    else:
+        first = same_person(ca[0], ra[0])
+        unknown = [a["family"] for a in ca if all(same_person(a, r) == "no" for r in ra)]
+        if first == "no" and len(unknown) == len(ca):
+            add("authors", cited, found, "major", "no cited author is on record")
+        elif first == "no":
+            add("authors", cited, found, "major", "first author differs")
+        elif unknown:
+            add("authors", cited, found, "major", "not on record: " + ", ".join(unknown))
+        elif not ref.get("authors_truncated") and len(ca) != len(ra):
+            add("authors", cited, found, "minor", f"{len(ca)} cited, {len(ra)} on record")
+        else:
+            add("authors", cited, found, "ok", "name parts are in another order" if first == "order" else "")
+
+    y, ys = ref.get("year"), rec.get("years") or []
+    if not y or not ys:
+        add("year", y, ys, "n/a")
+    elif y in ys:
+        add("year", y, ys, "ok")
+    else:
+        near = min(abs(y - k) for k in ys) == 1
+        add("year", y, ys, "minor" if near else "major", "one year apart: online-first and print dates may differ" if near else "")
+
+    c, rc = ref.get("container"), rec.get("container") or []
+    hits = [journal_match(c, k) for k in rc] if c else []
+    add("container", c, rc[0] if rc else None, "n/a" if not hits or all(h is None for h in hits) else "ok" if any(hits) else "major")
+    for f in ("volume", "issue"):
+        a, b = norm(ref.get(f)), norm(rec.get(f))
+        add(f, ref.get(f), rec.get(f), "n/a" if not a or not b else "ok" if a == b else "major")
+    a, b = pages_norm(ref.get("pages")), pages_norm(rec.get("pages"))
+    if not a or not b:
+        add("pages", ref.get("pages"), rec.get("pages"), "n/a")
+    else:
+        part = a.split("-")[0] == b.split("-")[0] and ("-" in a) != ("-" in b)
+        add("pages", ref.get("pages"), rec.get("pages"), "ok" if a == b or part else "major", "one side gives the first page only" if part else "")
+    if ref.get("doi") and rec.get("doi"):
+        add("doi", ref["doi"], rec["doi"], "ok" if ref["doi"] == rec["doi"] else "major")
+    k, t = ref.get("kind"), (rec.get("type") or "")
+    pre = t in ("posted-content", "preprint")
+    if t and k in ("article", "preprint", "book", "thesis"):
+        clash = (k == "article" and (pre or t in ("book", "monograph"))) or (k == "preprint" and t == "journal-article") \
+            or (k == "book" and t == "journal-article") or (k == "thesis" and t in ("journal-article", "book"))
+        add("type", k, t, "minor" if clash else "ok", "document type differs (preprint and journal versions are separate records)" if clash else "")
+    return out
+
+
+def _r(cmp_, field):
+    return next((c["result"] for c in cmp_ if c["field"] == field), "n/a")
+
+
+def is_match(cmp_):
+    """Strong identity: same title plus first author or year, and neither contradicts badly."""
+    return _r(cmp_, "title") == "ok" and _r(cmp_, "authors") in ("ok", "minor", "n/a") and _r(cmp_, "year") in ("ok", "minor", "n/a") \
+        and "ok" in (_r(cmp_, "authors"), _r(cmp_, "year"))
+
+
+def integrity(records, checked):
+    """checked: sources that do carry notices and that answered for this very work."""
+    notices, kinds = [], set()
+    for r in records:
+        for n in r.get("notices") or []:
+            t = (n.get("type") or "").lower().replace("-", "_").replace(" ", "_")
+            if t == "partial_retraction":
+                kinds.add("CORRECTED")
+            elif "retract" in t or t in ("withdrawal", "removal"):
+                kinds.add("RETRACTED")
+            elif "concern" in t:
+                kinds.add("EXPRESSION_OF_CONCERN")
+            elif any(w in t for w in ("correct", "corrigend", "errat", "addend", "clarif")):
+                kinds.add("CORRECTED")
+            else:
+                continue
+            notices.append({**n, "source": r["source"], "evidence_url": r["evidence_url"], "accessed": r["accessed"]})
+        if r.get("retracted") or norm(r.get("title")).startswith(("retracted ", "withdrawn ")):
+            kinds.add("RETRACTED")
+            notices.append({"type": "retraction flag", "source": r["source"], "evidence_url": r["evidence_url"], "accessed": r["accessed"]})
+    status = next((k for k in ("RETRACTED", "EXPRESSION_OF_CONCERN", "CORRECTED") if k in kinds),
+                  "NO_NOTICE_FOUND" if checked else "UNKNOWN")
+    note = {"NO_NOTICE_FOUND": "No notice in " + ", ".join(checked) + ". This does not prove that none exists.",
+            "UNKNOWN": "No source that carries retraction notices could be checked for this work."}.get(status, "")
+    return {"status": status, "notices": notices, "checked": checked, "note": note}
+
+
+def verify(ref, client, use=DEFAULT_SOURCES, manual=()):
+    """manual: records the assistant read elsewhere (publisher page, GARUDA, a library catalogue, Scite)."""
+    log, resolved, findings = [], [], []
+
+    def ask(name, fn, *a):
+        try:
+            v = fn(client, *a)
+            log.append({"source": name, "outcome": "found" if v else "no result"})
+            return v
+        except AccessError as e:
+            log.append({"source": name, "outcome": "access error", "detail": str(e)})
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
+            log.append({"source": name, "outcome": "access error", "detail": f"unreadable reply: {type(e).__name__}"})
+        return None
+
+    def failed():
+        return [x for x in log if x["outcome"] == "access error"]
+
+    # 1. identifiers
+    doi_dead = False
+    if ref.get("doi"):
+        r = ask("crossref (DOI)", S.crossref_doi, ref["doi"])
+        if not r:
+            ra = ask("doi.org (agency)", S.registration_agency, ref["doi"])
+            if ra and ra[0] == "DataCite":
+                r = ask("datacite (DOI)", S.datacite_doi, ref["doi"])
+            elif ra and ra[0] is None:
+                doi_dead = True
+                findings.append({"code": "DOI_NOT_REGISTERED", "severity": "critical", "detail": f"doi.org has no DOI {ref['doi']}",
+                                 "evidence_url": ra[1]["url"], "accessed": ra[1]["accessed"]})
+            elif ra and ra[0] != "Crossref":
+                findings.append({"code": "DOI_OTHER_AGENCY", "severity": "info", "detail": f"DOI is registered with {ra[0]}; no adapter, open the DOI by hand"})
+        if r:
+            resolved.append(r)
+    if ref.get("pmid"):
+        r = ask("pubmed (PMID)", S.pubmed_id, ref["pmid"])
+        resolved += [r] if r else []
+    if ref.get("arxiv"):
+        r = ask("arxiv (ID)", S.arxiv_id, ref["arxiv"]) or ask("datacite (arXiv DOI)", S.datacite_doi, "10.48550/arxiv." + ref["arxiv"].split("v")[0])
+        resolved += [r] if r else []
+    if ref.get("isbn") and not resolved:
+        r = ask("openlibrary (ISBN)", S.openlibrary_isbn, ref["isbn"])
+        resolved += [r] if r else []
+    for m in manual:
+        resolved.append({**S.rec(m.get("source", "manual"), {"url": m["evidence_url"], "accessed": m["accessed"]}), **m,
+                         "doi": clean_doi(m.get("doi")), "family": "manual"})
+        log.append({"source": m.get("source", "manual"), "outcome": "found (read by the assistant)"})
+
+    scored = [(r, compare(ref, r)) for r in resolved]
+    good = [x for x in scored if is_match(x[1])]
+    other = [x for x in scored if _r(x[1], "title") == "major"]
+
+    # 2. search, when no identifier led to the cited work
+    cands = []
+    if not good and (ref.get("title") or len(ref["raw"]) > 25):
+        for name in use:
+            if name == "europepmc" and ref.get("kind") not in ("article", "preprint"):
+                continue
+            if name == "openlibrary" and ref.get("kind") != "book":
+                continue
+            for r in ask(name + " (search)", SEARCH[name], ref) or []:
+                cands.append((r, compare(ref, r)))
+            if any(is_match(c) and all(x["result"] != "major" for x in c if x["field"] != "doi") for _, c in cands):
+                break
+    strong = [x for x in cands if is_match(x[1])]
+
+    def rank(x):
+        return (sum(c["result"] == "ok" for c in x[1]) - 2 * sum(c["result"] == "major" for c in x[1] if c["field"] != "doi")
+                - 0.5 * sum(c["result"] == "minor" for c in x[1]))
+
+    def out(status, chosen=None, conf="low", why="", extra=()):
+        rec, cmp_ = chosen or (None, [])
+        ev = [{"source": r["source"], "family": r["family"], "url": r["evidence_url"], "accessed": r["accessed"]}
+              for r, c in ([chosen] if chosen else []) + [x for x in good + strong if chosen and x is not chosen and _same_work(x[0], rec)]]
+        if status == "VERIFIED" and not (rec and ev and all(e["url"] and e["accessed"] for e in ev)):
+            raise AssertionError("VERIFIED without evidence")  # invariant, covered by tests
+        mism = [c for c in cmp_ if c["result"] in ("minor", "major")]
+        same = [r for r, c in good + strong if rec and _same_work(r, rec)]
+        integ = integrity(same, sorted({r["source"] for r in same if r["source"] in ("crossref", "pubmed", "europepmc", "openalex")}))
+        near = sorted((x for x in cands if not chosen or x is not chosen), key=lambda x: -similarity(ref.get("title") or "", x[0].get("title") or ""))
+        return {"id": ref["id"], "label": ref.get("label"), "raw": ref["raw"], "status": status, "confidence": conf, "reason": why,
+                "record": rec, "comparison": cmp_, "mismatches": mism, "findings": findings + list(extra), "evidence": ev,
+                "independent_families": sorted({e["family"].replace("-derived", "") for e in ev}),
+                "candidates": [{k: r.get(k) for k in ("title", "doi", "years", "container", "type", "source", "evidence_url", "accessed")}
+                               for r, _ in near[:3] if similarity(ref.get("title") or "", r.get("title") or "") > 0.6],
+                "integrity": integ, "search_log": log, "parse_notes": ref.get("parse_notes", [])}
+
+    def judge(chosen, via):
+        bad = [c for c in chosen[1] if c["result"] in ("minor", "major")]
+        if bad:
+            sev = "major" if any(c["result"] == "major" for c in bad) else "minor"
+            return out("METADATA_MISMATCH", chosen, "high" if sev == "major" else "medium",
+                       f"The work exists ({via}), but these fields differ: " + ", ".join(c["field"] for c in bad))
+        compared = [c["field"] for c in chosen[1] if c["result"] == "ok"]
+        return out("VERIFIED", chosen, "high" if len(compared) >= 5 else "medium", f"Found {via}; fields that agree: " + ", ".join(compared))
+
+    if good:
+        best = max(good, key=rank)
+        if ref.get("doi") and other:
+            findings.append({"code": "IDENTIFIERS_DISAGREE", "severity": "critical", "detail": "one identifier leads to another work"})
+            return out("METADATA_MISMATCH", best, "high", "The cited work exists, but its identifiers lead to different works")
+        if doi_dead:
+            return out("METADATA_MISMATCH", best, "high", "The work exists, but the printed DOI is not registered")
+        return judge(best, "by identifier" if best[0]["family"] != "manual" else "by the assistant at " + best[0]["evidence_url"])
+
+    if other or (scored and not good):
+        wrong = (other or scored)[0]
+        if _r(wrong[1], "title") == "major" and _r(wrong[1], "authors") == "ok" and _r(wrong[1], "year") == "ok" \
+                and "ok" in (_r(wrong[1], "pages"), _r(wrong[1], "volume")) and _indonesian(ref) != _indonesian({"title": wrong[0]["title"], "raw": ""}):
+            return out("METADATA_MISMATCH", wrong, "medium", "Authors, year and volume or pages agree but the title does not: the title languages differ, so it may be a translation. Check by hand")
+        if _r(wrong[1], "title") == "minor":
+            return out("METADATA_MISMATCH", wrong, "medium", "The identifier leads to a record with a slightly different title")
+        if _r(wrong[1], "title") in ("ok", "n/a"):
+            if _r(wrong[1], "title") == "n/a":
+                return out("AMBIGUOUS", wrong, "low", "The identifier resolves, but the cited title could not be read, so identity is not confirmed")
+            return out("METADATA_MISMATCH", wrong, "medium", "The title agrees, but the author or year conflicts")
+        findings.append({"code": "IDENTIFIER_POINTS_TO_OTHER_WORK", "severity": "critical",
+                         "detail": f"{ref.get('doi') or ref.get('pmid') or ref.get('arxiv') or ref.get('isbn')} belongs to: {wrong[0]['title']}",
+                         "evidence_url": wrong[0]["evidence_url"], "accessed": wrong[0]["accessed"]})
+        if strong:
+            return out("METADATA_MISMATCH", max(strong, key=rank), "high", "The cited work exists under another identifier; the printed one leads to a different work")
+        return out("METADATA_MISMATCH", None, "high", "The identifier leads to a different work, and the cited title was not found"
+                   + (" (some sources could not be reached)" if failed() else ""))
+
+    if strong:
+        works = []
+        for x in sorted(strong, key=rank, reverse=True):
+            if not any(_same_work(x[0], w[0]) for w in works):
+                works.append(x)
+        if len(works) > 1 and rank(works[0]) - rank(works[1]) < 1:
+            return out("AMBIGUOUS", None, "low", f"{len(works)} records fit equally well (editions, versions or same-title works); an identifier is needed")
+        if len(works) > 1:
+            findings.append({"code": "OTHER_VERSION_EXISTS", "severity": "info", "detail": "; ".join(
+                f"{w[0]['title']} ({(w[0]['years'] or ['?'])[0]}, {w[0]['type']}, {w[0]['doi'] or w[0]['evidence_url']})" for w in works[1:3])})
+        if doi_dead:
+            return out("METADATA_MISMATCH", works[0], "high", "The work exists, but the printed DOI is not registered")
+        r = judge(works[0], "by title, author and year search")
+        if not ref.get("doi") and works[0][0].get("doi"):
+            r["findings"].append({"code": "DOI_AVAILABLE", "severity": "info", "detail": f"DOI on record: {works[0][0]['doi']}"})
+        return r
+
+    # 3. nothing certain
+    near = [x for x in cands if _r(x[1], "title") == "minor" or (_r(x[1], "title") == "ok" and not is_match(x[1]))]
+    if near:
+        return out("AMBIGUOUS", None, "low", "Only near matches were found. Similar wording is a lead, not proof; compare the candidates by hand")
+    asked = [x for x in log if "search" in x["source"]]
+    answered = [x for x in asked if x["outcome"] != "access error"]
+    if ref.get("kind") in HARD_TO_INDEX and answered:
+        return out("UNVERIFIABLE", None, "low", f"No record found; a {ref['kind']} is often missing from these indexes. Check its repository or issuing body")
+    if not ref.get("title") and not asked:
+        return out("UNVERIFIABLE", None, "low", "Too little metadata to search")
+    if len(answered) < min(2, len(asked)) or not any("crossref" in x["source"] for x in answered):
+        return out("ACCESS_ERROR", None, "low", "Too few sources could be reached to decide. This says nothing about the reference itself")
+    if _indonesian(ref):
+        return out("UNVERIFIABLE", None, "low", "Not in the international indexes. Many Indonesian journals have no DOI: check GARUDA, SINTA or the journal's own site")
+    return out("NOT_FOUND", None, "medium" if not failed() else "low", "No match in: " + ", ".join(x["source"] for x in answered)
+               + ". Not found is not the same as fabricated" + ("; the printed DOI is not registered either" if doi_dead else ""))
+
+
+def _same_work(a, b):
+    if a.get("doi") and b.get("doi"):
+        return a["doi"] == b["doi"]
+    ya, yb = set(a.get("years") or []), set(b.get("years") or [])
+    return title_relation(a.get("title"), b.get("title")) in ("exact", "subtitle") and (not ya or not yb or bool(ya & yb)) \
+        and ("preprint" in (a.get("type") or "")) == ("preprint" in (b.get("type") or ""))
+
+
+_ID_WORDS = {"dan", "pada", "dengan", "untuk", "analisis", "pengaruh", "terhadap", "jurnal", "studi", "di", "dari", "yang", "berbasis", "penerapan"}
+
+
+def _indonesian(ref):
+    return len(_ID_WORDS & set(norm(f"{ref.get('title')} {ref.get('container')}").split())) >= 2 or "jurnal" in norm(ref["raw"]).split()

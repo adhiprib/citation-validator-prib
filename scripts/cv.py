@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""citation-validator-prib command line. Run `python cv.py -h`."""
+import argparse
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from cvp import __version__, claims, report, styles, verify  # noqa: E402
+from cvp.citations import find_citations, link  # noqa: E402
+from cvp.extract import extract  # noqa: E402
+from cvp.net import Client, now  # noqa: E402
+
+
+def load(a):
+    doc = extract(a.input, getattr(a, "list", False))
+    if getattr(a, "refs", None):  # fields reviewed by hand; raw text still comes from the document
+        fixed = {r["id"]: r for r in json.loads(pathlib.Path(a.refs).read_text(encoding="utf-8"))["refs"]}
+        for r in doc["refs"]:
+            r.update({k: v for k, v in fixed.get(r["id"], {}).items() if k not in ("id", "raw", "label")})
+    cites = find_citations(doc["body"], len(doc["refs"]), any(r.get("label") for r in doc["refs"]))
+    return doc, cites, link(cites, doc["refs"])
+
+
+def dump(obj, path=None):
+    s = json.dumps(obj, ensure_ascii=False, indent=1)
+    if path:
+        pathlib.Path(path).write_text(s, encoding="utf-8")
+    else:
+        print(s)
+
+
+def cmd_extract(a):
+    doc, cites, issues = load(a)
+    dump({"source": doc["source"], "notes": doc["notes"], "warnings": doc["warnings"], "refs": doc["refs"], "citations": cites, "issues": issues,
+          "style": styles.detect(cites, doc["refs"])}, a.out)
+
+
+def cmd_audit(a):
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cl = Client(a.cache or out / "cache", offline=a.offline, timeout=a.timeout)
+    if a.responses:
+        print(f"imported {cl.import_bundle(a.responses)} recorded responses")
+    doc, cites, issues = load(a)
+    manual = {}
+    if a.manual:
+        for m in json.loads(pathlib.Path(a.manual).read_text(encoding="utf-8")):
+            if not (str(m.get("evidence_url", "")).startswith("https://") and m.get("accessed") and m.get("title")):
+                sys.exit("each manual record needs ref_id, title, evidence_url (https) and accessed")
+            manual.setdefault(m["ref_id"], []).append({k: v for k, v in m.items() if k != "ref_id"})
+    use = tuple(a.sources.split(",")) if a.sources else verify.DEFAULT_SOURCES
+    results = [verify.verify(r, cl, use, manual.get(r["id"], ())) for r in doc["refs"]]
+    st = styles.detect(cites, doc["refs"])
+    au = {"tool": f"citation-validator-prib {__version__}", "source": doc["source"], "created": now(), "results": results, "issues": issues,
+          "citations": cites, "style": st, "format": styles.validate(doc, cites, a.style or (st["style"] if st["confidence"] != "low" else None)),
+          "warnings": doc["warnings"], "notes": doc["notes"], "claims": []}
+    if a.claims:
+        p = pathlib.Path(a.claims)
+        au["claims"] = [claims.gate(c, results, p.parent) for c in json.loads(p.read_text(encoding="utf-8"))]
+    report.write_json(out / "audit.json", au)
+    report.write_csv(out / "audit.csv", au)
+    (out / "report.md").write_text(report.markdown(au, a.lang), encoding="utf-8")
+    n = {}
+    for x in results:
+        n[x["status"]] = n.get(x["status"], 0) + 1
+    print(json.dumps({"references": len(results), "status": n, "issues": len(issues), "report": str(out / "report.md")}))
+    if cl.pending:
+        dump(cl.pending, out / "pending_urls.json")
+        print(f"{len(cl.pending)} URLs could not be fetched here; see {out / 'pending_urls.json'} and references/verification-policy.md, 'No network'")
+
+
+def cmd_format(a):
+    doc, cites, _ = load(a)
+    st = styles.detect(cites, doc["refs"])
+    dump({"style": st, "checked_against": a.style or st["style"], "findings": styles.validate(doc, cites, a.style or st["style"])}, a.out)
+
+
+def cmd_render(a):
+    doc, _, _ = load(a)
+    info, entries, skipped = styles.render(doc["refs"], a.style)
+    print(f"# {info['title']} (CSL updated {info['updated']}, sha256 {info['sha256'][:12]})\n")
+    print("\n\n".join(s for _, s in entries))
+    if skipped:
+        print("\nSkipped, no title: " + ", ".join(skipped), file=sys.stderr)
+
+
+def cmd_convert(a):
+    src = pathlib.Path(a.input)
+    if src.suffix.lower() not in (".txt", ".md"):
+        sys.exit("convert works on .txt and .md. For Word, change the style in Zotero, Mendeley or EndNote, or export the text and use the result as a proposal")
+    out = pathlib.Path(a.out)
+    if out.resolve() == src.resolve():
+        sys.exit("choose another output file: the original is never overwritten")
+    doc, cites, _ = load(a)
+    r = styles.convert(doc, cites, a.style, a.i_confirm_conversion)
+    out.write_text(r.pop("text"), encoding="utf-8")
+    dump(r, str(out) + ".mapping.json")
+    print(f"wrote {out} and {out}.mapping.json; {len(r['changes'])} citations, identity preserved")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Audit references: existence, metadata, retractions, citation links, format.")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, help_, out=None):
+        p = sub.add_parser(name, help=help_)
+        p.add_argument("input")
+        p.add_argument("--list", action="store_true", help="the whole file is a reference list")
+        p.add_argument("--refs", help="extract output with corrected fields")
+        p.add_argument("--out", required=out == "required")
+        p.set_defaults(fn=fn)
+        return p
+    add("extract", cmd_extract, "parse references and in-text citations")
+    p = add("audit", cmd_audit, "full audit; writes report.md, audit.csv, audit.json", "required")
+    p.add_argument("--lang", choices=("id", "en"), default="id")
+    p.add_argument("--style", help="style to check against (default: detected)")
+    p.add_argument("--sources", help="search order, comma separated: " + ",".join(verify.DEFAULT_SOURCES))
+    p.add_argument("--manual", help="JSON records read by hand")
+    p.add_argument("--claims", help="JSON claim verdicts to check")
+    p.add_argument("--responses", help="JSON bundle of responses fetched with another tool")
+    p.add_argument("--offline", action="store_true", help="use stored responses only and list what is missing")
+    p.add_argument("--cache")
+    p.add_argument("--timeout", type=int, default=15)
+    add("format", cmd_format, "detect the style and check the format; changes nothing").add_argument("--style")
+    add("render", cmd_render, "print the list in a CSL style").add_argument("--style", required=True)
+    p = add("convert", cmd_convert, "write a converted copy (.txt/.md)", "required")
+    p.add_argument("--style", required=True)
+    p.add_argument("--i-confirm-conversion", action="store_true", help="only after the user has agreed")
+    a = ap.parse_args(argv)
+    try:
+        a.fn(a)
+    except styles.StyleError as e:
+        sys.exit(f"stopped: {e}")
+
+
+if __name__ == "__main__":
+    main()
