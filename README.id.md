@@ -58,7 +58,7 @@ Arti tiap status bagi Anda:
 
 | Status | Yang perlu dilakukan |
 |---|---|
-| VERIFIED | Karyanya ada dan metadatanya cocok. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
+| VERIFIED | Karyanya ada dan metadata yang dibandingkan cocok. Isian yang tidak ada di catatan sumber, sering kali halaman, tidak dibandingkan, jadi kesalahan di situ bisa terlewat. Apakah isinya mendukung klaim perlu diperiksa terpisah. |
 | METADATA_MISMATCH | Bandingkan isian yang disebut dengan catatan pada tautannya. Dalam pengujian, 9 dari 60 referensi asli ditandai keliru, kebanyakan karena nama jurnal ditulis berbeda. |
 | NOT_FOUND | Cari dulu dengan tangan sebelum menyimpulkan. Bisa jadi karyanya hanya tidak tercatat di indeks ini, seperti 3 dari 60 referensi asli dalam pengujian. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | Belum ada kesimpulan. Periksa sendiri atau ulangi auditnya nanti. |

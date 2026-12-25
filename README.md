@@ -58,7 +58,7 @@ What each status means for you:
 
 | Status | What to do |
 |---|---|
-| VERIFIED | The work exists and its metadata agree. Whether it supports the claim is a separate check. |
+| VERIFIED | The work exists and the compared metadata agree. A field that the record lacks, often the pages, is not compared, so an error there can go unnoticed. Whether it supports the claim is a separate check. |
 | METADATA_MISMATCH | Compare the named fields with the linked record. In the test, 9 of the 60 genuine references were flagged by mistake, mostly because a journal name was written differently. |
 | NOT_FOUND | Search by hand before you conclude anything. The work may be missing from these indexes, as 3 of the 60 genuine references were. |
 | AMBIGUOUS, UNVERIFIABLE, ACCESS_ERROR | No verdict. Check it yourself or run the audit again later. |
