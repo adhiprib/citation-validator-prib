@@ -114,11 +114,11 @@ Your manuscript stays on the machine. Only titles, first authors, years and iden
 ## Tests
 
 ```bash
-pip install pytest && python -m pytest tests          # 88 tests, no network
+pip install pytest && python -m pytest tests          # 136 tests, no network
 python tests/live_check.py                            # real services
 ```
 
-All 88 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
+All 136 offline tests pass. The live check ran on GitHub Actions on 25 December 2026: all ten expected results matched.
 The replies used in the example were read in a browser. In the live check, the textbook (Incropera 2007) came out as
 METADATA_MISMATCH because Open Library lists only two of its four authors and the year 2006, so check book results by hand.
 OpenAlex refused most searches without a key, and Semantic Scholar refused all of them. PubMed has been tested with mock

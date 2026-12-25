@@ -113,11 +113,11 @@ Naskah tetap berada di komputer. Yang dikirim hanya judul, penulis pertama, tahu
 ## Pengujian
 
 ```bash
-pip install pytest && python -m pytest tests          # 88 tes, tanpa jaringan
+pip install pytest && python -m pytest tests          # 136 tes, tanpa jaringan
 python tests/live_check.py                            # layanan asli
 ```
 
-Semua 88 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
+Semua 136 tes luring lulus. Tes langsung dijalankan di GitHub Actions pada 25 Desember 2026: kesepuluh hasil yang diharapkan
 cocok. Jawaban pada contoh dibaca lewat peramban. Pada tes langsung, buku teks Incropera 2007 dinilai METADATA_MISMATCH karena
 Open Library hanya mencatat dua dari empat penulisnya dan tahun 2006, jadi periksa hasil untuk buku secara manual. OpenAlex menolak
 sebagian besar pencarian tanpa kunci, dan Semantic Scholar menolak semuanya. PubMed baru diuji dengan jawaban tiruan. Ulasan tujuh proyek serupa dan keputusan desain ada di
