@@ -3,16 +3,30 @@ on:
   workflow_dispatch:
   push:
     branches: [benchmark/accuracy]
-    paths: ["benchmark/collect.py"]
+    paths: ["benchmark/set*/answer_key.json"]
 permissions:
   contents: read
 jobs:
-  collect:
+  audit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        list: [apa, ieee, vancouver]
+    env:
+      BASELINE: 8fbe59e
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python benchmark/collect.py pool.json 20261226
-      - run: echo BEGIN; gzip -9c pool.json | base64 -w 4000; echo END
+      # The baseline version reads the replies stored by the first audit, so both judge the same evidence.
+      - run: |
+          git worktree add ../baseline "$BASELINE"
+          time python scripts/cv.py audit benchmark/set2/${{ matrix.list }}.md --list --cache cache --out new/${{ matrix.list }}
+          time python ../baseline/scripts/cv.py audit benchmark/set2/${{ matrix.list }}.md --list --cache cache --out old/${{ matrix.list }}
+      - name: Print the audits
+        if: always()
+        run: echo BEGIN; tar c new old cache | xz -6 | base64 -w 4000; echo END

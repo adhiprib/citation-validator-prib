@@ -184,7 +184,7 @@ for i, kind in enumerate(KINDS):
 # 30 invented references
 for i, (a, y, t, j, v, n, pg, doi) in enumerate(FAKE):
     x = {"src": "pubmed", "title": t, "people": [person(s, "pubmed") for s in a.split("|")], "year": y, "journal": j, "volume": str(v), "issue": str(n), "pages": pg,
-         "doi": others[-31 - i]["doi"] if doi == "POOL" else doi, "print_doi": bool(doi), "url": None}
+         "doi": others[-31 - i if HERE.name == "set1" else i % 9]["doi"] if doi == "POOL" else doi, "print_doi": bool(doi), "url": None}
     add("fabricated", "indonesian" if i >= 25 else "stolen_doi" if doi == "POOL" else "invented_doi" if doi else "no_doi", x)
 
 for x in take("retracted", 10, lambda x: x["doi"]):
