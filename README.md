@@ -1,5 +1,7 @@
 # Citation Validator PRIB
 
+> **Found this useful?** Support its development on [SociaBuzz](https://sociabuzz.com/adhiprib/tribe).
+
 [Bahasa Indonesia](README.id.md)
 
 An agent skill that checks references by evidence: whether each work exists, whether its metadata is right, whether it was
