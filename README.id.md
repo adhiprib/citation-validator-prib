@@ -1,5 +1,7 @@
 # Citation Validator PRIB
 
+> **Terbantu dengan proyek ini?** Dukung pengembangannya di [SociaBuzz](https://sociabuzz.com/adhiprib/tribe).
+
 [English](README.md)
 
 Skill untuk memeriksa referensi berdasarkan bukti: apakah karyanya ada, apakah metadatanya benar, apakah pernah diretraksi,
